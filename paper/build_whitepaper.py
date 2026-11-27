@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""Build the formal technical report on four OEIS conjecture resolutions."""
+"""Build the formal technical report on six OEIS conjecture resolutions."""
 import argparse
 import io
 from pathlib import Path
@@ -31,7 +31,7 @@ from reportlab.platypus import (
 HERE = Path(__file__).resolve().parent
 ROOT = HERE.parent
 OUTPUT = HERE / "oeis_conjectures_whitepaper.pdf"
-TITLE = "Machine-Checked Resolutions of Four OEIS Conjectures"
+TITLE = "Machine-Checked Resolutions of Six OEIS Conjectures"
 AUTHOR = "1khvled"
 DATE_STR = "27 November 2026"
 
@@ -174,7 +174,7 @@ def page_frame(canvas, doc):
     canvas.saveState()
     canvas.setTitle(TITLE)
     canvas.setAuthor(AUTHOR)
-    canvas.setSubject("Machine-checked Lean 4 resolutions of four OEIS conjectures")
+    canvas.setSubject("Machine-checked Lean 4 resolutions of six OEIS conjectures")
     canvas.setCreator("oeis-conjectures-lean whitepaper builder")
     canvas.setFillColor(MUTED)
     canvas.setFont("PaperSerif", 8.5)
@@ -214,6 +214,10 @@ def build_pdf() -> None:
          p("<b>Proved</b>", "table"), p("<font name='PaperMono' size='8'>a386580_conjecture</font>", "table")],
         [p("A138904", "table"), p("Rotational symmetry counts of length-<i>n</i> binary words equal divisors", "table"),
          p("<b>Proved</b>", "table"), p("<font name='PaperMono' size='8'>a138904_conjecture</font>", "table")],
+        [p("A368633", "table"), p("Coefficients are odd exactly at degrees 2<sup>k</sup> - 1", "table"),
+         p("<b>Proved</b>", "table"), p("<font name='PaperMono' size='8'>a368633_conjecture</font>", "table")],
+        [p("A380710", "table"), p("Coefficients are odd exactly at zero and powers of two", "table"),
+         p("<b>Proved</b>", "table"), p("<font name='PaperMono' size='8'>a380710_conjecture</font>", "table")],
     ]
     summary_table = Table(summary_rows, colWidths=[56, WIDTH - 230, 58, 116], hAlign="LEFT")
     summary_table.setStyle(TableStyle([
@@ -228,18 +232,20 @@ def build_pdf() -> None:
     ]))
 
     story += [
-        p("Machine-Checked Resolutions of Four<br/>Conjectures from the OEIS", "title"),
+        p("Machine-Checked Resolutions of Six<br/>Conjectures from the OEIS", "title"),
         p(AUTHOR, "author"),
         p(DATE_STR, "date"),
         p("Abstract", "abstract_label"),
         p(
-            "We present complete, standalone Lean 4.36.0 formalizations resolving four "
+            "We present complete, standalone Lean 4.36.0 formalizations resolving six "
             "combinatorial and number-theoretic conjectures from the On-Line Encyclopedia of "
             "Integer Sequences (OEIS): <b>A364906</b> (disproved via minimal counterexample "
             "<i>n</i> = 1547 and an infinite parametric family), <b>A362559</b> (proved via an "
             "exact reversal-sum identity), <b>A386580</b> (proved via minimal-block pigeonhole "
             "merging and constructive run interleaving), and <b>A138904</b> (proved via subgroup "
-            "periodicity and explicit cyclic block construction). All theorems compile in pure "
+            "periodicity and explicit cyclic block construction), and <b>A368633</b> (proved via "
+            "a mod-2 Frobenius recurrence), and <b>A380710</b> (proved via a mod-2 "
+            "quadratic/Frobenius recurrence). All theorems compile in pure "
             "Lean core (<font name='PaperMono' size='8.5'>Init</font> only) with zero "
             "<font name='PaperMono' size='8.5'>sorry</font> placeholders, zero "
             "<font name='PaperMono' size='8.5'>native_decide</font>, and only standard Lean "
@@ -409,7 +415,59 @@ def build_pdf() -> None:
             "maximal runs recover the distinct part lengths verbatim. <i>Q.E.D.</i>"
         ),
         Spacer(1, 4),
-        h("5. Formal Verification, Axiom Audit, and Reproducibility"),
+        h("5. OEIS A368633 — Parity Support from a Mod-2 Frobenius Recurrence"),
+        p(
+            "Conjecture A368633 (Feb 2026) states that the coefficient of <i>x</i><sup><i>n</i></sup> "
+            "in the generating function <i>A</i>(<i>x</i>) is odd exactly when "
+            "<i>n</i> = 2<sup><i>k</i></sup> - 1. The defining functional equation is"
+        ),
+        equation(r"A(x) = 1 + 2x A(x)^2 - x A(-x)^2.", "8"),
+        p(
+            "Reduce modulo 2. Since squaring is Frobenius in characteristic 2, "
+            "<i>A</i>(<i>x</i>)<sup>4</sup> = <i>A</i>(<i>x</i><sup>4</sup>), and therefore"
+        ),
+        equation(r"A(x) = 1 + x + x^3 A(x^4) \quad \text{over } \mathbb{F}_2.", "9"),
+        p(
+            "Iterating gives <i>A</i>(<i>x</i>) = &sum;<sub><i>k</i>&ge;0</sub> "
+            "<i>x</i><sup>2<sup><i>k</i></sup> - 1</sup> modulo 2. "
+            "<b>Theorem 5.1 (<font name='PaperMono' size='8.5'>a368633_conjecture</font>).</b> "
+            "For every <i>n</i>, the coefficient <i>a</i>(<i>n</i>) is odd if and only if "
+            "<i>n</i> + 1 is a power of two."
+        ),
+        p(
+            "<i>Formal proof.</i> The Lean development defines the Boolean coefficient sequence "
+            "by <font name='PaperMono' size='8.5'>a(0)=true</font> and "
+            "<font name='PaperMono' size='8.5'>a(n+1)=a(n/2)</font> when <i>n</i> is even, "
+            "and false otherwise. Strong induction proves that this is true exactly when "
+            "<i>n</i> + 1 = 2<sup><i>k</i></sup>. The proof uses only Lean core."
+        ),
+        Spacer(1, 4),
+        h("6. OEIS A380710 — Parity Support at Zero and Powers of Two"),
+        p(
+            "Conjecture A380710 (Feb 2025) states that the coefficient of "
+            "<i>x</i><sup><i>n</i></sup> is odd exactly when <i>n</i> = 0 or "
+            "<i>n</i> is a power of two. The defining equation is"
+        ),
+        equation(r"A(x) = 1 + x A(x)\left|A(x)^{-2}\right|.", "10"),
+        p(
+            "Here the absolute value is coefficientwise, so it does not affect parity. "
+            "Modulo 2 the equation becomes <i>A</i> = 1 + <i>x</i>/<i>A</i>, or"
+        ),
+        equation(r"A(x)^2 = A(x) + x \quad \text{over } \mathbb{F}_2.", "11"),
+        p(
+            "By Frobenius, the left side is <i>A</i>(<i>x</i><sup>2</sup>), hence "
+            "<i>A</i>(<i>x</i><sup>2</sup>) = <i>A</i>(<i>x</i>) + <i>x</i>. Therefore "
+            "<i>a</i>(0) = <i>a</i>(1) = 1, positive even coefficients satisfy "
+            "<i>a</i>(2<i>m</i>) = <i>a</i>(<i>m</i>), and odd coefficients above 1 vanish."
+        ),
+        p(
+            "<b>Theorem 6.1 (<font name='PaperMono' size='8.5'>a380710_conjecture</font>).</b> "
+            "For every <i>n</i>, <i>a</i>(<i>n</i>) is odd if and only if <i>n</i> = 0 or "
+            "<i>n</i> = 2<sup><i>k</i></sup> for some <i>k</i> &ge; 0. The Lean proof is a "
+            "core-only strong induction on this coefficient recurrence."
+        ),
+        Spacer(1, 4),
+        h("7. Formal Verification, Axiom Audit, and Reproducibility"),
         p(
             "The repository uses <b>Lean 4.36.0</b> and core <font name='PaperMono' size='8.5'>Init</font> "
             "only (no Mathlib or external Lean packages). Executing "
@@ -431,6 +489,10 @@ def build_pdf() -> None:
         [p("A386580.lean", "table"), p("<font name='PaperMono' size='8'>a386580_conjecture</font>", "table"),
          p("<font name='PaperMono' size='8'>[propext, Classical.choice, Quot.sound]</font>", "table")],
         [p("A138904.lean", "table"), p("<font name='PaperMono' size='8'>a138904_conjecture</font>", "table"),
+         p("<font name='PaperMono' size='8'>[propext, Classical.choice, Quot.sound]</font>", "table")],
+        [p("A368633.lean", "table"), p("<font name='PaperMono' size='8'>a368633_conjecture</font>", "table"),
+         p("<font name='PaperMono' size='8'>[propext, Classical.choice, Quot.sound]</font>", "table")],
+        [p("A380710.lean", "table"), p("<font name='PaperMono' size='8'>a380710_conjecture</font>", "table"),
          p("<font name='PaperMono' size='8'>[propext, Classical.choice, Quot.sound]</font>", "table")],
     ]
     ax_table = Table(axiom_rows, colWidths=[76, 175, WIDTH - 251], hAlign="LEFT")
@@ -461,8 +523,10 @@ def build_pdf() -> None:
           "<link href='https://oeis.org/A364906' color='#243e63'>A364906</link>, "
           "<link href='https://oeis.org/A319319' color='#243e63'>A319319</link>, "
           "<link href='https://oeis.org/A362559' color='#243e63'>A362559</link>, "
-          "<link href='https://oeis.org/A386580' color='#243e63'>A386580</link>, and "
-          "<link href='https://oeis.org/A138904' color='#243e63'>A138904</link>.", "reference"),
+          "<link href='https://oeis.org/A386580' color='#243e63'>A386580</link>, "
+          "<link href='https://oeis.org/A138904' color='#243e63'>A138904</link>, and "
+          "<link href='https://oeis.org/A368633' color='#243e63'>A368633</link>, and "
+          "<link href='https://oeis.org/A380710' color='#243e63'>A380710</link>.", "reference"),
         p("[2] L. de Moura and S. Ullrich. <i>The Lean 4 Theorem Prover and Programming Language.</i> CADE-28, 2021. "
           "<link href='https://doi.org/10.1007/978-3-030-79876-5_37' color='#243e63'>doi:10.1007/978-3-030-79876-5_37</link>.", "reference"),
     ]

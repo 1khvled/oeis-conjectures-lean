@@ -24,3 +24,9 @@ All theorems must depend only on Lean's standard axioms (`propext`, `Classical.c
 #print axioms OeisA138904.rotCount_dvd
 #print axioms OeisA138904.rotCount_blockWord
 #print axioms OeisA138904.a138904_conjecture
+
+#print axioms OeisA368633.a_eq_true_iff
+#print axioms OeisA368633.a368633_conjecture
+
+#print axioms OeisA380710.a_eq_true_iff
+#print axioms OeisA380710.a380710_conjecture

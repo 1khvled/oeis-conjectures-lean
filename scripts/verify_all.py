@@ -1,4 +1,4 @@
-"""Independent verification suite for four OEIS conjectures and Lean 4 source checks."""
+"""Independent verification suite for six OEIS conjectures and Lean 4 source checks."""
 import math
 from pathlib import Path
 import re
@@ -175,6 +175,41 @@ def verify_a138904() -> None:
     require(True, "A138904 symmetry counts equal positive divisors of n for n = 1..14")
 
 
+def verify_a368633() -> None:
+    # A = 1 + 2*x*A^2 - x*A(-x)^2.  The coefficient of x^(n-1)
+    # in A(-x)^2 is (-1)^(n-1) times that in A^2.
+    coeffs = [1]
+    for n in range(1, 129):
+        conv = sum(coeffs[i] * coeffs[n - 1 - i] for i in range(n))
+        sign = -1 if (n - 1) % 2 else 1
+        coeffs.append((2 - sign) * conv)
+    require(coeffs[:10] == [1, 1, 6, 13, 114, 290, 2892, 7901, 84090, 239222],
+            "A368633 initial terms reproduced from the functional equation")
+    support = {2**k - 1 for k in range(8) if 2**k - 1 <= 128}
+    for n, value in enumerate(coeffs):
+        assert (value % 2 == 1) == (n in support), (n, value)
+    require(True, "A368633 odd coefficients occur exactly at degrees 2^k - 1 through n = 128")
+
+
+def verify_a380710() -> None:
+    N = 128
+    coeffs = [1] + [0] * N
+    for n in range(1, N + 1):
+        # B = abs(1/A^2), with coefficientwise absolute value.
+        inv = [1] + [0] * n
+        for k in range(1, n + 1):
+            inv[k] = -sum(coeffs[i] * inv[k - i] for i in range(1, k + 1))
+        square = [sum(inv[i] * inv[k - i] for i in range(k + 1)) for k in range(n)]
+        b = [abs(v) for v in square]
+        coeffs[n] = sum(coeffs[i] * b[n - 1 - i] for i in range(n))
+    require(coeffs[:10] == [1, 1, 3, 8, 19, 52, 130, 350, 887, 2386],
+            "A380710 initial terms reproduced from the absolute-series equation")
+    support = {0} | {2**k for k in range(8) if 2**k <= N}
+    for n, value in enumerate(coeffs):
+        assert (value % 2 == 1) == (n in support), (n, value)
+    require(True, "A380710 odd coefficients occur exactly at zero and powers of two through n = 128")
+
+
 def verify_lean_hygiene() -> None:
     lean_files = sorted((ROOT / "OeisConjectures").glob("*.lean")) + [
         ROOT / "OeisConjectures.lean",
@@ -189,6 +224,8 @@ def verify_lean_hygiene() -> None:
         ("OeisConjectures/A362559.lean", "theorem a362559_conjecture"),
         ("OeisConjectures/A386580.lean", "theorem a386580_conjecture"),
         ("OeisConjectures/A138904.lean", "theorem a138904_conjecture"),
+        ("OeisConjectures/A368633.lean", "theorem a368633_conjecture"),
+        ("OeisConjectures/A380710.lean", "theorem a380710_conjecture"),
     ]
     for rel, sig in expected_theorems:
         require(sig in (ROOT / rel).read_text(encoding="utf-8"), f"{rel}: contains {sig}")
@@ -200,6 +237,8 @@ def main() -> None:
     verify_a362559()
     verify_a386580()
     verify_a138904()
+    verify_a368633()
+    verify_a380710()
 
 
 if __name__ == "__main__":

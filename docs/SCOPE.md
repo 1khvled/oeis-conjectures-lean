@@ -22,6 +22,19 @@ requiring zero external dependencies (`Init` only; no Mathlib, no `sorry`, no cu
    - `a138904_conjecture` proves `(∃ w, ValidBinWord n w ∧ rotCount w = d) ↔ 1 ≤ d ∧ d ∣ n`
      for every word length `n >= 1`.
 
+5. **OEIS A368633** ([A368633.lean](../OeisConjectures/A368633.lean)) — **Proved**
+   - `a368633_conjecture` proves that the coefficient of `x^n` is odd exactly when
+     `n = 2^k - 1` for some `k >= 0`.
+   - The proof reduces the functional equation modulo 2, uses Frobenius to obtain
+     `A(x) = 1 + x + x^3 A(x^4)`, and formalizes the resulting strong induction.
+
+6. **OEIS A380710** ([A380710.lean](../OeisConjectures/A380710.lean)) — **Proved**
+   - `a380710_conjecture` proves that the coefficient of `x^n` is odd exactly when
+     `n = 0` or `n = 2^k` for some `k >= 0`.
+   - Coefficientwise absolute value does not affect parity. Modulo 2 the defining
+     equation becomes `A^2 = A + x`; Frobenius gives `A(x^2) = A(x) + x`, and
+     strong induction identifies the support.
+
 Build, axiom audit (`scripts/AxiomAudit.lean`), executable check (`lake exe oeis`),
 and Python independent verification (`scripts/verify_all.py`) are configured in
 [CI](.github/workflows/lean.yml) and documented in [README.md](../README.md).

@@ -1,6 +1,6 @@
 # OEIS Open Conjectures — Machine-Checked Lean 4 Proofs & Disproofs
 
-Complete, standalone Lean 4 resolutions of four conjectures from the
+Complete, standalone Lean 4 resolutions of six conjectures from the
 [On-Line Encyclopedia of Integer Sequences (OEIS)](https://oeis.org/),
 accompanied by an executable witness binary, kernel axiom audit, Python
 exhaustive verification suite, GitHub Actions CI, and a reproducible technical white paper.
@@ -10,6 +10,8 @@ A364906 (DISPROVED): n = 1547 = 7 * 13 * 17, I(n) = [4, 6, 7], count = 1, inA319
 A362559 (PROVED)   : wsum(y) + wsum(rev(y)) = (len(y) + 1) * sum(y)
 A386580 (PROVED)   : HasDistinctRunPerm cs <-> HasDisjointStrictParts cs
 A138904 (PROVED)   : (exists w, ValidBinWord n w /\ rotCount w = d) <-> 1 <= d /\ d | n
+A368633 (PROVED)   : a(n) is odd iff n = 2^k - 1 for some k >= 0
+A380710 (PROVED)   : a(n) is odd iff n = 0 or n = 2^k for some k >= 0
 ```
 
 ## Technical Report
@@ -24,6 +26,8 @@ A138904 (PROVED)   : (exists w, ValidBinWord n w /\ rotCount w = d) <-> 1 <= d /
 | **[A362559](https://oeis.org/A362559)** | **Proved** (reversal weighted-sum identity) | `OeisA362559.a362559_conjecture` | [A362559.lean](OeisConjectures/A362559.lean) |
 | **[A386580](https://oeis.org/A386580)** | **Proved** (pigeonhole merge + interleaving) | `OeisA386580.a386580_conjecture` | [A386580.lean](OeisConjectures/A386580.lean) |
 | **[A138904](https://oeis.org/A138904)** | **Proved** (subgroup periodicity + `(1 0^{p-1})^d`) | `OeisA138904.a138904_conjecture` | [A138904.lean](OeisConjectures/A138904.lean) |
+| **[A368633](https://oeis.org/A368633)** | **Proved** (mod-2 Frobenius recurrence) | `OeisA368633.a368633_conjecture` | [A368633.lean](OeisConjectures/A368633.lean) |
+| **[A380710](https://oeis.org/A380710)** | **Proved** (mod-2 quadratic/Frobenius recurrence) | `OeisA380710.a380710_conjecture` | [A380710.lean](OeisConjectures/A380710.lean) |
 
 ## Verification
 
@@ -43,7 +47,7 @@ python3 scripts/verify_all.py
 
 - `OeisA364906.counterexample_1547_eq`, `counterexample_1547_factors`, `a364906_1547_gcd_collision`: **empty** (no axioms)
 - `OeisA364906.a364906_disproof`, `OeisA362559.a362559_conjecture`: `[propext, Quot.sound]`
-- `OeisA386580.a386580_conjecture`, `OeisA138904.a138904_conjecture`: `[propext, Classical.choice, Quot.sound]`
+- `OeisA386580.a386580_conjecture`, `OeisA138904.a138904_conjecture`, `OeisA368633.a368633_conjecture`, `OeisA380710.a380710_conjecture`: `[propext, Classical.choice, Quot.sound]`
 
 See [docs/SCOPE.md](docs/SCOPE.md) for the exact formalized scope and statements.
 

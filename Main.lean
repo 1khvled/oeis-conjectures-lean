@@ -14,3 +14,7 @@ def main : IO Unit := do
   IO.println s!"A362559 (PROVED): wsum({y}) = {OeisA362559.wsum y}, wsum(rev) = {OeisA362559.wsum y.reverse}, sum = {(y.length + 1) * y.sum}"
   let pi := OeisA386580.expandRuns [(0, 4), (1, 2), (0, 1), (1, 3)]
   IO.println s!"A386580 (PROVED): runs({pi}) = {OeisA386580.runs pi}"
+  let oddSupport := (List.range 16).filter (fun n => OeisA368633.a n)
+  IO.println s!"A368633 (PROVED): odd coefficient degrees below 16 = {oddSupport}"
+  let powSupport := (List.range 16).filter (fun n => OeisA380710.a n)
+  IO.println s!"A380710 (PROVED): odd coefficient degrees below 16 = {powSupport}"
