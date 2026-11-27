@@ -1,0 +1,6 @@
+name = "oeis_conjectures"
+version = "0.1.0"
+defaultTargets = ["OeisConjectures"]
+
+[[lean_lib]]
+name = "OeisConjectures"

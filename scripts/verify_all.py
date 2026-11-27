@@ -1,0 +1,172 @@
+"""Independent verification suite for four open OEIS conjectures."""
+import math
+
+
+def is_prime(n: int) -> bool:
+    return n >= 2 and all(n % d != 0 for d in range(2, math.isqrt(n) + 1))
+
+
+def primes_up_to(limit: int) -> list[int]:
+    return [x for x in range(2, limit + 1) if is_prime(x)]
+
+
+PRIMES = primes_up_to(2000)
+PRIME_TO_IDX = {p: i + 1 for i, p in enumerate(PRIMES)}
+
+
+def prime_indices(n: int) -> list[int]:
+    res = []
+    temp = n
+    for p in PRIMES:
+        if p * p > temp:
+            break
+        while temp % p == 0:
+            res.append(PRIME_TO_IDX[p])
+            temp //= p
+    if temp > 1:
+        res.append(PRIME_TO_IDX[temp])
+    return res
+
+
+def count_lin_comb(target: int, multiset: list[int]) -> int:
+    dp = [0] * (target + 1)
+    dp[0] = 1
+    for w in multiset:
+        for s in range(w, target + 1):
+            dp[s] += dp[s - w]
+    return dp[target]
+
+
+def in_a319319(n: int) -> bool:
+    divs = [d for d in range(1, n + 1) if n % d == 0]
+    gcds = set()
+    for d in divs:
+        ms = prime_indices(d)
+        g = 0 if not ms else math.gcd(*ms)
+        if g in gcds:
+            return False
+        gcds.add(g)
+    return True
+
+
+def verify_a364906() -> None:
+    # Smallest counterexample n = 1547 = 7 * 13 * 17
+    assert count_lin_comb(sum(prime_indices(1547)), prime_indices(1547)) == 1
+    assert not in_a319319(1547)
+    for m in range(1, 1547):
+        assert (count_lin_comb(sum(prime_indices(m)), prime_indices(m)) == 1) == in_a319319(m)
+    # Infinite family 91 * p_{2k+1} for k = 3..45
+    for k in range(3, 46):
+        m = 2 * k + 1
+        n = 7 * 13 * PRIMES[m - 1]
+        assert count_lin_comb(sum(prime_indices(n)), prime_indices(n)) == 1
+        assert not in_a319319(n)
+    print("A364906 (DISPROVED): verified n=1547 is smallest and family 91*p_{2k+1} for k=3..45.")
+
+
+def partitions(n: int, max_p: int | None = None):
+    if max_p is None:
+        max_p = n
+    if n == 0:
+        yield ()
+        return
+    for x in range(min(n, max_p), 0, -1):
+        for rest in partitions(n - x, x):
+            yield (x,) + rest
+
+
+def verify_a362559() -> None:
+    def wsum(seq: tuple[int, ...]) -> int:
+        return sum((i + 1) * v for i, v in enumerate(seq))
+
+    for n in range(1, 22):
+        for p in partitions(n):
+            assert wsum(p) + wsum(p[::-1]) == (len(p) + 1) * n
+            assert (wsum(p) % n == 0) == (wsum(p[::-1]) % n == 0)
+    print("A362559 (PROVED): verified identity and divisibility equivalence for n=1..21.")
+
+
+def verify_a386580() -> None:
+    def normal_multisets(n: int):
+        res = []
+        def dfs(rem: int, cur: list[int]):
+            if rem == 0:
+                res.append(tuple(cur))
+                return
+            for c in range(1, rem + 1):
+                dfs(rem - c, cur + [c])
+        dfs(n, [])
+        return res
+
+    def has_distinct_runs(counts: tuple[int, ...]) -> bool:
+        memo = {}
+        def can(last: int, cur_run: int, used: int, rem: tuple[int, ...]) -> bool:
+            if sum(rem) == 0:
+                return cur_run == 0 or not (used & (1 << cur_run))
+            key = (last, cur_run, used, rem)
+            if key in memo:
+                return memo[key]
+            for i, c in enumerate(rem):
+                if c == 0:
+                    continue
+                nxt = rem[:i] + (c - 1,) + rem[i + 1:]
+                if i == last:
+                    if can(i, cur_run + 1, used, nxt):
+                        memo[key] = True
+                        return True
+                else:
+                    if cur_run > 0 and (used & (1 << cur_run)):
+                        continue
+                    nused = used | ((1 << cur_run) if cur_run > 0 else 0)
+                    if can(i, 1, nused, nxt):
+                        memo[key] = True
+                        return True
+            memo[key] = False
+            return False
+        return can(-1, 0, 0, counts)
+
+    def has_disjoint_strict(counts: tuple[int, ...]) -> bool:
+        def strict_parts(k: int, max_p: int | None = None):
+            if max_p is None:
+                max_p = k
+            if k == 0:
+                yield ()
+                return
+            for x in range(min(k, max_p), 0, -1):
+                for rest in strict_parts(k - x, x - 1):
+                    yield (x,) + rest
+        opts = [list(strict_parts(c)) for c in counts]
+        def dfs(idx: int, used: set[int]) -> bool:
+            if idx == len(opts):
+                return True
+            for p in opts[idx]:
+                sp = set(p)
+                if used.isdisjoint(sp) and dfs(idx + 1, used | sp):
+                    return True
+            return False
+        return dfs(0, set())
+
+    for n in range(1, 13):
+        for m in normal_multisets(n):
+            assert has_distinct_runs(m) == has_disjoint_strict(m), (n, m)
+    print("A386580 (PROVED): verified equivalence across all normal multisets for n=1..12.")
+
+
+def verify_a138904() -> None:
+    def symm(x: int) -> int:
+        b = bin(x)[2:]
+        L = len(b)
+        return L // len({b[i:] + b[:i] for i in range(L)})
+
+    for n in range(1, 15):
+        vals = {symm(x) for x in range(1 << (n - 1), 1 << n)}
+        divs = {d for d in range(1, n + 1) if n % d == 0}
+        assert vals == divs
+    print("A138904 (PROVED): verified symmetry value sets equal divisors of n for n=1..14.")
+
+
+if __name__ == "__main__":
+    verify_a364906()
+    verify_a362559()
+    verify_a386580()
+    verify_a138904()
