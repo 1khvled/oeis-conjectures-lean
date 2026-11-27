@@ -1,0 +1,16 @@
+import OeisConjectures
+
+def main : IO Unit := do
+  let n := 1547
+  let idxs := OeisA364906.factorIndices n
+  let cnt := OeisA364906.a364906 n
+  let a319 := OeisA364906.inA319319 n
+  IO.println "OEIS Open Conjectures — Lean 4 Certified Witnesses"
+  IO.println "=================================================="
+  IO.println s!"A364906 (DISPROVED): n = {n}, factorIndices = {idxs}, count = {cnt}, inA319319 = {a319}"
+  let w := OeisA138904.blockWord 3 4
+  IO.println s!"A138904 (PROVED): blockWord 3 4 has length {w.length} and rotCount = {OeisA138904.rotCount w}"
+  let y := [5, 3, 2, 2]
+  IO.println s!"A362559 (PROVED): wsum({y}) = {OeisA362559.wsum y}, wsum(rev) = {OeisA362559.wsum y.reverse}, sum = {(y.length + 1) * y.sum}"
+  let pi := OeisA386580.expandRuns [(0, 4), (1, 2), (0, 1), (1, 3)]
+  IO.println s!"A386580 (PROVED): runs({pi}) = {OeisA386580.runs pi}"

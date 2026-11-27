@@ -2,3 +2,13 @@ import OeisConjectures.A364906
 import OeisConjectures.A362559
 import OeisConjectures.A386580
 import OeisConjectures.A138904
+
+/-!
+# OEIS Open Conjectures — Lean 4 Formalizations
+
+Public entry point re-exporting all four standalone OEIS resolutions:
+- `OeisA364906` (disproved counterexample `n = 1547 = 7 * 13 * 17` + infinite family)
+- `OeisA362559` (proved weighted-sum reverse invariance identity)
+- `OeisA386580` (proved distinct-run-lengths / disjoint-strict-partition equivalence)
+- `OeisA138904` (proved binary rotational symmetry counts = positive divisors)
+-/

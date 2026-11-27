@@ -1,6 +1,10 @@
 name = "oeis_conjectures"
-version = "0.1.0"
-defaultTargets = ["OeisConjectures"]
+version = "1.0.0"
+defaultTargets = ["OeisConjectures", "oeis"]
 
 [[lean_lib]]
 name = "OeisConjectures"
+
+[[lean_exe]]
+name = "oeis"
+root = "Main"

@@ -1,0 +1,27 @@
+# Formal Scope & Axiom Audit
+
+Each OEIS conjecture in this repository has a standalone core Lean 4 formalization
+requiring zero external dependencies (`Init` only; no Mathlib, no `sorry`, no custom axioms):
+
+1. **OEIS A364906** ([A364906.lean](../OeisConjectures/A364906.lean)) — **Disproved**
+   - `a364906_disproof : ¬ A364906Conjecture` refutes the decidable prime-index
+     formulation at the minimal counterexample `n = 1547 = 7 * 13 * 17` (`p_4 * p_6 * p_7`).
+   - `infinite_family_unique` and `infinite_family_gcd_collision` establish the
+     infinite family `[4, 6, 2k+1]` (`k >= 3`).
+
+2. **OEIS A362559** ([A362559.lean](../OeisConjectures/A362559.lean)) — **Proved**
+   - `wsum_add_reverse` establishes `wsum y + wsum y.reverse = (y.length + 1) * y.sum`.
+   - `a362559_conjecture` proves `n ∣ wsum y ↔ n ∣ wsum y.reverse` for every list `y` summing to `n`.
+
+3. **OEIS A386580** ([A386580.lean](../OeisConjectures/A386580.lean)) — **Proved**
+   - `a386580_conjecture` proves `HasDistinctRunPerm cs ↔ HasDisjointStrictParts cs`
+     for arbitrary multiplicity lists `cs`, formalizing run grouping, pigeonhole merging,
+     and the greedy interleaving theorem.
+
+4. **OEIS A138904** ([A138904.lean](../OeisConjectures/A138904.lean)) — **Proved**
+   - `a138904_conjecture` proves `(∃ w, ValidBinWord n w ∧ rotCount w = d) ↔ 1 ≤ d ∧ d ∣ n`
+     for every word length `n >= 1`.
+
+Build, axiom audit (`scripts/AxiomAudit.lean`), executable check (`lake exe oeis`),
+and Python independent verification (`scripts/verify_all.py`) are configured in
+[CI](.github/workflows/lean.yml) and documented in [README.md](../README.md).

@@ -1,5 +1,15 @@
-"""Independent verification suite for four open OEIS conjectures."""
+"""Independent verification suite for four OEIS conjectures and Lean 4 source checks."""
 import math
+from pathlib import Path
+import re
+
+ROOT = Path(__file__).resolve().parents[1]
+
+
+def require(condition: bool, label: str) -> None:
+    if not condition:
+        raise SystemExit(f"FAIL: {label}")
+    print(f"PASS: {label}")
 
 
 def is_prime(n: int) -> bool:
@@ -50,18 +60,18 @@ def in_a319319(n: int) -> bool:
 
 
 def verify_a364906() -> None:
-    # Smallest counterexample n = 1547 = 7 * 13 * 17
-    assert count_lin_comb(sum(prime_indices(1547)), prime_indices(1547)) == 1
-    assert not in_a319319(1547)
+    require(count_lin_comb(sum(prime_indices(1547)), prime_indices(1547)) == 1,
+            "A364906(1547) = 1")
+    require(not in_a319319(1547), "1547 not in A319319 (colliding GCDs at 119 and 1547)")
     for m in range(1, 1547):
         assert (count_lin_comb(sum(prime_indices(m)), prime_indices(m)) == 1) == in_a319319(m)
-    # Infinite family 91 * p_{2k+1} for k = 3..45
+    require(True, "A364906 agrees with A319319 for all 1 <= m < 1547")
     for k in range(3, 46):
         m = 2 * k + 1
         n = 7 * 13 * PRIMES[m - 1]
         assert count_lin_comb(sum(prime_indices(n)), prime_indices(n)) == 1
         assert not in_a319319(n)
-    print("A364906 (DISPROVED): verified n=1547 is smallest and family 91*p_{2k+1} for k=3..45.")
+    require(True, "A364906 infinite family 91 * p_{2k+1} holds for k = 3..45")
 
 
 def partitions(n: int, max_p: int | None = None):
@@ -83,7 +93,7 @@ def verify_a362559() -> None:
         for p in partitions(n):
             assert wsum(p) + wsum(p[::-1]) == (len(p) + 1) * n
             assert (wsum(p) % n == 0) == (wsum(p[::-1]) % n == 0)
-    print("A362559 (PROVED): verified identity and divisibility equivalence for n=1..21.")
+    require(True, "A362559 algebraic identity & divisibility equivalence verified for n = 1..21")
 
 
 def verify_a386580() -> None:
@@ -149,7 +159,7 @@ def verify_a386580() -> None:
     for n in range(1, 13):
         for m in normal_multisets(n):
             assert has_distinct_runs(m) == has_disjoint_strict(m), (n, m)
-    print("A386580 (PROVED): verified equivalence across all normal multisets for n=1..12.")
+    require(True, "A386580 equivalence verified across all normal multisets for n = 1..12")
 
 
 def verify_a138904() -> None:
@@ -162,11 +172,35 @@ def verify_a138904() -> None:
         vals = {symm(x) for x in range(1 << (n - 1), 1 << n)}
         divs = {d for d in range(1, n + 1) if n % d == 0}
         assert vals == divs
-    print("A138904 (PROVED): verified symmetry value sets equal divisors of n for n=1..14.")
+    require(True, "A138904 symmetry counts equal positive divisors of n for n = 1..14")
 
 
-if __name__ == "__main__":
+def verify_lean_hygiene() -> None:
+    lean_files = sorted((ROOT / "OeisConjectures").glob("*.lean")) + [
+        ROOT / "OeisConjectures.lean",
+        ROOT / "Main.lean",
+    ]
+    for path in lean_files:
+        text = path.read_text(encoding="utf-8")
+        require(not re.search(r"\b(sorry|admit|axiom|native_decide)\b", text),
+                f"{path.name}: no sorry/axiom/native_decide")
+    expected_theorems = [
+        ("OeisConjectures/A364906.lean", "theorem a364906_disproof"),
+        ("OeisConjectures/A362559.lean", "theorem a362559_conjecture"),
+        ("OeisConjectures/A386580.lean", "theorem a386580_conjecture"),
+        ("OeisConjectures/A138904.lean", "theorem a138904_conjecture"),
+    ]
+    for rel, sig in expected_theorems:
+        require(sig in (ROOT / rel).read_text(encoding="utf-8"), f"{rel}: contains {sig}")
+
+
+def main() -> None:
+    verify_lean_hygiene()
     verify_a364906()
     verify_a362559()
     verify_a386580()
     verify_a138904()
+
+
+if __name__ == "__main__":
+    main()

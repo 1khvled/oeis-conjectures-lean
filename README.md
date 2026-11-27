@@ -1,26 +1,52 @@
-# OEIS Open Conjectures — Proofs, Disproofs & Lean 4 Formalizations
+# OEIS Open Conjectures — Machine-Checked Lean 4 Proofs & Disproofs
 
-Resolutions of four open conjectures from the [On-Line Encyclopedia of Integer Sequences (OEIS)](https://oeis.org/), verified exhaustively in Python (`scripts/verify_all.py`) with standalone Lean 4 modules (`OeisConjectures/`).
+Complete, standalone Lean 4 resolutions of four conjectures from the
+[On-Line Encyclopedia of Integer Sequences (OEIS)](https://oeis.org/),
+accompanied by an executable witness binary, kernel axiom audit, Python
+exhaustive verification suite, GitHub Actions CI, and a reproducible technical white paper.
 
-## Summary of Results
+```text
+A364906 (DISPROVED): n = 1547 = 7 * 13 * 17, I(n) = [4, 6, 7], count = 1, inA319319 = false
+A362559 (PROVED)   : wsum(y) + wsum(rev(y)) = (len(y) + 1) * sum(y)
+A386580 (PROVED)   : HasDistinctRunPerm cs <-> HasDisjointStrictParts cs
+A138904 (PROVED)   : (exists w, ValidBinWord n w /\ rotCount w = d) <-> 1 <= d /\ d | n
+```
 
-| OEIS | Conjecture Summary | Verdict | Key Result |
+## Technical Report
+
+**[Read the white paper (PDF) ->](paper/oeis_conjectures_whitepaper.pdf)**
+
+## Summary of Modules
+
+| Sequence | Verdict | Main Theorem | Module |
 | :--- | :--- | :--- | :--- |
-| **[A364906](https://oeis.org/A364906)** | Positions of `1`'s equal `A319319` (counted by `A319318`) | **DISPROVED** | Smallest counterexample `n = 1547 = 7 * 13 * 17`; infinite family `91 * p_{2k+1}` (`k ≥ 3`) |
-| **[A362559](https://oeis.org/A362559)** | Partition of `n` has weighted sum divisible by `n` iff its reverse does | **PROVED** | Exact identity `wsum(y) + wsum(rev(y)) = (len(y) + 1) * sum(y)` |
-| **[A386580](https://oeis.org/A386580)** | Normal multiset has distinct-run-lengths permutation iff it admits disjoint strict partitions | **PROVED** | Minimum-part-count pigeonhole merge bound + constructive block interleaving |
-| **[A138904](https://oeis.org/A138904)** | Rotational symmetry counts of length-`n` binary expansions equal divisors of `n` | **PROVED** | Subgroup periodicity + explicit generator `(1 0^{p-1})^d` for `n = d * p` |
+| **[A364906](https://oeis.org/A364906)** | **Disproved** (`n = 1547`, family `91 * p_{2k+1}`) | `OeisA364906.a364906_disproof` | [A364906.lean](OeisConjectures/A364906.lean) |
+| **[A362559](https://oeis.org/A362559)** | **Proved** (reversal weighted-sum identity) | `OeisA362559.a362559_conjecture` | [A362559.lean](OeisConjectures/A362559.lean) |
+| **[A386580](https://oeis.org/A386580)** | **Proved** (pigeonhole merge + interleaving) | `OeisA386580.a386580_conjecture` | [A386580.lean](OeisConjectures/A386580.lean) |
+| **[A138904](https://oeis.org/A138904)** | **Proved** (subgroup periodicity + `(1 0^{p-1})^d`) | `OeisA138904.a138904_conjecture` | [A138904.lean](OeisConjectures/A138904.lean) |
 
 ## Verification
 
-### Python exhaustive checks
-```bash
-uv run python scripts/verify_all.py
-```
+The project uses core Lean `v4.36.0` (`Init` only; zero external dependencies, zero
+`sorry` placeholders, zero `native_decide`, and zero custom axioms).
 
-### Lean 4 build
-```bash
+From the repository root, run:
+
+```sh
 lake build
+lake env lean scripts/AxiomAudit.lean
+lake exe oeis
+python3 scripts/verify_all.py
 ```
 
-*(Lean 4 modules are standalone core Lean 4 with zero Mathlib dependencies and build cleanly with `lake build` under `leanprover/lean4:v4.36.0`.)*
+### Axiom Report
+
+- `OeisA364906.counterexample_1547_eq`, `counterexample_1547_factors`, `a364906_1547_gcd_collision`: **empty** (no axioms)
+- `OeisA364906.a364906_disproof`, `OeisA362559.a362559_conjecture`: `[propext, Quot.sound]`
+- `OeisA386580.a386580_conjecture`, `OeisA138904.a138904_conjecture`: `[propext, Classical.choice, Quot.sound]`
+
+See [docs/SCOPE.md](docs/SCOPE.md) for the exact formalized scope and statements.
+
+## License
+
+Available under the [MIT license](LICENSE).

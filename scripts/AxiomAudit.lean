@@ -1,0 +1,26 @@
+import OeisConjectures
+
+/-!
+Axiom audit across every principal theorem in `OeisConjectures`.
+All theorems must depend only on Lean's standard axioms (`propext`, `Classical.choice`,
+`Quot.sound`) or empty axiom lists, with zero `sorryAx` or custom axioms.
+-/
+
+#print axioms OeisA364906.counterexample_1547_eq
+#print axioms OeisA364906.counterexample_1547_factors
+#print axioms OeisA364906.a364906_disproof
+#print axioms OeisA364906.a364906_1547_unique
+#print axioms OeisA364906.a364906_1547_gcd_collision
+#print axioms OeisA364906.infinite_family_unique
+#print axioms OeisA364906.infinite_family_gcd_collision
+
+#print axioms OeisA362559.wsum_add_reverse
+#print axioms OeisA362559.a362559_conjecture
+
+#print axioms OeisA386580.pigeonhole_merge_bound
+#print axioms OeisA386580.merge_sums_strictly_increasing
+#print axioms OeisA386580.a386580_conjecture
+
+#print axioms OeisA138904.rotCount_dvd
+#print axioms OeisA138904.rotCount_blockWord
+#print axioms OeisA138904.a138904_conjecture
