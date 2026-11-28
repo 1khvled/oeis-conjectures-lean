@@ -48,6 +48,12 @@ requiring zero external dependencies (`Init` only; no Mathlib, no `sorry`, no cu
      positive even-degree coefficients are even, while odd-indexed coefficients satisfy a
      Catalan convolution mod 2 whose unique fixed point has Mersenne support.
 
+9. **OEIS A368635** ([A368635.lean](../OeisConjectures/A368635.lean)) — **Proved**
+   - `a368635_conjecture` proves that the coefficient of `x^n` is odd exactly when
+     `n = 2^k - 1` for some `k >= 0`.
+   - The proof uses the same bisection/Catalan-convolution mod-2 argument as A368634,
+     applied to `A(x) = 1 + 3*x*A(x)^2 - 2*x*A(-x)^2`.
+
 Build, axiom audit (`scripts/AxiomAudit.lean`), executable check (`lake exe oeis`),
 and Python independent verification (`scripts/verify_all.py`) are configured in
 [CI](.github/workflows/lean.yml) and documented in [README.md](../README.md).

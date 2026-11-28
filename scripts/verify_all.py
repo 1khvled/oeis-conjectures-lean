@@ -1,4 +1,4 @@
-"""Independent verification suite for eight OEIS conjectures and Lean 4 source checks."""
+"""Independent verification suite for nine OEIS conjectures and Lean 4 source checks."""
 import math
 from pathlib import Path
 import re
@@ -244,6 +244,24 @@ def verify_a368634() -> None:
     require(True, "A368634 odd coefficients occur exactly at degrees 2^k - 1 through n = 128")
 
 
+def verify_a368635() -> None:
+    N = 128
+    coeffs = [0] * (N + 1)
+    coeffs[0] = 1
+    for n in range(1, N + 1):
+        s = 0
+        for i in range(n):
+            j = n - 1 - i
+            s += (3 - 2 * ((-1) ** i) * ((-1) ** j)) * coeffs[i] * coeffs[j]
+        coeffs[n] = s
+    require(coeffs[:10] == [1, 1, 10, 21, 310, 762, 12820, 33805, 607550, 1667214],
+            "A368635 initial terms reproduced from the generating-function recurrence")
+    support = {2**k - 1 for k in range(8) if 2**k - 1 <= N}
+    for n, value in enumerate(coeffs):
+        assert (value % 2 == 1) == (n in support), (n, value)
+    require(True, "A368635 odd coefficients occur exactly at degrees 2^k - 1 through n = 128")
+
+
 def verify_lean_hygiene() -> None:
     lean_files = sorted((ROOT / "OeisConjectures").glob("*.lean")) + [
         ROOT / "OeisConjectures.lean",
@@ -262,6 +280,7 @@ def verify_lean_hygiene() -> None:
         ("OeisConjectures/A380710.lean", "theorem a380710_conjecture"),
         ("OeisConjectures/A326816.lean", "theorem a326816_conjecture"),
         ("OeisConjectures/A368634.lean", "theorem a368634_conjecture"),
+        ("OeisConjectures/A368635.lean", "theorem a368635_conjecture"),
     ]
     for rel, sig in expected_theorems:
         require(sig in (ROOT / rel).read_text(encoding="utf-8"), f"{rel}: contains {sig}")
@@ -277,6 +296,7 @@ def main() -> None:
     verify_a380710()
     verify_a326816()
     verify_a368634()
+    verify_a368635()
 
 
 if __name__ == "__main__":
