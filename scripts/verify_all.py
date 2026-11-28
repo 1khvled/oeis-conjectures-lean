@@ -502,6 +502,63 @@ def verify_a389536() -> None:
     require(True, "A389536 is 2 (mod 4) at 2^p+1 and 0 (mod 4) otherwise for 1 < n <= 128")
 
 
+def verify_a389542() -> None:
+    from fractions import Fraction
+    N = 128
+    A = [Fraction(0)] * (N + 5)
+    A[1] = Fraction(1)
+
+    def series_mul(P, Q, M):
+        R = [Fraction(0)] * (M + 1)
+        for i in range(min(len(P), M + 1)):
+            if P[i] == 0:
+                continue
+            for j in range(min(len(Q), M + 1 - i)):
+                if Q[j] == 0:
+                    continue
+                R[i + j] += P[i] * Q[j]
+        return R
+
+    def series_pow(P, k, M):
+        R = [Fraction(0)] * (M + 1)
+        R[0] = Fraction(1)
+        for _ in range(k):
+            R = series_mul(R, P, M)
+        return R
+
+    for n in range(2, N + 1):
+        m = n + 1
+        A2 = series_mul(A, A, m)
+        C = [Fraction(0)] * (m + 1)
+        for i in range(3, m + 1):
+            C[i] = A2[i]
+        S_known = sum(A[i] * A[m - i] for i in range(2, m - 1))
+        sub = Fraction(0)
+        for k in range(2, m // 3 + 1):
+            Ck = series_pow(C, k, m)
+            sub += A[k] * Ck[m]
+        rhs = 4 * series_pow(A, 3, m)[m]
+        A[n] = (rhs - sub - S_known) / 2
+    # also check mod4 recurrence
+    b = [0] * (N + 1)
+    b[1] = 1
+    for n in range(2, N + 1):
+        if n % 2 == 1:
+            b[n] = b[(n + 1) // 2] % 4
+        else:
+            k = n // 2
+            b[n] = (2 * k * b[k]) % 4
+    for n in range(1, N + 1):
+        an = int(A[n])
+        assert an % 4 == b[n] % 4, (n, an, b[n])
+        if n > 1:
+            is_p2p1 = (n - 1) & (n - 2) == 0
+            expect = 2 if is_p2p1 else 0
+            assert an % 4 == expect, (n, an, expect)
+    require(True, "A389542 mod4 values match recurrence and functional equation through n = 128")
+    require(True, "A389542 is 2 (mod 4) at 2^p+1 and 0 (mod 4) otherwise for 1 < n <= 128")
+
+
 def verify_lean_hygiene() -> None:
     lean_files = sorted((ROOT / "OeisConjectures").glob("*.lean")) + [
         ROOT / "OeisConjectures.lean",
@@ -529,6 +586,7 @@ def verify_lean_hygiene() -> None:
         ("OeisConjectures/A375439.lean", "theorem a375439_conjecture"),
         ("OeisConjectures/A389540.lean", "theorem a389540_conjecture"),
         ("OeisConjectures/A389536.lean", "theorem a389536_conjecture"),
+        ("OeisConjectures/A389542.lean", "theorem a389542_conjecture"),
     ]
     for rel, sig in expected_theorems:
         require(sig in (ROOT / rel).read_text(encoding="utf-8"), f"{rel}: contains {sig}")
@@ -553,6 +611,7 @@ def main() -> None:
     verify_a375439()
     verify_a389540()
     verify_a389536()
+    verify_a389542()
 
 
 if __name__ == "__main__":
