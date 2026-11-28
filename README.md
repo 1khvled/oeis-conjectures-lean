@@ -4,7 +4,7 @@ This repository contains standalone, machine-checked Lean 4 resolutions of open 
 
 ## Current Verified Resolutions
 
-Current count: **16 verified resolutions** (1 disproved, 15 proved).
+Current count: **39 verified resolutions** (1 disproved, 38 proved).
 
 | Sequence | Verdict | Main theorem | Module |
 | --- | --- | --- | --- |

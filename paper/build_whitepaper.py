@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""Build the formal technical report on seven OEIS conjecture resolutions."""
+"""Build the formal technical report on thirty-nine OEIS conjecture resolutions."""
 import argparse
 import io
 from pathlib import Path
@@ -31,7 +31,7 @@ from reportlab.platypus import (
 HERE = Path(__file__).resolve().parent
 ROOT = HERE.parent
 OUTPUT = HERE / "oeis_conjectures_whitepaper.pdf"
-TITLE = "Machine-Checked Resolutions of Thirty-Five OEIS Conjectures"
+TITLE = "Machine-Checked Resolutions of Thirty-Nine OEIS Conjectures"
 AUTHOR = "1khvled"
 DATE_STR = "27 November 2026"
 
@@ -174,7 +174,7 @@ def page_frame(canvas, doc):
     canvas.saveState()
     canvas.setTitle(TITLE)
     canvas.setAuthor(AUTHOR)
-    canvas.setSubject("Machine-checked Lean 4 resolutions of thirty-five OEIS conjectures")
+    canvas.setSubject("Machine-checked Lean 4 resolutions of thirty-nine OEIS conjectures")
     canvas.setCreator("oeis-conjectures-lean whitepaper builder")
     canvas.setFillColor(MUTED)
     canvas.setFont("PaperSerif", 8.5)

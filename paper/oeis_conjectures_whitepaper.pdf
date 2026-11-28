@@ -1028,8 +1028,8 @@ endobj
 endobj
 99 0 obj
 <<
-/Author (1khvled) /CreationDate (D:20261128182335+01'00') /Creator (oeis-conjectures-lean whitepaper builder) /Keywords () /ModDate (D:20261128182335+01'00') /Producer (ReportLab PDF Library - \(opensource\)) 
-  /Subject (Machine-checked Lean 4 resolutions of thirty-five OEIS conjectures) /Title (Machine-Checked Resolutions of Thirty-Five OEIS Conjectures) /Trapped /False
+/Author (1khvled) /CreationDate (D:20261128183615+01'00') /Creator (oeis-conjectures-lean whitepaper builder) /Keywords () /ModDate (D:20261128183615+01'00') /Producer (ReportLab PDF Library - \(opensource\)) 
+  /Subject (Machine-checked Lean 4 resolutions of thirty-nine OEIS conjectures) /Title (Machine-Checked Resolutions of Thirty-Nine OEIS Conjectures) /Trapped /False
 >>
 endobj
 100 0 obj
@@ -1240,7 +1240,7 @@ xref
 trailer
 <<
 /ID 
-[<39ae7f793bd7e2ae6f8d8dc071722479><39ae7f793bd7e2ae6f8d8dc071722479>]
+[<4b62d14d925356f5c7f7b1f47d16129d><4b62d14d925356f5c7f7b1f47d16129d>]
 % ReportLab generated PDF document -- digest (opensource)
 
 /Info 99 0 R
