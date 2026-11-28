@@ -1,48 +1,29 @@
-# OEIS Open Conjectures — Machine-Checked Lean 4 Proofs & Disproofs
+# OEIS Open Conjectures — Lean 4 Formalizations
 
-Complete, standalone Lean 4 resolutions of ten conjectures from the
-[On-Line Encyclopedia of Integer Sequences (OEIS)](https://oeis.org/),
-accompanied by an executable witness binary, kernel axiom audit, Python
-exhaustive verification suite, GitHub Actions CI, and a reproducible technical white paper.
+This repository contains standalone, machine-checked Lean 4 resolutions of open conjectures from the [On-Line Encyclopedia of Integer Sequences (OEIS)](https://oeis.org/). Each resolution is formalized in core Lean 4 with `Init` only: no Mathlib, no `sorry`, no `admit`, no `native_decide`, and no custom axioms. Every theorem is backed by a kernel axiom audit, a small executable witness, independent Python verification, and a reproducible technical whitepaper.
 
-```text
-A364906 (DISPROVED): n = 1547 = 7 * 13 * 17, I(n) = [4, 6, 7], count = 1, inA319319 = false
-A362559 (PROVED)   : wsum(y) + wsum(rev(y)) = (len(y) + 1) * sum(y)
-A386580 (PROVED)   : HasDistinctRunPerm cs <-> HasDisjointStrictParts cs
-A138904 (PROVED)   : (exists w, ValidBinWord n w /\ rotCount w = d) <-> 1 <= d /\ d | n
-A368633 (PROVED)   : a(n) is odd iff n = 2^k - 1 for some k >= 0
-A380710 (PROVED)   : a(n) is odd iff n = 0 or n = 2^k for some k >= 0
-A326816 (PROVED)   : a(n) is odd iff n = 2^k for some k >= 0
-A368634 (PROVED)   : a(n) is odd iff n = 2^k - 1 for some k >= 0
-A368635 (PROVED)   : a(n) is odd iff n = 2^k - 1 for some k >= 0
-A368629 (PROVED)   : a(n) is odd iff n = 2^k - 1 for some k >= 0
-```
+## Current Verified Resolutions
 
-## Technical Report
+Current count: **10 verified resolutions** (1 disproved, 9 proved).
 
-**[Read the white paper (PDF) ->](paper/oeis_conjectures_whitepaper.pdf)**
+| Sequence | Verdict | Main theorem | Module |
+| --- | --- | --- | --- |
+| [A364906](https://oeis.org/A364906) | **Disproved** — minimal counterexample `n = 1547 = 7 * 13 * 17`, with an infinite family `91 * p_{2k+1}` | `OeisA364906.a364906_disproof` | [A364906.lean](OeisConjectures/A364906.lean) |
+| [A362559](https://oeis.org/A362559) | **Proved** — weighted-sum reversal identity | `OeisA362559.a362559_conjecture` | [A362559.lean](OeisConjectures/A362559.lean) |
+| [A386580](https://oeis.org/A386580) | **Proved** — distinct run-length permutations iff disjoint strict partitions | `OeisA386580.a386580_conjecture` | [A386580.lean](OeisConjectures/A386580.lean) |
+| [A138904](https://oeis.org/A138904) | **Proved** — binary rotational symmetry counts are exactly divisors of `n` | `OeisA138904.a138904_conjecture` | [A138904.lean](OeisConjectures/A138904.lean) |
+| [A368633](https://oeis.org/A368633) | **Proved** — odd coefficients exactly at degrees `2^k - 1` | `OeisA368633.a368633_conjecture` | [A368633.lean](OeisConjectures/A368633.lean) |
+| [A380710](https://oeis.org/A380710) | **Proved** — odd coefficients exactly at `0` and powers of two | `OeisA380710.a380710_conjecture` | [A380710.lean](OeisConjectures/A380710.lean) |
+| [A326816](https://oeis.org/A326816) | **Proved** — bitwise-AND recurrence is odd iff `n` is a power of two | `OeisA326816.a326816_conjecture` | [A326816.lean](OeisConjectures/A326816.lean) |
+| [A368634](https://oeis.org/A368634) | **Proved** — odd coefficients exactly at degrees `2^k - 1` | `OeisA368634.a368634_conjecture` | [A368634.lean](OeisConjectures/A368634.lean) |
+| [A368635](https://oeis.org/A368635) | **Proved** — odd coefficients exactly at degrees `2^k - 1` | `OeisA368635.a368635_conjecture` | [A368635.lean](OeisConjectures/A368635.lean) |
+| [A368629](https://oeis.org/A368629) | **Proved** — odd coefficients exactly at degrees `2^k - 1` | `OeisA368629.a368629_conjecture` | [A368629.lean](OeisConjectures/A368629.lean) |
 
-## Summary of Modules
+## Build and Verify
 
-| Sequence | Verdict | Main Theorem | Module |
-| :--- | :--- | :--- | :--- |
-| **[A364906](https://oeis.org/A364906)** | **Disproved** (`n = 1547`, family `91 * p_{2k+1}`) | `OeisA364906.a364906_disproof` | [A364906.lean](OeisConjectures/A364906.lean) |
-| **[A362559](https://oeis.org/A362559)** | **Proved** (reversal weighted-sum identity) | `OeisA362559.a362559_conjecture` | [A362559.lean](OeisConjectures/A362559.lean) |
-| **[A386580](https://oeis.org/A386580)** | **Proved** (pigeonhole merge + interleaving) | `OeisA386580.a386580_conjecture` | [A386580.lean](OeisConjectures/A386580.lean) |
-| **[A138904](https://oeis.org/A138904)** | **Proved** (subgroup periodicity + `(1 0^{p-1})^d`) | `OeisA138904.a138904_conjecture` | [A138904.lean](OeisConjectures/A138904.lean) |
-| **[A368633](https://oeis.org/A368633)** | **Proved** (mod-2 Frobenius recurrence) | `OeisA368633.a368633_conjecture` | [A368633.lean](OeisConjectures/A368633.lean) |
-| **[A380710](https://oeis.org/A380710)** | **Proved** (mod-2 quadratic/Frobenius recurrence) | `OeisA380710.a380710_conjecture` | [A380710.lean](OeisConjectures/A380710.lean) |
-| **[A326816](https://oeis.org/A326816)** | **Proved** (bitwise-AND involution pairing) | `OeisA326816.a326816_conjecture` | [A326816.lean](OeisConjectures/A326816.lean) |
-| **[A368634](https://oeis.org/A368634)** | **Proved** (mod-2 bisection/Catalan convolution) | `OeisA368634.a368634_conjecture` | [A368634.lean](OeisConjectures/A368634.lean) |
-| **[A368635](https://oeis.org/A368635)** | **Proved** (mod-2 bisection/Catalan convolution) | `OeisA368635.a368635_conjecture` | [A368635.lean](OeisConjectures/A368635.lean) |
-| **[A368629](https://oeis.org/A368629)** | **Proved** (mod-2 Frobenius/bisection recurrence) | `OeisA368629.a368629_conjecture` | [A368629.lean](OeisConjectures/A368629.lean) |
+Prerequisites: [Lean 4 / elan](https://leanprover.github.io/lean4/doc/setup.html) for the Lean toolchain, and Python 3 for the independent verification script. The whitepaper build additionally uses the packages in [`paper/requirements.txt`](paper/requirements.txt).
 
-## Verification
-
-The project uses core Lean `v4.36.0` (`Init` only; zero external dependencies, zero
-`sorry` placeholders, zero `native_decide`, and zero custom axioms).
-
-From the repository root, run:
+Run all checks from the repository root:
 
 ```sh
 lake build
@@ -51,14 +32,52 @@ lake exe oeis
 python3 scripts/verify_all.py
 ```
 
-### Axiom Report
+To rebuild the technical whitepaper:
 
-- `OeisA364906.counterexample_1547_eq`, `counterexample_1547_factors`, `a364906_1547_gcd_collision`: **empty** (no axioms)
-- `OeisA364906.a364906_disproof`, `OeisA362559.a362559_conjecture`: `[propext, Quot.sound]`
-- `OeisA386580.a386580_conjecture`, `OeisA138904.a138904_conjecture`, `OeisA368633.a368633_conjecture`, `OeisA380710.a380710_conjecture`, `OeisA326816.a326816_conjecture`, `OeisA368634.a368634_conjecture`, `OeisA368635.a368635_conjecture`, `OeisA368629.a368629_conjecture`: `[propext, Classical.choice, Quot.sound]`
+```sh
+python3 -m pip install -r paper/requirements.txt
+python3 paper/build_whitepaper.py --check
+```
 
-See [docs/SCOPE.md](docs/SCOPE.md) for the exact formalized scope and statements.
+## Axiom Report
+
+The Lean kernel axiom audit (`scripts/AxiomAudit.lean`) reports dependencies for the main theorems:
+
+- `OeisA364906.counterexample_1547_eq`, `counterexample_1547_factors`, `a364906_1547_gcd_collision`: **empty axiom report**.
+- `OeisA364906.a364906_disproof`, `OeisA364906.infinite_family_gcd_collision`, `OeisA362559.wsum_add_reverse`, `OeisA362559.a362559_conjecture`: `[propext, Quot.sound]`.
+- `OeisA364906.a364906_1547_unique`, `OeisA364906.infinite_family_unique`, `OeisA386580.a386580_conjecture`, `OeisA138904.a138904_conjecture`, `OeisA368633.a368633_conjecture`, `OeisA380710.a380710_conjecture`, `OeisA326816.a326816_conjecture`, `OeisA368634.a368634_conjecture`, `OeisA368635.a368635_conjecture`, `OeisA368629.a368629_conjecture`: `[propext, Classical.choice, Quot.sound]`.
+
+These are standard Lean axioms. There are no `sorryAx` dependencies and no custom axioms.
+
+## Repository Layout
+
+```text
+.
+├── OeisConjectures/          # One standalone Lean module per resolved sequence
+├── OeisConjectures.lean      # Public Lean entry point importing all modules
+├── Main.lean                 # Small executable witness (`lake exe oeis`)
+├── scripts/
+│   ├── AxiomAudit.lean       # Kernel axiom audit via `#print axioms`
+│   └── verify_all.py         # Independent Python checks and Lean hygiene checks
+├── docs/SCOPE.md             # Formalized statement scope for each resolution
+├── paper/                    # Whitepaper source and generated PDF
+├── .github/workflows/lean.yml
+├── lakefile.toml
+└── lean-toolchain
+```
+
+## Scope and Honesty
+
+- **Lean proofs are the result.** The formal theorems in `OeisConjectures/` are the machine-checked claims.
+- **Python checks are evidence.** `scripts/verify_all.py` independently re-computes finite data, checks initial terms, and enforces basic Lean hygiene. Finite checks are useful evidence, not a substitute for proof.
+- **Out of scope: A091713.** A091713 was inspected and intentionally skipped because its gap is not formalized in the form needed for this repository's short, exact proof style.
+- **No exaggerated claims.** Each module states the exact formalized theorem. If a sequence has a derived parity recurrence in Lean, the module documents how that recurrence follows from the OEIS generating-function definition.
+
+## Technical Report
+
+- [Whitepaper PDF](paper/oeis_conjectures_whitepaper.pdf)
+- [Formal scope notes](docs/SCOPE.md)
 
 ## License
 
-Available under the [MIT license](LICENSE).
+[MIT](LICENSE)
