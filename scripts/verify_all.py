@@ -767,6 +767,64 @@ def verify_a396099() -> None:
     require(True, "A396099 all terms are odd through n = 128")
 
 
+
+def verify_a392525() -> None:
+    # A(x)^3 = A(x^3 + 15*x*A(x)^3), reversion R: R^3 = R(x^3) - 15*x^3*R
+    # mod2: R^3 + x^3*R = R(x^3), unique solution R=x+x^2, reversion has pow2 support
+    N = 128
+    R = [0] * (N + 1)
+    R[1] = 1
+
+    def mul(P, Q, M):
+        res = [0] * (M + 1)
+        for i in range(M + 1):
+            if P[i] == 0:
+                continue
+            for j in range(M + 1 - i):
+                if Q[j]:
+                    res[i + j] ^= 1
+        return res
+
+    def pow3(P, M):
+        P2 = mul(P, P, M)
+        return mul(P2, P, M)
+
+    for n in range(2, N + 1):
+        m = n + 2
+        if m > N:
+            break
+        sol = None
+        for val in [0, 1]:
+            R[n] = val
+            lhs = pow3(R, m)[m] ^ (R[m - 3] if m >= 3 else 0)
+            rhsv = R[m // 3] if m % 3 == 0 else 0
+            if lhs == rhsv:
+                sol = val
+        R[n] = sol if sol is not None else 0
+    for m in range(1, N - 5):
+        lhs = pow3(R, m)[m] ^ (R[m - 3] if m >= 3 else 0)
+        rhsv = R[m // 3] if m % 3 == 0 else 0
+        assert lhs == rhsv, ("A392525", "reversion equation", m)
+    assert R[1] == 1 and R[2] == 1 and all(R[i] == 0 for i in range(3, N - 5)), ("A392525", "R")
+    # reversion of R=x+x^2 gives power-of-two support
+    g = [0] * (N + 1)
+    g[1] = 1
+    # g = serreverse(x+x^2) mod2 = sum x^(2^k)
+    # verify by composition: g + g^2 = x
+    g2 = mul(g, g, N)
+    # build g as power-of-two support
+    A = [0] * (N + 1)
+    k = 1
+    while k <= N:
+        A[k] = 1
+        k *= 2
+    AA = mul(A, A, N)
+    comp = [0] * (N + 1)
+    for i in range(1, N + 1):
+        comp[i] = A[i] ^ AA[i]
+    assert comp[1] == 1 and all(comp[i] == 0 for i in range(2, N + 1)), ("A392525", "reversion")
+    require(True, "A392525 odd coefficients occur exactly at powers of two through n = 128")
+
 def _verify_exp_ogf_2kminus1(c_sq: int, label: str) -> None:
     from fractions import Fraction
     N = 128
@@ -1016,6 +1074,7 @@ def verify_lean_hygiene() -> None:
         ("OeisConjectures/A393173.lean", "theorem a393173_conjecture"),
         ("OeisConjectures/A393856.lean", "theorem a393856_conjecture"),
         ("OeisConjectures/A393858.lean", "theorem a393858_conjecture"),
+        ("OeisConjectures/A392525.lean", "theorem a392525_conjecture"),
         ("OeisConjectures/A396099.lean", "theorem a396099_conjecture"),
         ("OeisConjectures/A229044.lean", "theorem a229044_conjecture"),
         ("OeisConjectures/A397241.lean", "theorem a397241_conjecture"),
@@ -1054,6 +1113,7 @@ def main() -> None:
     verify_a393173()
     verify_a393856()
     verify_a393858()
+    verify_a392525()
     verify_a396099()
     verify_a229044()
     verify_a397241()

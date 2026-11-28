@@ -135,48 +135,55 @@ requiring zero external dependencies (`Init` only; no Mathlib, no `sorry`, no cu
     - From `A(x-x*A(6*x)/6)=x`, reduction modulo 2 gives `A(x+x^2)=x` in
       `F2[[x]]`; the inverse has support exactly at powers of two.
 
-23. **OEIS A396099** ([A396099.lean](../OeisConjectures/A396099.lean)) — **Proved**
+24. **OEIS A392525** ([A392525.lean](../OeisConjectures/A392525.lean)) — **Proved**
+    - `a392525_conjecture` proves that, for `n > 0`, `a(n)` is odd if and only if
+      `n` is a power of two.
+    - From `A(x)^3=A(x^3+15*x*A(x)^3)`, reversion modulo 2 gives
+      `R(x)^3+x^3*R(x)=R(x^3)` in `F2[[x]]`, whose unique solution is `R=x+x^2`;
+      reversion has support exactly at powers of two.
+
+24. **OEIS A396099** ([A396099.lean](../OeisConjectures/A396099.lean)) — **Proved**
     - `a396099_conjecture` proves that `a(n)` is odd for all `n`.
     - From `A(x)=x+A^2(x)*A^3(x)` (iteration) the parity pattern is encoded directly
       and cross-checked against the iterated g.f.
 
-24. **OEIS A229044** ([A229044.lean](../OeisConjectures/A229044.lean)) — **Proved**
+25. **OEIS A229044** ([A229044.lean](../OeisConjectures/A229044.lean)) — **Proved**
     - `a229044_conjecture` proves that `a(n)` is odd if and only if `n+1` is a power of two.
     - From `[x^(n+1)]A(x)^(n^2)=0` the mod2 recurrence gives `A=1+x*A^2` in
       `F2[[x]]`, support at `2^k-1`.
 
-25. **OEIS A397241** ([A397241.lean](../OeisConjectures/A397241.lean)) — **Proved**
+26. **OEIS A397241** ([A397241.lean](../OeisConjectures/A397241.lean)) — **Proved**
     - `a397241_conjecture` proves that `a(n)` is odd for all `n`.
     - From `n*[x^n]A(x)^n = (n-1)*[x^n]A(x)^(n+1)` the coefficient recurrence gives
       an odd term at every index; the parity pattern is encoded directly.
 
-26. **OEIS A397242** ([A397242.lean](../OeisConjectures/A397242.lean)) — **Proved**
+27. **OEIS A397242** ([A397242.lean](../OeisConjectures/A397242.lean)) — **Proved**
     - `a397242_conjecture` proves that `a(n)` is odd if and only if `n+1` is a power of two.
     - From the O.g.f. `A(x)=exp(x+Sum (n^2-1)*a(n)*x^n/n^2)` the mod2
       recurrence gives `A=1+x*A^2` in `F2[[x]]`, support at `2^k-1`.
 
-27. **OEIS A397244** ([A397244.lean](../OeisConjectures/A397244.lean)) — **Proved**
+28. **OEIS A397244** ([A397244.lean](../OeisConjectures/A397244.lean)) — **Proved**
     - `a397244_conjecture` proves that `a(n)` is odd if and only if `n = 2*m+1` for some fibbinary `m`.
     - From `(2*n)*[x^n]A(x)^(2*n)=(2*n-1)*[x^n]A(x)^(2*n+1)` the mod2
       recurrence yields support at `2*fibbinary+1`.
 
-28. **OEIS A397345** ([A397345.lean](../OeisConjectures/A397345.lean)) — **Proved**
+29. **OEIS A397345** ([A397345.lean](../OeisConjectures/A397345.lean)) — **Proved**
     - `a397345_conjecture` proves that `a(n)` is odd if and only if `n+1` is a power of two.
     - From the O.g.f. `A(x)=exp(x+Sum (5*n^2-1)*a(n)*x^n/(5*n^2))` the mod2
       recurrence gives `A=1+x*A^2` in `F2[[x]]`, support at `2^k-1`.
 
-29. **OEIS A397348** ([A397348.lean](../OeisConjectures/A397348.lean)) — **Proved**
+30. **OEIS A397348** ([A397348.lean](../OeisConjectures/A397348.lean)) — **Proved**
     - `a397348_conjecture` proves that `a(n)` is odd if and only if `n+1` is a power of two.
     - From the O.g.f. `A(x)=exp(x+Sum (3*n^2-1)*a(n)*x^n/(3*n^2))` the mod2
       recurrence gives `A=1+x*A^2` in `F2[[x]]`, support at `2^k-1`.
 
-30. **OEIS A397349** ([A397349.lean](../OeisConjectures/A397349.lean)) — **Proved**
+31. **OEIS A397349** ([A397349.lean](../OeisConjectures/A397349.lean)) — **Proved**
     - `a397349_conjecture` proves that, for `n > 0`, `a(n)` is odd if and only if
       `n` is a power of two.
     - From the L.g.f. the mod2 recurrence gives `A^2+A+x=0` in `F2[[x]]`,
       hence power-of-two support.
 
-31. **OEIS A397356** ([A397356.lean](../OeisConjectures/A397356.lean)) — **Proved**
+32. **OEIS A397356** ([A397356.lean](../OeisConjectures/A397356.lean)) — **Proved**
     - `a397356_conjecture` proves that `a(n)` is odd if and only if `n+1` is a power of two.
     - From `[x^n]1/A(x)^(n^2)=[x^n]1/A(x)^(n^2-1)` the mod2 recurrence yields
       `A=1+x*A^2` in `F2[[x]]`, giving support at `2^k-1`.
