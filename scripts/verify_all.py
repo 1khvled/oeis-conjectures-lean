@@ -617,6 +617,50 @@ def verify_a393173() -> None:
     _verify_a39317x(2, "A393173")
 
 
+def _verify_exp_ogf_2kminus1(c_sq: int, label: str) -> None:
+    from fractions import Fraction
+    N = 128
+    a = [Fraction(0)] * (N + 1)
+    a[0] = Fraction(1); a[1] = Fraction(1)
+    for n in range(2, N + 1):
+        s = a[n - 1]
+        for k in range(2, n):
+            s += Fraction(c_sq * k * k - 1, c_sq * k) * a[k] * a[n - k]
+        a[n] = c_sq * n * s
+    for n in range(0, N + 1):
+        odd = int(a[n]) % 2 == 1
+        is_pred_pow2 = ((n + 1) & n) == 0
+        assert odd == is_pred_pow2, (label, n, int(a[n]))
+    require(True, f"{label} odd coefficients occur exactly at 2^k-1 through n = 128")
+
+
+def verify_a397345() -> None:
+    _verify_exp_ogf_2kminus1(5, "A397345")
+
+
+def verify_a397348() -> None:
+    _verify_exp_ogf_2kminus1(3, "A397348")
+
+
+def verify_a397349() -> None:
+    from fractions import Fraction
+    N = 128
+    a = [Fraction(0)] * (N + 1)
+    g = [Fraction(0)] * (N + 1)
+    g[0] = Fraction(1); g[1] = Fraction(1); a[1] = Fraction(1)
+    for n in range(2, N + 1):
+        s = Fraction(0)
+        for k in range(1, n):
+            s += a[k] * g[n - k]
+        a[n] = (3 * n * n - 1) * s
+        g[n] = Fraction(3 * n, 3 * n * n - 1) * a[n]
+    for n in range(1, N + 1):
+        odd = int(a[n]) % 2 == 1
+        is_pow2 = (n & (n - 1)) == 0
+        assert odd == is_pow2, ("A397349", n, int(a[n]))
+    require(True, "A397349 odd coefficients occur exactly at powers of two through n = 128")
+
+
 def verify_a397356() -> None:
     # mod2 verification from defining coefficient condition
     N = 128
@@ -699,6 +743,9 @@ def verify_lean_hygiene() -> None:
         ("OeisConjectures/A389542.lean", "theorem a389542_conjecture"),
         ("OeisConjectures/A393170.lean", "theorem a393170_conjecture"),
         ("OeisConjectures/A393173.lean", "theorem a393173_conjecture"),
+        ("OeisConjectures/A397345.lean", "theorem a397345_conjecture"),
+        ("OeisConjectures/A397348.lean", "theorem a397348_conjecture"),
+        ("OeisConjectures/A397349.lean", "theorem a397349_conjecture"),
         ("OeisConjectures/A397356.lean", "theorem a397356_conjecture"),
     ]
     for rel, sig in expected_theorems:
@@ -727,6 +774,9 @@ def main() -> None:
     verify_a389542()
     verify_a393170()
     verify_a393173()
+    verify_a397345()
+    verify_a397348()
+    verify_a397349()
     verify_a397356()
 
 

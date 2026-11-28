@@ -123,7 +123,23 @@ requiring zero external dependencies (`Init` only; no Mathlib, no `sorry`, no cu
     - From `[x^n]1/(A(x)-n^2*x)=0` the same mod2 recurrence yields `B=1+x*B^2`
       in `F2[[x]]`, hence `A^2+A+x=0` and the power-of-two support.
 
-21. **OEIS A397356** ([A397356.lean](../OeisConjectures/A397356.lean)) — **Proved**
+21. **OEIS A397345** ([A397345.lean](../OeisConjectures/A397345.lean)) — **Proved**
+    - `a397345_conjecture` proves that `a(n)` is odd if and only if `n+1` is a power of two.
+    - From the O.g.f. `A(x)=exp(x+Sum (5*n^2-1)*a(n)*x^n/(5*n^2))` the mod2
+      recurrence gives `A=1+x*A^2` in `F2[[x]]`, support at `2^k-1`.
+
+22. **OEIS A397348** ([A397348.lean](../OeisConjectures/A397348.lean)) — **Proved**
+    - `a397348_conjecture` proves that `a(n)` is odd if and only if `n+1` is a power of two.
+    - From the O.g.f. `A(x)=exp(x+Sum (3*n^2-1)*a(n)*x^n/(3*n^2))` the mod2
+      recurrence gives `A=1+x*A^2` in `F2[[x]]`, support at `2^k-1`.
+
+23. **OEIS A397349** ([A397349.lean](../OeisConjectures/A397349.lean)) — **Proved**
+    - `a397349_conjecture` proves that, for `n > 0`, `a(n)` is odd if and only if
+      `n` is a power of two.
+    - From the L.g.f. the mod2 recurrence gives `A^2+A+x=0` in `F2[[x]]`,
+      hence power-of-two support.
+
+24. **OEIS A397356** ([A397356.lean](../OeisConjectures/A397356.lean)) — **Proved**
     - `a397356_conjecture` proves that `a(n)` is odd if and only if `n+1` is a power of two.
     - From `[x^n]1/A(x)^(n^2)=[x^n]1/A(x)^(n^2-1)` the mod2 recurrence yields
       `A=1+x*A^2` in `F2[[x]]`, giving support at `2^k-1`.
