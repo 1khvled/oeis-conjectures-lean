@@ -672,6 +672,42 @@ def verify_a397242() -> None:
     _verify_exp_ogf_2kminus1(1, "A397242")
 
 
+def verify_a397244() -> None:
+    from fractions import Fraction
+    N = 128
+    A = [Fraction(0)] * (N + 1)
+    A[0] = Fraction(1); A[1] = Fraction(1)
+    def series_mul(P, Q, M):
+        R = [Fraction(0)] * (M + 1)
+        for i in range(M + 1):
+            if P[i] == 0: continue
+            for j in range(M + 1 - i):
+                if Q[j] == 0: continue
+                R[i + j] += P[i] * Q[j]
+        return R
+    def series_pow(P, k, M):
+        R = [Fraction(0)] * (M + 1); R[0] = Fraction(1)
+        base = P[:M + 1]
+        while k > 0:
+            if k & 1: R = series_mul(R, base, M)
+            base = series_mul(base, base, M)
+            k >>= 1
+        return R
+    for n in range(2, N + 1):
+        B = [Fraction(0)] * (N + 1)
+        for i in range(n): B[i] = A[i]
+        B2n = series_pow(B, 2 * n, n)
+        B2n1 = series_pow(B, 2 * n + 1, n)
+        A[n] = (2 * n - 1) * B2n1[n] - 2 * n * B2n[n]
+    def is_fibbinary(x):
+        return (x & (x >> 1)) == 0
+    for n in range(1, N + 1):
+        odd = int(A[n]) % 2 == 1
+        pred = (n % 2 == 1) and is_fibbinary((n - 1) // 2)
+        assert odd == pred, ("A397244", n, int(A[n]))
+    require(True, "A397244 odd coefficients occur exactly at 2*fibbinary+1 through n = 128")
+
+
 def verify_a397345() -> None:
     _verify_exp_ogf_2kminus1(5, "A397345")
 
@@ -783,6 +819,7 @@ def verify_lean_hygiene() -> None:
         ("OeisConjectures/A393173.lean", "theorem a393173_conjecture"),
         ("OeisConjectures/A229044.lean", "theorem a229044_conjecture"),
         ("OeisConjectures/A397242.lean", "theorem a397242_conjecture"),
+        ("OeisConjectures/A397244.lean", "theorem a397244_conjecture"),
         ("OeisConjectures/A397345.lean", "theorem a397345_conjecture"),
         ("OeisConjectures/A397348.lean", "theorem a397348_conjecture"),
         ("OeisConjectures/A397349.lean", "theorem a397349_conjecture"),
@@ -816,6 +853,7 @@ def main() -> None:
     verify_a393173()
     verify_a229044()
     verify_a397242()
+    verify_a397244()
     verify_a397345()
     verify_a397348()
     verify_a397349()
