@@ -705,6 +705,68 @@ def verify_a393858() -> None:
     require(True, "A393858 odd coefficients occur exactly at powers of two through n = 128")
 
 
+def verify_a396099() -> None:
+    # A(x) = x + A^2(x)*A^3(x), A^k iteration. A = serreverse(x - A*A(A(x)))
+    N = 128
+
+    def mul(P, Q, M):
+        R = [0] * (M + 1)
+        for i in range(M + 1):
+            if P[i] == 0:
+                continue
+            for j in range(M + 1 - i):
+                if Q[j]:
+                    R[i + j] ^= 1
+        return R
+
+    def compose(P, Q, M):
+        R = [0] * (M + 1)
+        Qpow = [0] * (M + 1)
+        Qpow[0] = 1
+        for i in range(M + 1):
+            if P[i]:
+                for j in range(M + 1):
+                    R[j] ^= Qpow[j]
+            Qpow = mul(Qpow, Q, M)
+        return R
+
+    def serrev(f, M):
+        g = [0] * (M + 1)
+        g[1] = f[1] % 2
+        pows = [f[: M + 1]]
+        for k in range(1, M):
+            r = [0] * (M + 1)
+            prev = pows[k - 1]
+            for i in range(M + 1):
+                if prev[i] == 0:
+                    continue
+                for j in range(M + 1 - i):
+                    if f[j]:
+                        r[i + j] ^= 1
+            pows.append(r)
+        for n in range(2, M + 1):
+            s = 0
+            for k in range(1, n):
+                if g[k] and pows[k - 1][n]:
+                    s ^= 1
+            g[n] = s
+        return g
+
+    A = [0] * (N + 1)
+    A[1] = 1
+    for _ in range(N + 2):
+        AA = compose(A, A, N)
+        h = [0] * (N + 1)
+        h[1] = 1
+        prod = mul(A, AA, N)
+        for i in range(2, N + 1):
+            h[i] = prod[i] % 2
+        A = serrev(h, N)
+    for n in range(1, N + 1):
+        assert A[n] == 1, ("A396099", n, A[n])
+    require(True, "A396099 all terms are odd through n = 128")
+
+
 def _verify_exp_ogf_2kminus1(c_sq: int, label: str) -> None:
     from fractions import Fraction
     N = 128
@@ -954,6 +1016,7 @@ def verify_lean_hygiene() -> None:
         ("OeisConjectures/A393173.lean", "theorem a393173_conjecture"),
         ("OeisConjectures/A393856.lean", "theorem a393856_conjecture"),
         ("OeisConjectures/A393858.lean", "theorem a393858_conjecture"),
+        ("OeisConjectures/A396099.lean", "theorem a396099_conjecture"),
         ("OeisConjectures/A229044.lean", "theorem a229044_conjecture"),
         ("OeisConjectures/A397241.lean", "theorem a397241_conjecture"),
         ("OeisConjectures/A397242.lean", "theorem a397242_conjecture"),
@@ -991,6 +1054,7 @@ def main() -> None:
     verify_a393173()
     verify_a393856()
     verify_a393858()
+    verify_a396099()
     verify_a229044()
     verify_a397241()
     verify_a397242()
