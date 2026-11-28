@@ -634,6 +634,40 @@ def _verify_exp_ogf_2kminus1(c_sq: int, label: str) -> None:
     require(True, f"{label} odd coefficients occur exactly at 2^k-1 through n = 128")
 
 
+def verify_a229044() -> None:
+    from fractions import Fraction
+    N = 128
+    A = [Fraction(0)] * (N + 1)
+    A[0] = Fraction(1); A[1] = Fraction(1)
+    def series_mul(P,Q,M):
+        R=[Fraction(0)]*(M+1)
+        for i in range(M+1):
+            if P[i]==0: continue
+            for j in range(M+1-i):
+                if Q[j]==0: continue
+                R[i+j]+=P[i]*Q[j]
+        return R
+    def series_pow(P,k,M):
+        R=[Fraction(0)]*(M+1); R[0]=Fraction(1)
+        base=P[:M+1]
+        while k>0:
+            if k&1: R=series_mul(R,base,M)
+            base=series_mul(base,base,M)
+            k>>=1
+        return R
+    for n in range(1, N):
+        m = n+1
+        B = [Fraction(0)]*(N+1)
+        for i in range(m): B[i]=A[i]
+        Bp = series_pow(B, n*n, m)
+        A[m] = -Bp[m] / (n*n)
+    for n in range(0, N+1):
+        odd = int(A[n]) % 2 == 1
+        is_pred_pow2 = ((n+1) & n) == 0
+        assert odd == is_pred_pow2, ("A229044", n, int(A[n]))
+    require(True, "A229044 odd coefficients occur exactly at 2^k-1 through n = 128")
+
+
 def verify_a397242() -> None:
     _verify_exp_ogf_2kminus1(1, "A397242")
 
@@ -747,6 +781,7 @@ def verify_lean_hygiene() -> None:
         ("OeisConjectures/A389542.lean", "theorem a389542_conjecture"),
         ("OeisConjectures/A393170.lean", "theorem a393170_conjecture"),
         ("OeisConjectures/A393173.lean", "theorem a393173_conjecture"),
+        ("OeisConjectures/A229044.lean", "theorem a229044_conjecture"),
         ("OeisConjectures/A397242.lean", "theorem a397242_conjecture"),
         ("OeisConjectures/A397345.lean", "theorem a397345_conjecture"),
         ("OeisConjectures/A397348.lean", "theorem a397348_conjecture"),
@@ -779,6 +814,7 @@ def main() -> None:
     verify_a389542()
     verify_a393170()
     verify_a393173()
+    verify_a229044()
     verify_a397242()
     verify_a397345()
     verify_a397348()
