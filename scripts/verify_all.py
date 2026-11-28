@@ -923,6 +923,41 @@ def verify_a396102() -> None:
         assert A[n] % mod == 1, ("A396102", n, A[n])
     require(True, "A396102 all coefficients are 1 mod 3 through n = 80")
 
+
+def verify_a396093() -> None:
+    # A(x) = B(B(B(x))), B(x)=x/(1-x)^2, rational g.f. mod2 parity
+    N = 256
+
+    def mul(P, Q, M):
+        R = [0] * (M + 1)
+        for i in range(M + 1):
+            if P[i] == 0:
+                continue
+            for j in range(M + 1 - i):
+                if Q[j]:
+                    R[i + j] ^= P[i] & Q[j]
+        return R
+
+    num = [0] * (N + 1)
+    num[1] = 1
+    p1 = [0] * (N + 1); p1[0] = 1; p1[2] = 1
+    p2 = [0] * (N + 1); p2[0] = 1; p2[2] = 1; p2[4] = 1
+    num = mul(num, p1, N)
+    num = mul(num, p2, N)
+    den = [0] * 9
+    den[0] = 1; den[2] = 1; den[4] = 1; den[6] = 1; den[8] = 1
+    A = [0] * (N + 1)
+    for i in range(N + 1):
+        val = num[i]
+        for j in range(1, min(8, i) + 1):
+            if den[j] and A[i - j]:
+                val ^= A[i - j]
+        A[i] = val % 2
+    for n in range(1, N + 1):
+        want = 1 if (n % 2 == 1 and n % 5 != 0) else 0
+        assert A[n] == want, ("A396093", n, A[n], want)
+    require(True, "A396093 parity matches: odd iff n odd and n%5!=0 through n = 256")
+
 def _verify_exp_ogf_2kminus1(c_sq: int, label: str) -> None:
     from fractions import Fraction
     N = 128
@@ -1174,6 +1209,7 @@ def verify_lean_hygiene() -> None:
         ("OeisConjectures/A393858.lean", "theorem a393858_conjecture"),
         ("OeisConjectures/A392525.lean", "theorem a392525_conjecture"),
         ("OeisConjectures/A177775.lean", "theorem a177775_conjecture"),
+        ("OeisConjectures/A396093.lean", "theorem a396093_even_even_indices"),
         ("OeisConjectures/A396099.lean", "theorem a396099_conjecture"),
         ("OeisConjectures/A396102.lean", "theorem a396102_conjecture"),
         ("OeisConjectures/A229044.lean", "theorem a229044_conjecture"),

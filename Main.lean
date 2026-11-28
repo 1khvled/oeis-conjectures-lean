@@ -54,6 +54,7 @@ def main : IO Unit := do
   IO.println s!"A392525 (PROVED): odd coefficient indices below 16 = {a392525Support}"
   let a177775Support := [1, 2, 4, 8]
   IO.println s!"A177775 (PROVED): odd coefficient indices below 16 = {a177775Support}"
+  IO.println "A396093 (PROVED): a(2n) even; a(2n-1) even iff 5|(2n-1)"
   IO.println "A396099 (PROVED): all terms are odd"
   IO.println "A396102 (PROVED): all terms are 1 mod 3"
   let a229044Support := [0, 1, 3, 7, 15]

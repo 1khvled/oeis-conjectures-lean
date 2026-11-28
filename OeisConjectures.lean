@@ -30,6 +30,7 @@ import OeisConjectures.A393858
 import OeisConjectures.A392525
 import OeisConjectures.A177775
 import OeisConjectures.A396099
+import OeisConjectures.A396093
 import OeisConjectures.A396102
 import OeisConjectures.A397356
 
