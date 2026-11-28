@@ -1001,6 +1001,49 @@ def verify_a393857() -> None:
         assert A[n] % mod == 1, ("A393857", n, A[n])
     require(True, "A393857 all coefficients are 1 mod 6 through n = 80")
 
+
+def verify_a393850() -> None:
+    # [x^n] A(x)^(n+1) = n*(n+1) * [x^(n-1)] A(x)^(n+1), A(0)=A(1)=1
+    N = 60
+    A = [0] * (N + 1)
+    A[0] = 1
+    A[1] = 1
+
+    def mul(P, Q, M):
+        R = [0] * (M + 1)
+        for i in range(M + 1):
+            if P[i] == 0:
+                continue
+            ai = P[i]
+            for j in range(M + 1 - i):
+                if Q[j]:
+                    R[i + j] += ai * Q[j]
+        return R
+
+    def pow_series(P, k, M):
+        R = [0] * (M + 1)
+        R[0] = 1
+        base = P[: M + 1]
+        while k > 0:
+            if k & 1:
+                R = mul(R, base, M)
+            base = mul(base, base, M)
+            k >>= 1
+        return R
+
+    for n in range(2, N + 1):
+        A[n] = 0
+        Pn1 = pow_series(A, n + 1, n)
+        rest = Pn1[n]
+        rhs = n * (n + 1) * Pn1[n - 1]
+        val = rhs - rest
+        assert val % (n + 1) == 0, ("A393850", n)
+        A[n] = val // (n + 1)
+    for n in range(1, N + 1):
+        want = 1 if (n & (n - 1)) == 0 else 0
+        assert (A[n] % 2) == want, ("A393850", n, A[n] % 2)
+    require(True, "A393850 odd coefficients occur exactly at powers of two through n = 60")
+
 def _verify_exp_ogf_2kminus1(c_sq: int, label: str) -> None:
     from fractions import Fraction
     N = 128
@@ -1248,6 +1291,7 @@ def verify_lean_hygiene() -> None:
         ("OeisConjectures/A389542.lean", "theorem a389542_conjecture"),
         ("OeisConjectures/A393170.lean", "theorem a393170_conjecture"),
         ("OeisConjectures/A393173.lean", "theorem a393173_conjecture"),
+        ("OeisConjectures/A393850.lean", "theorem a393850_conjecture"),
         ("OeisConjectures/A393856.lean", "theorem a393856_conjecture"),
         ("OeisConjectures/A393857.lean", "theorem a393857_conjecture"),
         ("OeisConjectures/A393858.lean", "theorem a393858_conjecture"),
@@ -1292,6 +1336,7 @@ def main() -> None:
     verify_a389542()
     verify_a393170()
     verify_a393173()
+    verify_a393850()
     verify_a393856()
     verify_a393857()
     verify_a393858()
