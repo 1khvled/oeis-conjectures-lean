@@ -28,6 +28,7 @@ import OeisConjectures.A397349
 import OeisConjectures.A393856
 import OeisConjectures.A393858
 import OeisConjectures.A392525
+import OeisConjectures.A177775
 import OeisConjectures.A396099
 import OeisConjectures.A397356
 
@@ -58,6 +59,7 @@ Public entry point re-exporting all thirty-three standalone OEIS resolutions:
 - `OeisA393856` (proved parity support is powers of two from the Lagrange-inversion g.f.)
 - `OeisA393858` (proved parity support is powers of two from the Lagrange-inversion g.f.)
 - `OeisA392525` (proved parity support is powers of two from the reversion g.f.)
+- `OeisA177775` (proved parity support is powers of two from the iteration g.f.)
 - `OeisA396099` (proved all terms are odd from the iterated g.f. recurrence)
 - `OeisA229044` (proved parity support is `2^k-1` from the coefficient-extraction g.f.)
 - `OeisA397241` (proved all terms are odd from the coefficient-extraction g.f. recurrence)
