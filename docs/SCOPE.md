@@ -81,6 +81,12 @@ requiring zero external dependencies (`Init` only; no Mathlib, no `sorry`, no cu
       With `R(y)^2=T(y)` and Frobenius in characteristic 2, `r_m ≡ t_{2*m} ≡ a(m) (mod 2)`,
       giving the Mersenne support.
 
+14. **OEIS A397588** ([A397588.lean](../OeisConjectures/A397588.lean)) — **Proved**
+    - `a397588_conjecture` proves that, for `n >= 1`, `a(n)` is odd exactly when
+      `n = 2^k` for some `k >= 0`.
+    - From `A(x)=x+(x*A(x)^2)'` one gets `a(n)=(n+1)*sum_{k=1}^{n-1}a(k)a(n-k)`.
+      Mod 2, odd `n>=3` vanish by pairing, and `a(2m) ≡ a(m)`, giving the power-of-two support.
+
 Build, axiom audit (`scripts/AxiomAudit.lean`), executable check (`lake exe oeis`),
 and Python independent verification (`scripts/verify_all.py`) are configured in
 [CI](.github/workflows/lean.yml) and documented in [README.md](../README.md).

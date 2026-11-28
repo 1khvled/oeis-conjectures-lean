@@ -363,6 +363,21 @@ def verify_a368593() -> None:
     require(True, "A368593 odd coefficients occur exactly at degrees 2^k - 1 through n = 128")
 
 
+def verify_a397588() -> None:
+    N = 128
+    a = [0] * (N + 1)
+    a[1] = 1
+    for n in range(2, N + 1):
+        s = sum(a[k] * a[n - k] for k in range(1, n))
+        a[n] = (n + 1) * s
+    require(a[1:11] == [1, 3, 24, 285, 4284, 75978, 1530720, 34237485, 837481140, 22170740526],
+            "A397588 initial terms reproduced from the differential recurrence")
+    support = {2**k for k in range(8) if 2**k <= N}
+    for n in range(1, N + 1):
+        assert (a[n] % 2 == 1) == (n in support), (n, a[n])
+    require(True, "A397588 odd terms occur exactly at powers of two through n = 128")
+
+
 def verify_lean_hygiene() -> None:
     lean_files = sorted((ROOT / "OeisConjectures").glob("*.lean")) + [
         ROOT / "OeisConjectures.lean",
@@ -386,6 +401,7 @@ def verify_lean_hygiene() -> None:
         ("OeisConjectures/A368628.lean", "theorem a368628_conjecture"),
         ("OeisConjectures/A368626.lean", "theorem a368626_conjecture"),
         ("OeisConjectures/A368593.lean", "theorem a368593_conjecture"),
+        ("OeisConjectures/A397588.lean", "theorem a397588_conjecture"),
     ]
     for rel, sig in expected_theorems:
         require(sig in (ROOT / rel).read_text(encoding="utf-8"), f"{rel}: contains {sig}")
@@ -406,6 +422,7 @@ def main() -> None:
     verify_a368628()
     verify_a368626()
     verify_a368593()
+    verify_a397588()
 
 
 if __name__ == "__main__":
