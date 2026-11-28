@@ -236,6 +236,8 @@ def build_pdf() -> None:
          p("<b>Proved</b>", "table"), p("<font name='PaperMono' size='8'>a397588_conjecture</font>", "table")],
         [p("A375439", "table"), p("Coefficients are odd exactly at 3<sup>k</sup> and 2&middot;3<sup>k</sup>", "table"),
          p("<b>Proved</b>", "table"), p("<font name='PaperMono' size='8'>a375439_conjecture</font>", "table")],
+        [p("A389540", "table"), p("Coefficients are odd exactly at powers of two", "table"),
+         p("<b>Proved</b>", "table"), p("<font name='PaperMono' size='8'>a389540_conjecture</font>", "table")],
     ]
     summary_table = Table(summary_rows, colWidths=[56, WIDTH - 230, 58, 116], hAlign="LEFT")
     summary_table.setStyle(TableStyle([
@@ -250,12 +252,12 @@ def build_pdf() -> None:
     ]))
 
     story += [
-        p("Machine-Checked Resolutions of Fifteen<br/>Conjectures from the OEIS", "title"),
+        p("Machine-Checked Resolutions of Sixteen<br/>Conjectures from the OEIS", "title"),
         p(AUTHOR, "author"),
         p(DATE_STR, "date"),
         p("Abstract", "abstract_label"),
         p(
-            "We present complete, standalone Lean 4.36.0 formalizations resolving fifteen "
+            "We present complete, standalone Lean 4.36.0 formalizations resolving sixteen "
             "combinatorial and number-theoretic conjectures from the On-Line Encyclopedia of "
             "Integer Sequences (OEIS): <b>A364906</b> (disproved via minimal counterexample "
             "<i>n</i> = 1547 and an infinite parametric family), <b>A362559</b> (proved via an "
@@ -272,7 +274,8 @@ def build_pdf() -> None:
             "<b>A368626</b> (proved via bisection and Frobenius in characteristic 2), "
             "<b>A368593</b> (proved via bisection, series square root, and Frobenius in characteristic 2), "
             "<b>A397588</b> (proved via a differential-convolution parity recurrence), "
-            "and <b>A375439</b> (proved via a mod-2 recurrence from <i>A(x)+A(x<sup>3</sup>)</i>). "
+            "<b>A375439</b> (proved via a mod-2 recurrence from <i>A(x)+A(x<sup>3</sup>)</i>), "
+            "and <b>A389540</b> (proved via a sparse power-of-two series reversion). "
             "All theorems compile in pure "
             "Lean core (<font name='PaperMono' size='8.5'>Init</font> only) with zero "
             "<font name='PaperMono' size='8.5'>sorry</font> placeholders, zero "
@@ -639,7 +642,20 @@ def build_pdf() -> None:
             "<i>n = 3<sup>k</sup></i> or <i>n = 2&middot;3<sup>k</sup></i> for some <i>k</i> &ge; 0.",
         ),
         Spacer(1, 4),
-        h("16. Formal Verification, Axiom Audit, and Reproducibility"),
+        h("16. OEIS A389540 — Parity Support from a Sparse Reversion"),
+        p(
+            "Conjecture A389540 (Nov 2025) concerns the inverse of <i>R(y)=&sum;<sub>k&ge;0</sub>"
+            "2<sup>2<sup>k</sup>-k-1</sup>y<sup>2<sup>k</sup></sup></i>, so <i>R(A(x))=x</i>."
+            " Mod 2, <i>R(y)&equiv;y+y<sup>2</sup></i>, hence <i>A(x)+A(x)<sup>2</sup>&equiv;x</i>"
+            " and Frobenius gives <i>A(x)+A(x<sup>2</sup>)&equiv;x</i>."
+        ),
+        p(
+            "<b>Theorem 16.1 (<font name='PaperMono' size='8.5'>a389540_conjecture</font>).</b> "
+            "For every <i>n &ge; 1</i>, <i>a</i>(<i>n</i>) is odd if and only if "
+            "<i>n</i> is a power of two.",
+        ),
+        Spacer(1, 4),
+        h("17. Formal Verification, Axiom Audit, and Reproducibility"),
         p(
             "The repository uses <b>Lean 4.36.0</b> and core <font name='PaperMono' size='8.5'>Init</font> "
             "only (no Mathlib or external Lean packages). Executing "
@@ -684,6 +700,8 @@ def build_pdf() -> None:
          p("<font name='PaperMono' size='8'>[propext, Classical.choice, Quot.sound]</font>", "table")],
         [p("A375439.lean", "table"), p("<font name='PaperMono' size='8'>a375439_conjecture</font>", "table"),
          p("<font name='PaperMono' size='8'>[propext, Classical.choice, Quot.sound]</font>", "table")],
+        [p("A389540.lean", "table"), p("<font name='PaperMono' size='8'>a389540_conjecture</font>", "table"),
+         p("<font name='PaperMono' size='8'>[propext, Classical.choice, Quot.sound]</font>", "table")],
     ]
     ax_table = Table(axiom_rows, colWidths=[76, 175, WIDTH - 251], hAlign="LEFT")
     ax_table.setStyle(TableStyle([
@@ -724,8 +742,9 @@ def build_pdf() -> None:
           "<link href='https://oeis.org/A368628' color='#243e63'>A368628</link>, "
           "<link href='https://oeis.org/A368626' color='#243e63'>A368626</link>, "
           "<link href='https://oeis.org/A368593' color='#243e63'>A368593</link>, "
-          "<link href='https://oeis.org/A397588' color='#243e63'>A397588</link>, and "
-          "<link href='https://oeis.org/A375439' color='#243e63'>A375439</link>.", "reference"),
+          "<link href='https://oeis.org/A397588' color='#243e63'>A397588</link>, "
+          "<link href='https://oeis.org/A375439' color='#243e63'>A375439</link>, and "
+          "<link href='https://oeis.org/A389540' color='#243e63'>A389540</link>.", "reference"),
         p("[2] L. de Moura and S. Ullrich. <i>The Lean 4 Theorem Prover and Programming Language.</i> CADE-28, 2021. "
           "<link href='https://doi.org/10.1007/978-3-030-79876-5_37' color='#243e63'>doi:10.1007/978-3-030-79876-5_37</link>.", "reference"),
     ]

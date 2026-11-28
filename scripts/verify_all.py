@@ -427,6 +427,46 @@ def verify_a375439() -> None:
     require(True, "A375439 odd terms occur exactly at 3^k and 2*3^k through n = 128")
 
 
+def verify_a389540() -> None:
+    N = 128
+    R = [0] * (N + 1)
+    k = 0
+    while 2**k <= N:
+        R[2**k] = 2 ** (2**k - k - 1)
+        k += 1
+    A = [0] * (N + 1)
+    A[1] = 1
+    for n in range(2, N + 1):
+        val = 0
+        k = 0
+        while 2**k <= n:
+            p = 2**k
+            ck = R[p]
+            if ck != 0:
+                pw = [0] * (N + 1)
+                pw[0] = 1
+                for _ in range(p):
+                    new = [0] * (N + 1)
+                    for i in range(N + 1):
+                        if pw[i] == 0:
+                            continue
+                        for j in range(N + 1 - i):
+                            aj = A[j]
+                            if aj == 0:
+                                continue
+                            new[i + j] += pw[i] * aj
+                    pw = new
+                val += ck * pw[n]
+            k += 1
+        A[n] = -val
+    require(A[1:11] == [1, -1, 2, -7, 26, -98, 388, -1615, 6914, -30118],
+            "A389540 initial terms reproduced from the series reversion")
+    support = {2**k for k in range(8) if 2**k <= N}
+    for n in range(1, N + 1):
+        assert (A[n] % 2 != 0) == (n in support), (n, A[n])
+    require(True, "A389540 odd terms occur exactly at powers of two through n = 128")
+
+
 def verify_lean_hygiene() -> None:
     lean_files = sorted((ROOT / "OeisConjectures").glob("*.lean")) + [
         ROOT / "OeisConjectures.lean",
@@ -452,6 +492,7 @@ def verify_lean_hygiene() -> None:
         ("OeisConjectures/A368593.lean", "theorem a368593_conjecture"),
         ("OeisConjectures/A397588.lean", "theorem a397588_conjecture"),
         ("OeisConjectures/A375439.lean", "theorem a375439_conjecture"),
+        ("OeisConjectures/A389540.lean", "theorem a389540_conjecture"),
     ]
     for rel, sig in expected_theorems:
         require(sig in (ROOT / rel).read_text(encoding="utf-8"), f"{rel}: contains {sig}")
@@ -474,6 +515,7 @@ def main() -> None:
     verify_a368593()
     verify_a397588()
     verify_a375439()
+    verify_a389540()
 
 
 if __name__ == "__main__":

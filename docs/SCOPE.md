@@ -93,6 +93,12 @@ requiring zero external dependencies (`Init` only; no Mathlib, no `sorry`, no cu
     - From `A(x)=x+x^2+(2*A(x)^3+A(x^3))/3` one gets `A(x)+A(x^3) ≡ x+x^2 (mod 2)`,
       yielding `a(3m) ≡ a(m)` and `a(n) ≡ 0` when `3 ∤ n, n>=4`.
 
+16. **OEIS A389540** ([A389540.lean](../OeisConjectures/A389540.lean)) — **Proved**
+    - `a389540_conjecture` proves that, for `n >= 1`, `a(n)` is odd exactly when
+      `n = 2^k` for some `k >= 0`.
+    - The reversion `R(y)=sum 2^(2^k-k-1)y^(2^k)` satisfies `R(y)≡y+y^2 (mod 2)`, so
+      `R(A(x))=x` gives `A(x)+A(x^2)≡x (mod 2)` and the power-of-two support.
+
 Build, axiom audit (`scripts/AxiomAudit.lean`), executable check (`lake exe oeis`),
 and Python independent verification (`scripts/verify_all.py`) are configured in
 [CI](.github/workflows/lean.yml) and documented in [README.md](../README.md).

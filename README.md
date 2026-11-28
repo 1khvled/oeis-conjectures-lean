@@ -4,7 +4,7 @@ This repository contains standalone, machine-checked Lean 4 resolutions of open 
 
 ## Current Verified Resolutions
 
-Current count: **15 verified resolutions** (1 disproved, 14 proved).
+Current count: **16 verified resolutions** (1 disproved, 15 proved).
 
 | Sequence | Verdict | Main theorem | Module |
 | --- | --- | --- | --- |
@@ -23,6 +23,7 @@ Current count: **15 verified resolutions** (1 disproved, 14 proved).
 | [A368593](https://oeis.org/A368593) | **Proved** — odd coefficients exactly at degrees `2^k - 1` | `OeisA368593.a368593_conjecture` | [A368593.lean](OeisConjectures/A368593.lean) |
 | [A397588](https://oeis.org/A397588) | **Proved** — odd terms exactly at powers of two | `OeisA397588.a397588_conjecture` | [A397588.lean](OeisConjectures/A397588.lean) |
 | [A375439](https://oeis.org/A375439) | **Proved** — odd terms exactly at `3^k` and `2*3^k` | `OeisA375439.a375439_conjecture` | [A375439.lean](OeisConjectures/A375439.lean) |
+| [A389540](https://oeis.org/A389540) | **Proved** — odd terms exactly at powers of two | `OeisA389540.a389540_conjecture` | [A389540.lean](OeisConjectures/A389540.lean) |
 
 ## Build and Verify
 
@@ -50,7 +51,7 @@ The Lean kernel axiom audit (`scripts/AxiomAudit.lean`) reports dependencies for
 
 - `OeisA364906.counterexample_1547_eq`, `counterexample_1547_factors`, `a364906_1547_gcd_collision`: **empty axiom report**.
 - `OeisA364906.a364906_disproof`, `OeisA364906.infinite_family_gcd_collision`, `OeisA362559.wsum_add_reverse`, `OeisA362559.a362559_conjecture`, `OeisA368628.a368628_conjecture`: `[propext, Quot.sound]`.
-- `OeisA364906.a364906_1547_unique`, `OeisA364906.infinite_family_unique`, `OeisA386580.a386580_conjecture`, `OeisA138904.a138904_conjecture`, `OeisA368633.a368633_conjecture`, `OeisA380710.a380710_conjecture`, `OeisA326816.a326816_conjecture`, `OeisA368634.a368634_conjecture`, `OeisA368635.a368635_conjecture`, `OeisA368629.a368629_conjecture`, `OeisA368626.a368626_conjecture`, `OeisA368593.a368593_conjecture`, `OeisA397588.a397588_conjecture`, `OeisA375439.a375439_conjecture`: `[propext, Classical.choice, Quot.sound]`.
+- `OeisA364906.a364906_1547_unique`, `OeisA364906.infinite_family_unique`, `OeisA386580.a386580_conjecture`, `OeisA138904.a138904_conjecture`, `OeisA368633.a368633_conjecture`, `OeisA380710.a380710_conjecture`, `OeisA326816.a326816_conjecture`, `OeisA368634.a368634_conjecture`, `OeisA368635.a368635_conjecture`, `OeisA368629.a368629_conjecture`, `OeisA368626.a368626_conjecture`, `OeisA368593.a368593_conjecture`, `OeisA397588.a397588_conjecture`, `OeisA375439.a375439_conjecture`, `OeisA389540.a389540_conjecture`: `[propext, Classical.choice, Quot.sound]`.
 
 These are standard Lean axioms. There are no `sorryAx` dependencies and no custom axioms.
 
