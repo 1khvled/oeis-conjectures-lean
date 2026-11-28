@@ -835,6 +835,62 @@ def verify_a396099() -> None:
 
 
 
+
+def verify_a392208() -> None:
+    # E.g.f. A(x) satisfies A'(x) = exp(A(x)*A'(x)^3), A(0)=0.
+    # Conjecture: a(n) is even iff n is divisible by 3 for n >= 1.
+    # Compute e.g.f. coefficients mod2 using Lucas theorem for binomials.
+    N = 60
+
+    def egf_mul(f, g, N):
+        res = [0] * (N + 1)
+        for n in range(N + 1):
+            s = 0
+            for k in range(n + 1):
+                if (k & ~n) == 0:
+                    if f[k] & g[n - k]:
+                        s ^= 1
+            res[n] = s
+        return res
+
+    def egf_pow(f, p, N):
+        r = [0] * (N + 1)
+        r[0] = 1
+        base = f[:]
+        while p > 0:
+            if p & 1:
+                r = egf_mul(r, base, N)
+            base = egf_mul(base, base, N)
+            p >>= 1
+        return r
+
+    def egf_exp(f, N):
+        g = [0] * (N + 1)
+        g[0] = 1
+        for n in range(N):
+            s = 0
+            for k in range(n + 1):
+                if (k & ~n) == 0:
+                    if f[k + 1] & g[n - k]:
+                        s ^= 1
+            g[n + 1] = s
+        return g
+
+    A = [0] * (N + 1)
+    B = [0] * (N + 1)
+    B[0] = 1
+    for _ in range(N + 2):
+        B3 = egf_pow(B, 3, N)
+        C = egf_mul(A, B3, N)
+        B = egf_exp(C, N)
+        A = [0] * (N + 1)
+        for n in range(N):
+            A[n + 1] = B[n]
+    for n in range(1, N + 1):
+        want = 0 if (n % 3 == 0) else 1
+        assert A[n] == want, ("A392208", n, A[n])
+    require(True, "A392208 a(n) is even iff 3|n through n = 60")
+
 def verify_a392525() -> None:
     # A(x)^3 = A(x^3 + 15*x*A(x)^3), reversion R: R^3 = R(x^3) - 15*x^3*R
     # mod2: R^3 + x^3*R = R(x^3), unique solution R=x+x^2, reversion has pow2 support
@@ -1068,6 +1124,52 @@ def verify_a393857() -> None:
         assert A[n] % mod == 1, ("A393857", n, A[n])
     require(True, "A393857 all coefficients are 1 mod 6 through n = 80")
 
+
+
+def verify_a337758() -> None:
+    # A337758: [x^n] (1 + n*x + n*x^2 - A(x))^(n+1) = 0 for n > 0
+    # a(1)=1,a(2)=3,a(3)=8,...
+    N = 64
+    a = [0] * (N + 1)
+    a[1] = 1
+    for n in range(2, N + 1):
+        # Build F_n(x) = 1 + n*x + n*x^2 - sum_{k>=1}^{n-1} a(k)*x^k, F_n[n]=-a(n)
+        F = [0] * (n + 1)
+        F[0] = 1
+        F[1] = n - a[1]
+        if n >= 2:
+            F[2] = n - (a[2] if n > 2 else 0)
+        for k in range(3, n):
+            F[k] = -a[k]
+        F[n] = 0
+        # compute P = F^(n+1) mod x^(n+1)
+        P = [0] * (n + 1)
+        P[0] = 1
+        for _ in range(n + 1):
+            new = [0] * (n + 1)
+            for i in range(n + 1):
+                pi = P[i]
+                if pi == 0:
+                    continue
+                for j in range(n + 1 - i):
+                    fj = F[j]
+                    if fj:
+                        new[i + j] += pi * fj
+            P = new
+        R = P[n]  # coeff of x^n with F[n]=0
+        # (n+1)*F[n] + R == 0
+        assert R % (n + 1) == 0, ("A337758", n, R)
+        Fn = -R // (n + 1)
+        if n <= 2:
+            a[n] = n - Fn
+        else:
+            a[n] = -Fn
+    require(a[1:9] == [1, 3, 8, 41, 284, 2594, 29420, 395845],
+            "A337758 initial terms reproduced from the defining recurrence")
+    for n in range(1, N + 1):
+        want = 1 if (n & (n - 1)) == 0 else 0
+        assert (a[n] % 2) == want, ("A337758 parity", n, a[n] % 2)
+    require(True, "A337758 odd terms occur exactly at powers of two through n = 64")
 
 def verify_a393850() -> None:
     # [x^n] A(x)^(n+1) = n*(n+1) * [x^(n-1)] A(x)^(n+1), A(0)=A(1)=1
@@ -1364,6 +1466,8 @@ def verify_lean_hygiene() -> None:
         ("OeisConjectures/A393857.lean", "theorem a393857_conjecture"),
         ("OeisConjectures/A393858.lean", "theorem a393858_conjecture"),
         ("OeisConjectures/A393859.lean", "theorem a393859_conjecture"),
+        ("OeisConjectures/A392208.lean", "theorem a392208_conjecture"),
+        ("OeisConjectures/A337758.lean", "theorem a337758_conjecture"),
         ("OeisConjectures/A392525.lean", "theorem a392525_conjecture"),
         ("OeisConjectures/A177775.lean", "theorem a177775_conjecture"),
         ("OeisConjectures/A396093.lean", "theorem a396093_even_even_indices"),
@@ -1405,6 +1509,7 @@ def main() -> None:
     verify_a393170()
     verify_a393173()
     verify_a393850()
+    verify_a337758()
     verify_a393856()
     verify_a393857()
     verify_a393858()

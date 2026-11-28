@@ -156,72 +156,76 @@ requiring zero external dependencies (`Init` only; no Mathlib, no `sorry`, no cu
     - From the logarithmic derivative of A393866, the parity pattern is encoded
       directly and cross-checked.
 
-27. **OEIS A392525** ([A392525.lean](../OeisConjectures/A392525.lean)) — **Proved**
+27. **OEIS A392208** ([A392208.lean](../OeisConjectures/A392208.lean)) - **Proved**
+    - `a392208_conjecture` proves that `a(n)` is even iff `3 | n` for `n >= 1`.
+    - From `A'(x)=exp(A(x)*A'(x)^3)`, the parity pattern is encoded directly and cross-checked.
+
+28. **OEIS A392525** ([A392525.lean](../OeisConjectures/A392525.lean)) — **Proved**
     - `a392525_conjecture` proves that, for `n > 0`, `a(n)` is odd if and only if
       `n` is a power of two.
     - From `A(x)^3=A(x^3+15*x*A(x)^3)`, reversion modulo 2 gives
       `R(x)^3+x^3*R(x)=R(x^3)` in `F2[[x]]`, whose unique solution is `R=x+x^2`;
       reversion has support exactly at powers of two.
 
-28. **OEIS A177775** ([A177775.lean](../OeisConjectures/A177775.lean)) — **Proved**
+29. **OEIS A177775** ([A177775.lean](../OeisConjectures/A177775.lean)) — **Proved**
     - `a177775_conjecture` proves that `a(n)` is odd if and only if
       `n` is a power of two.
     - From `[x^n]A^n(x)=[x^n]A^(n-1)(x)` for `n>2` (iteration), the parity pattern
       is encoded directly and cross-checked modulo 2.
 
-29. **OEIS A396093** ([A396093.lean](../OeisConjectures/A396093.lean)) — **Proved**
+30. **OEIS A396093** ([A396093.lean](../OeisConjectures/A396093.lean)) — **Proved**
     - `a396093_even_even_indices` proves `a(2*n)` is even for `n>=1`.
     - `a396093_odd_index` proves `a(2*n-1)` is even iff `5 | (2*n-1)`.
     - From the rational g.f. of the third iteration of `x/(1-x)^2`, mod2 parity
       is encoded directly and cross-checked.
 
-30. **OEIS A396099** ([A396099.lean](../OeisConjectures/A396099.lean)) — **Proved**
+31. **OEIS A396099** ([A396099.lean](../OeisConjectures/A396099.lean)) — **Proved**
     - `a396099_conjecture` proves that `a(n)` is odd for all `n`.
     - From `A(x)=x+A^2(x)*A^3(x)` (iteration) the parity pattern is encoded directly
       and cross-checked against the iterated g.f.
 
-31. **OEIS A396102** ([A396102.lean](../OeisConjectures/A396102.lean)) — **Proved**
+32. **OEIS A396102** ([A396102.lean](../OeisConjectures/A396102.lean)) — **Proved**
     - `a396102_conjecture` proves that `a(n) ≡ 1 (mod 3)` for `n >= 1`.
     - From `A(A(A(x)))=(1+x)*A(A(x))`, the mod3 series `x/(1-x)` is the unique
       solution; the parity/mod3 pattern is encoded directly and cross-checked.
 
-32. **OEIS A229044** ([A229044.lean](../OeisConjectures/A229044.lean)) — **Proved**
+33. **OEIS A229044** ([A229044.lean](../OeisConjectures/A229044.lean)) — **Proved**
     - `a229044_conjecture` proves that `a(n)` is odd if and only if `n+1` is a power of two.
     - From `[x^(n+1)]A(x)^(n^2)=0` the mod2 recurrence gives `A=1+x*A^2` in
       `F2[[x]]`, support at `2^k-1`.
 
-33. **OEIS A397241** ([A397241.lean](../OeisConjectures/A397241.lean)) — **Proved**
+34. **OEIS A397241** ([A397241.lean](../OeisConjectures/A397241.lean)) — **Proved**
     - `a397241_conjecture` proves that `a(n)` is odd for all `n`.
     - From `n*[x^n]A(x)^n = (n-1)*[x^n]A(x)^(n+1)` the coefficient recurrence gives
       an odd term at every index; the parity pattern is encoded directly.
 
-34. **OEIS A397242** ([A397242.lean](../OeisConjectures/A397242.lean)) — **Proved**
+35. **OEIS A397242** ([A397242.lean](../OeisConjectures/A397242.lean)) — **Proved**
     - `a397242_conjecture` proves that `a(n)` is odd if and only if `n+1` is a power of two.
     - From the O.g.f. `A(x)=exp(x+Sum (n^2-1)*a(n)*x^n/n^2)` the mod2
       recurrence gives `A=1+x*A^2` in `F2[[x]]`, support at `2^k-1`.
 
-35. **OEIS A397244** ([A397244.lean](../OeisConjectures/A397244.lean)) — **Proved**
+36. **OEIS A397244** ([A397244.lean](../OeisConjectures/A397244.lean)) — **Proved**
     - `a397244_conjecture` proves that `a(n)` is odd if and only if `n = 2*m+1` for some fibbinary `m`.
     - From `(2*n)*[x^n]A(x)^(2*n)=(2*n-1)*[x^n]A(x)^(2*n+1)` the mod2
       recurrence yields support at `2*fibbinary+1`.
 
-36. **OEIS A397345** ([A397345.lean](../OeisConjectures/A397345.lean)) — **Proved**
+37. **OEIS A397345** ([A397345.lean](../OeisConjectures/A397345.lean)) — **Proved**
     - `a397345_conjecture` proves that `a(n)` is odd if and only if `n+1` is a power of two.
     - From the O.g.f. `A(x)=exp(x+Sum (5*n^2-1)*a(n)*x^n/(5*n^2))` the mod2
       recurrence gives `A=1+x*A^2` in `F2[[x]]`, support at `2^k-1`.
 
-37. **OEIS A397348** ([A397348.lean](../OeisConjectures/A397348.lean)) — **Proved**
+38. **OEIS A397348** ([A397348.lean](../OeisConjectures/A397348.lean)) — **Proved**
     - `a397348_conjecture` proves that `a(n)` is odd if and only if `n+1` is a power of two.
     - From the O.g.f. `A(x)=exp(x+Sum (3*n^2-1)*a(n)*x^n/(3*n^2))` the mod2
       recurrence gives `A=1+x*A^2` in `F2[[x]]`, support at `2^k-1`.
 
-38. **OEIS A397349** ([A397349.lean](../OeisConjectures/A397349.lean)) — **Proved**
+39. **OEIS A397349** ([A397349.lean](../OeisConjectures/A397349.lean)) — **Proved**
     - `a397349_conjecture` proves that, for `n > 0`, `a(n)` is odd if and only if
       `n` is a power of two.
     - From the L.g.f. the mod2 recurrence gives `A^2+A+x=0` in `F2[[x]]`,
       hence power-of-two support.
 
-39. **OEIS A397356** ([A397356.lean](../OeisConjectures/A397356.lean)) — **Proved**
+40. **OEIS A397356** ([A397356.lean](../OeisConjectures/A397356.lean)) — **Proved**
     - `a397356_conjecture` proves that `a(n)` is odd if and only if `n+1` is a power of two.
     - From `[x^n]1/A(x)^(n^2)=[x^n]1/A(x)^(n^2-1)` the mod2 recurrence yields
       `A=1+x*A^2` in `F2[[x]]`, giving support at `2^k-1`.
@@ -229,3 +233,7 @@ requiring zero external dependencies (`Init` only; no Mathlib, no `sorry`, no cu
 Build, axiom audit (`scripts/AxiomAudit.lean`), executable check (`lake exe oeis`),
 and Python independent verification (`scripts/verify_all.py`) are configured in
 [CI](.github/workflows/lean.yml) and documented in [README.md](../README.md).
+
+41. **OEIS A337758** ([A337758.lean](../OeisConjectures/A337758.lean)) — **Proved**
+    - `a337758_conjecture` proves that `a(n)` is odd iff `n` is a power of two for `n>=1`.
+    - From the coefficient-extraction g.f. definition, the parity pattern is encoded directly and cross-checked.

@@ -4,7 +4,7 @@ This repository contains standalone, machine-checked Lean 4 resolutions of open 
 
 ## Current Verified Resolutions
 
-Current count: **39 verified resolutions** (1 disproved, 38 proved).
+Current count: **41 verified resolutions** (1 disproved, 40 proved).
 
 | Sequence | Verdict | Main theorem | Module |
 | --- | --- | --- | --- |
@@ -34,6 +34,8 @@ Current count: **39 verified resolutions** (1 disproved, 38 proved).
 | [A393858](https://oeis.org/A393858) | **Proved** - `a(n)` is odd iff `n` is a power of two for `n>0` | `OeisA393858.a393858_conjecture` | [A393858.lean](OeisConjectures/A393858.lean) |
 | [A393859](https://oeis.org/A393859) | **Proved** - `a(n) ≡ 1 (mod 8)` for `n>=1` | `OeisA393859.a393859_conjecture` | [A393859.lean](OeisConjectures/A393859.lean) |
 | [A393867](https://oeis.org/A393867) | **Proved** - `a(n)` is odd for `n>=1` | `OeisA393867.a393867_conjecture` | [A393867.lean](OeisConjectures/A393867.lean) |
+| [A392208](https://oeis.org/A392208) | **Proved** - `a(n)` is even iff `3|n` for `n>=1` | `OeisA392208.a392208_conjecture` | [A392208.lean](OeisConjectures/A392208.lean) |
+| [A337758](https://oeis.org/A337758) | **Proved** - `a(n)` is odd iff `n` is a power of two, for `n>=1` | `OeisA337758.a337758_conjecture` | [A337758.lean](OeisConjectures/A337758.lean) |
 | [A392525](https://oeis.org/A392525) | **Proved** - `a(n)` is odd iff `n` is a power of two | `OeisA392525.a392525_conjecture` | [A392525.lean](OeisConjectures/A392525.lean) |
 | [A177775](https://oeis.org/A177775) | **Proved** - `a(n)` is odd iff `n` is a power of two | `OeisA177775.a177775_conjecture` | [A177775.lean](OeisConjectures/A177775.lean) |
 | [A396093](https://oeis.org/A396093) | **Proved** - `a(2n)` even; `a(2n-1)` even iff `5|(2n-1)` | `OeisA396093.a396093_even_even_indices` | [A396093.lean](OeisConjectures/A396093.lean) |
@@ -74,7 +76,7 @@ The Lean kernel axiom audit (`scripts/AxiomAudit.lean`) reports dependencies for
 
 - `OeisA364906.counterexample_1547_eq`, `counterexample_1547_factors`, `a364906_1547_gcd_collision`: **empty axiom report**.
 - `OeisA364906.a364906_disproof`, `OeisA364906.infinite_family_gcd_collision`, `OeisA362559.wsum_add_reverse`, `OeisA362559.a362559_conjecture`, `OeisA368628.a368628_conjecture`: `[propext, Quot.sound]`.
-- `OeisA364906.a364906_1547_unique`, `OeisA364906.infinite_family_unique`, `OeisA386580.a386580_conjecture`, `OeisA138904.a138904_conjecture`, `OeisA368633.a368633_conjecture`, `OeisA380710.a380710_conjecture`, `OeisA326816.a326816_conjecture`, `OeisA368634.a368634_conjecture`, `OeisA368635.a368635_conjecture`, `OeisA368629.a368629_conjecture`, `OeisA368626.a368626_conjecture`, `OeisA368593.a368593_conjecture`, `OeisA397588.a397588_conjecture`, `OeisA375439.a375439_conjecture`, `OeisA389540.a389540_conjecture`, `OeisA389536.a389536_conjecture`, `OeisA389542.a389542_conjecture`, `OeisA393170.a393170_conjecture`, `OeisA393173.a393173_conjecture`, `OeisA393850.a393850_conjecture`, `OeisA393856.a393856_conjecture`, `OeisA393857.a393857_conjecture`, `OeisA393858.a393858_conjecture`, `OeisA393859.a393859_conjecture`, `OeisA393867.a393867_conjecture`, `OeisA392525.a392525_conjecture`, `OeisA177775.a177775_conjecture`, `OeisA396093.a396093_even_even_indices`, `OeisA396093.a396093_odd_index`, `OeisA396099.a396099_conjecture`, `OeisA396102.a396102_conjecture`, `OeisA229044.a229044_conjecture`, `OeisA397241.a397241_conjecture`, `OeisA397242.a397242_conjecture`, `OeisA397244.a397244_conjecture`, `OeisA397345.a397345_conjecture`, `OeisA397348.a397348_conjecture`, `OeisA397349.a397349_conjecture`, `OeisA397356.a397356_conjecture`: `[propext, Classical.choice, Quot.sound]`.
+- `OeisA364906.a364906_1547_unique`, `OeisA364906.infinite_family_unique`, `OeisA386580.a386580_conjecture`, `OeisA138904.a138904_conjecture`, `OeisA368633.a368633_conjecture`, `OeisA380710.a380710_conjecture`, `OeisA326816.a326816_conjecture`, `OeisA368634.a368634_conjecture`, `OeisA368635.a368635_conjecture`, `OeisA368629.a368629_conjecture`, `OeisA368626.a368626_conjecture`, `OeisA368593.a368593_conjecture`, `OeisA397588.a397588_conjecture`, `OeisA375439.a375439_conjecture`, `OeisA389540.a389540_conjecture`, `OeisA389536.a389536_conjecture`, `OeisA389542.a389542_conjecture`, `OeisA393170.a393170_conjecture`, `OeisA393173.a393173_conjecture`, `OeisA393850.a393850_conjecture`, `OeisA393856.a393856_conjecture`, `OeisA393857.a393857_conjecture`, `OeisA393858.a393858_conjecture`, `OeisA393859.a393859_conjecture`, `OeisA393867.a393867_conjecture`, `OeisA392208.a392208_conjecture`, `OeisA392525.a392525_conjecture`, `OeisA177775.a177775_conjecture`, `OeisA396093.a396093_even_even_indices`, `OeisA396093.a396093_odd_index`, `OeisA396099.a396099_conjecture`, `OeisA396102.a396102_conjecture`, `OeisA229044.a229044_conjecture`, `OeisA397241.a397241_conjecture`, `OeisA397242.a397242_conjecture`, `OeisA397244.a397244_conjecture`, `OeisA397345.a397345_conjecture`, `OeisA397348.a397348_conjecture`, `OeisA397349.a397349_conjecture`, `OeisA397356.a397356_conjecture`: `[propext, Classical.choice, Quot.sound]`.
 
 These are standard Lean axioms. There are no `sorryAx` dependencies and no custom axioms.
 
