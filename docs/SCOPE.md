@@ -111,6 +111,18 @@ requiring zero external dependencies (`Init` only; no Mathlib, no `sorry`, no cu
     - From `A(A(x)^2-x^2)=4*A(x)^3` the mod-4 coefficient recurrence collapses to
       `a(2k-1)=a(k)` and `a(2k)=2*k*a(k) mod 4`, giving the mod-4 classification.
 
+19. **OEIS A393170** ([A393170.lean](../OeisConjectures/A393170.lean)) — **Proved**
+    - `a393170_conjecture` proves that, for `n > 0`, `a(n)` is odd if and only if
+      `n` is a power of two.
+    - From `[x^n]1/(A(x)-n*x)=0` formula (2) gives `B=1+x*B^2` in `F2[[x]]`,
+      hence `A^2+A+x=0` and the power-of-two support.
+
+20. **OEIS A393173** ([A393173.lean](../OeisConjectures/A393173.lean)) — **Proved**
+    - `a393173_conjecture` proves that, for `n > 0`, `a(n)` is odd if and only if
+      `n` is a power of two.
+    - From `[x^n]1/(A(x)-n^2*x)=0` the same mod2 recurrence yields `B=1+x*B^2`
+      in `F2[[x]]`, hence `A^2+A+x=0` and the power-of-two support.
+
 Build, axiom audit (`scripts/AxiomAudit.lean`), executable check (`lake exe oeis`),
 and Python independent verification (`scripts/verify_all.py`) are configured in
 [CI](.github/workflows/lean.yml) and documented in [README.md](../README.md).

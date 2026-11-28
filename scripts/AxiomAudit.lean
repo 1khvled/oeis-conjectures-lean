@@ -63,3 +63,6 @@ All theorems must depend only on Lean's standard axioms (`propext`, `Classical.c
 #print axioms OeisA389536.a389536_conjecture
 
 #print axioms OeisA389542.a389542_conjecture
+
+#print axioms OeisA393170.a393170_conjecture
+#print axioms OeisA393173.a393173_conjecture

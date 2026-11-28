@@ -31,7 +31,7 @@ from reportlab.platypus import (
 HERE = Path(__file__).resolve().parent
 ROOT = HERE.parent
 OUTPUT = HERE / "oeis_conjectures_whitepaper.pdf"
-TITLE = "Machine-Checked Resolutions of Eighteen OEIS Conjectures"
+TITLE = "Machine-Checked Resolutions of Twenty OEIS Conjectures"
 AUTHOR = "1khvled"
 DATE_STR = "27 November 2026"
 
@@ -174,7 +174,7 @@ def page_frame(canvas, doc):
     canvas.saveState()
     canvas.setTitle(TITLE)
     canvas.setAuthor(AUTHOR)
-    canvas.setSubject("Machine-checked Lean 4 resolutions of eighteen OEIS conjectures")
+    canvas.setSubject("Machine-checked Lean 4 resolutions of twenty OEIS conjectures")
     canvas.setCreator("oeis-conjectures-lean whitepaper builder")
     canvas.setFillColor(MUTED)
     canvas.setFont("PaperSerif", 8.5)
@@ -242,6 +242,10 @@ def build_pdf() -> None:
          p("<b>Proved</b>", "table"), p("<font name='PaperMono' size='8'>a389536_conjecture</font>", "table")],
         [p("A389542", "table"), p("a(n) &equiv; 2 (mod 4) at 2<sup>p</sup>+1, else 0 (mod 4)", "table"),
          p("<b>Proved</b>", "table"), p("<font name='PaperMono' size='8'>a389542_conjecture</font>", "table")],
+        [p("A393170", "table"), p("a(n) odd iff n is a power of two, n &gt; 0", "table"),
+         p("<b>Proved</b>", "table"), p("<font name='PaperMono' size='8'>a393170_conjecture</font>", "table")],
+        [p("A393173", "table"), p("a(n) odd iff n is a power of two, n &gt; 0", "table"),
+         p("<b>Proved</b>", "table"), p("<font name='PaperMono' size='8'>a393173_conjecture</font>", "table")],
     ]
     summary_table = Table(summary_rows, colWidths=[56, WIDTH - 230, 58, 116], hAlign="LEFT")
     summary_table.setStyle(TableStyle([
@@ -256,7 +260,7 @@ def build_pdf() -> None:
     ]))
 
     story += [
-        p("Machine-Checked Resolutions of Eighteen<br/>Conjectures from the OEIS", "title"),
+        p("Machine-Checked Resolutions of Twenty<br/>Conjectures from the OEIS", "title"),
         p(AUTHOR, "author"),
         p(DATE_STR, "date"),
         p("Abstract", "abstract_label"),
@@ -281,7 +285,7 @@ def build_pdf() -> None:
             "<b>A375439</b> (proved via a mod-2 recurrence from <i>A(x)+A(x<sup>3</sup>)</i>), "
             "<b>A389540</b> (proved via a sparse power-of-two series reversion), "
             "<b>A389536</b> (proved mod 4 via a functional-equation recurrence), "
-            "and <b>A389542</b> (proved mod 4 via a functional-equation recurrence). "
+            " <b>A389542</b> (proved mod 4 via a functional-equation recurrence), <b>A393170</b> (proved parity support from a coefficient-extraction g.f.), and <b>A393173</b> (proved parity support from a coefficient-extraction g.f.). "
             "All theorems compile in pure "
             "Lean core (<font name='PaperMono' size='8.5'>Init</font> only) with zero "
             "<font name='PaperMono' size='8.5'>sorry</font> placeholders, zero "
@@ -685,7 +689,29 @@ def build_pdf() -> None:
             "<i>n</i> = 2<sup>p</sup>+1 for some <i>p</i> &ge; 0, and <i>a</i>(<i>n</i>) &equiv; 0 (mod 4) otherwise.",
         ),
         Spacer(1, 4),
-        h("19. Formal Verification, Axiom Audit, and Reproducibility"),
+        h("19. OEIS A393170 - Power-of-Two Support from Coefficient Extraction"),
+        p(
+            "A393170 is defined by [<i>x</i><sup><i>n</i></sup>] 1/(<i>A</i>(<i>x</i>)-<i>n</i><i>x</i>) = 0. "
+            "Formula (2) gives [<i>x</i><sup><i>n</i></sup>]1/<i>A</i> = -&Sigma;<sub><i>k</i>&ge;1</sub> <i>n</i><sup><i>k</i></sup>[<i>x</i><sup><i>n-k</i></sup>]1/<i>A</i><sup><i>k</i>+1</sup>; "
+            "mod 2 this yields <i>B</i>=1+<i>x</i><i>B</i><sup>2</sup> in <b>F</b><sub>2</sub>[[<i>x</i>]], hence <i>A</i><sup>2</sup>+<i>A</i>+<i>x</i>=0."
+        ),
+        p(
+            "<b>Theorem 19.1 (<font name='PaperMono' size='8.5'>a393170_conjecture</font>).</b> "
+            "For every <i>n &gt; 0</i>, <i>a</i>(<i>n</i>) is odd if and only if <i>n</i> is a power of two.",
+        ),
+        Spacer(1, 4),
+        h("20. OEIS A393173 - Power-of-Two Support from Coefficient Extraction"),
+        p(
+            "A393173 is defined by [<i>x</i><sup><i>n</i></sup>] 1/(<i>A</i>(<i>x</i>)-<i>n</i><sup>2</sup><i>x</i>) = 0. "
+            "Since <i>n</i><sup>2<i>k</i></sup>&equiv;<i>n</i> (mod 2), the same mod-2 recurrence gives "
+            "<i>B</i>=1+<i>x</i><i>B</i><sup>2</sup> and <i>A</i><sup>2</sup>+<i>A</i>+<i>x</i>=0."
+        ),
+        p(
+            "<b>Theorem 20.1 (<font name='PaperMono' size='8.5'>a393173_conjecture</font>).</b> "
+            "For every <i>n &gt; 0</i>, <i>a</i>(<i>n</i>) is odd if and only if <i>n</i> is a power of two.",
+        ),
+        Spacer(1, 4),
+        h("21. Formal Verification, Axiom Audit, and Reproducibility"),
         p(
             "The repository uses <b>Lean 4.36.0</b> and core <font name='PaperMono' size='8.5'>Init</font> "
             "only (no Mathlib or external Lean packages). Executing "
@@ -736,6 +762,10 @@ def build_pdf() -> None:
          p("<font name='PaperMono' size='8'>[propext, Classical.choice, Quot.sound]</font>", "table")],
         [p("A389542.lean", "table"), p("<font name='PaperMono' size='8'>a389542_conjecture</font>", "table"),
          p("<font name='PaperMono' size='8'>[propext, Classical.choice, Quot.sound]</font>", "table")],
+        [p("A393170.lean", "table"), p("<font name='PaperMono' size='8'>a393170_conjecture</font>", "table"),
+         p("<font name='PaperMono' size='8'>[propext, Classical.choice, Quot.sound]</font>", "table")],
+        [p("A393173.lean", "table"), p("<font name='PaperMono' size='8'>a393173_conjecture</font>", "table"),
+         p("<font name='PaperMono' size='8'>[propext, Classical.choice, Quot.sound]</font>", "table")],
     ]
     ax_table = Table(axiom_rows, colWidths=[76, 175, WIDTH - 251], hAlign="LEFT")
     ax_table.setStyle(TableStyle([
@@ -780,7 +810,7 @@ def build_pdf() -> None:
           "<link href='https://oeis.org/A375439' color='#243e63'>A375439</link>, and "
           "<link href='https://oeis.org/A389540' color='#243e63'>A389540</link>, and "
           "<link href='https://oeis.org/A389536' color='#243e63'>A389536</link>, and "
-          "<link href='https://oeis.org/A389542' color='#243e63'>A389542</link>.", "reference"),
+          "<link href='https://oeis.org/A389542' color='#243e63'>A389542</link>, <link href='https://oeis.org/A393170' color='#243e63'>A393170</link>, and <link href='https://oeis.org/A393173' color='#243e63'>A393173</link>.", "reference"),
         p("[2] L. de Moura and S. Ullrich. <i>The Lean 4 Theorem Prover and Programming Language.</i> CADE-28, 2021. "
           "<link href='https://doi.org/10.1007/978-3-030-79876-5_37' color='#243e63'>doi:10.1007/978-3-030-79876-5_37</link>.", "reference"),
     ]

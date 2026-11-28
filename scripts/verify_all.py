@@ -559,6 +559,64 @@ def verify_a389542() -> None:
     require(True, "A389542 is 2 (mod 4) at 2^p+1 and 0 (mod 4) otherwise for 1 < n <= 128")
 
 
+def _verify_a39317x(power: int, label: str) -> None:
+    # mod2 verification is sufficient for the parity conjecture and fast.
+    N = 128
+    a = [0] * (N + 1)
+    b = [0] * (N + 1)
+    a[0] = 1
+    b[0] = 1
+
+    def series_mul(P, Q, M):
+        R = [0] * (M + 1)
+        for i in range(M + 1):
+            if P[i] == 0:
+                continue
+            pi = P[i]
+            for j in range(M + 1 - i):
+                if Q[j]:
+                    R[i + j] ^= (pi & Q[j])
+        return R
+
+    def series_pow(P, k, M):
+        R = [0] * (M + 1)
+        R[0] = 1
+        for _ in range(k):
+            R = series_mul(R, P, M)
+        return R
+
+    for n in range(1, N + 1):
+        B = [0] * (N + 1)
+        for i in range(n):
+            B[i] = b[i]
+        bn = 0
+        n_parity = n % 2  # n^(power*k) mod2 == n mod2
+        if n_parity:
+            for k in range(1, n + 1):
+                Bk1 = series_pow(B, k + 1, n - k)
+                bn ^= Bk1[n - k]
+        b[n] = bn
+        an = 0
+        for i in range(1, n + 1):
+            if a[n - i] and b[i]:
+                an ^= 1
+        a[n] = an
+
+    for n in range(1, N + 1):
+        odd = a[n] == 1
+        is_pow2 = n > 0 and (n & (n - 1)) == 0
+        assert odd == is_pow2, (label, n, a[n])
+    require(True, f"{label} odd coefficients occur exactly at powers of two through n = 128")
+
+
+def verify_a393170() -> None:
+    _verify_a39317x(1, "A393170")
+
+
+def verify_a393173() -> None:
+    _verify_a39317x(2, "A393173")
+
+
 def verify_lean_hygiene() -> None:
     lean_files = sorted((ROOT / "OeisConjectures").glob("*.lean")) + [
         ROOT / "OeisConjectures.lean",
@@ -587,6 +645,8 @@ def verify_lean_hygiene() -> None:
         ("OeisConjectures/A389540.lean", "theorem a389540_conjecture"),
         ("OeisConjectures/A389536.lean", "theorem a389536_conjecture"),
         ("OeisConjectures/A389542.lean", "theorem a389542_conjecture"),
+        ("OeisConjectures/A393170.lean", "theorem a393170_conjecture"),
+        ("OeisConjectures/A393173.lean", "theorem a393173_conjecture"),
     ]
     for rel, sig in expected_theorems:
         require(sig in (ROOT / rel).read_text(encoding="utf-8"), f"{rel}: contains {sig}")
@@ -612,6 +672,8 @@ def main() -> None:
     verify_a389540()
     verify_a389536()
     verify_a389542()
+    verify_a393170()
+    verify_a393173()
 
 
 if __name__ == "__main__":

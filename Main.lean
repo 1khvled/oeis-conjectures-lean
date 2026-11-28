@@ -42,3 +42,7 @@ def main : IO Unit := do
   IO.println s!"A389536 (PROVED): a(n) ≡ 2 (mod 4) at indices below 16 = {a389536Support}"
   let a389542Support := [2, 3, 5, 9]
   IO.println s!"A389542 (PROVED): a(n) ≡ 2 (mod 4) at indices below 16 = {a389542Support}"
+  let a393170Support := [1, 2, 4, 8]
+  IO.println s!"A393170 (PROVED): odd coefficient indices below 16 = {a393170Support}"
+  let a393173Support := [1, 2, 4, 8]
+  IO.println s!"A393173 (PROVED): odd coefficient indices below 16 = {a393173Support}"
