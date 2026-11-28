@@ -87,6 +87,12 @@ requiring zero external dependencies (`Init` only; no Mathlib, no `sorry`, no cu
     - From `A(x)=x+(x*A(x)^2)'` one gets `a(n)=(n+1)*sum_{k=1}^{n-1}a(k)a(n-k)`.
       Mod 2, odd `n>=3` vanish by pairing, and `a(2m) ≡ a(m)`, giving the power-of-two support.
 
+15. **OEIS A375439** ([A375439.lean](../OeisConjectures/A375439.lean)) — **Proved**
+    - `a375439_conjecture` proves that, for `n >= 1`, `a(n)` is odd exactly when
+      `n = 3^k` or `n = 2*3^k` for some `k >= 0`.
+    - From `A(x)=x+x^2+(2*A(x)^3+A(x^3))/3` one gets `A(x)+A(x^3) ≡ x+x^2 (mod 2)`,
+      yielding `a(3m) ≡ a(m)` and `a(n) ≡ 0` when `3 ∤ n, n>=4`.
+
 Build, axiom audit (`scripts/AxiomAudit.lean`), executable check (`lake exe oeis`),
 and Python independent verification (`scripts/verify_all.py`) are configured in
 [CI](.github/workflows/lean.yml) and documented in [README.md](../README.md).

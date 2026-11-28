@@ -378,6 +378,55 @@ def verify_a397588() -> None:
     require(True, "A397588 odd terms occur exactly at powers of two through n = 128")
 
 
+def verify_a375439() -> None:
+    N = 128
+    A = [0] * (N + 1)
+    A[1] = 1
+    A[2] = 1
+    A[3] = 1
+    for _ in range(300):
+        A3 = [0] * (N + 1)
+        for i in range(1, N + 1):
+            ai = A[i]
+            if ai == 0:
+                continue
+            for j in range(1, N + 1 - i):
+                aj = A[j]
+                if aj == 0:
+                    continue
+                ij = i + j
+                aiaj = ai * aj
+                for k in range(1, N + 1 - ij):
+                    ak = A[k]
+                    if ak == 0:
+                        continue
+                    A3[ij + k] += aiaj * ak
+        newA = [0] * (N + 1)
+        newA[1] = 1
+        newA[2] = 1
+        for n in range(3, N + 1):
+            val = 2 * A3[n]
+            if n % 3 == 0:
+                val += A[n // 3]
+            assert val % 3 == 0
+            newA[n] = val // 3
+        if newA == A:
+            break
+        A = newA
+    require(A[1:11] == [1, 1, 1, 2, 4, 9, 20, 48, 117, 290],
+            "A375439 initial terms reproduced from the generating-function recurrence")
+    support = set()
+    k = 0
+    while 3**k <= N:
+        support.add(3**k)
+        if 2 * 3**k <= N:
+            support.add(2 * 3**k)
+        k += 1
+    for n in range(1, N + 1):
+        assert (A[n] % 2 == 1) == (n in support), (n, A[n])
+    require(True, "A375439 odd terms occur exactly at 3^k and 2*3^k through n = 128")
+
+
 def verify_lean_hygiene() -> None:
     lean_files = sorted((ROOT / "OeisConjectures").glob("*.lean")) + [
         ROOT / "OeisConjectures.lean",
@@ -402,6 +451,7 @@ def verify_lean_hygiene() -> None:
         ("OeisConjectures/A368626.lean", "theorem a368626_conjecture"),
         ("OeisConjectures/A368593.lean", "theorem a368593_conjecture"),
         ("OeisConjectures/A397588.lean", "theorem a397588_conjecture"),
+        ("OeisConjectures/A375439.lean", "theorem a375439_conjecture"),
     ]
     for rel, sig in expected_theorems:
         require(sig in (ROOT / rel).read_text(encoding="utf-8"), f"{rel}: contains {sig}")
@@ -423,6 +473,7 @@ def main() -> None:
     verify_a368626()
     verify_a368593()
     verify_a397588()
+    verify_a375439()
 
 
 if __name__ == "__main__":

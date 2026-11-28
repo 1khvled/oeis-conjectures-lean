@@ -34,3 +34,5 @@ def main : IO Unit := do
   IO.println s!"A368593 (PROVED): odd coefficient degrees below 16 = {a368593Support}"
   let a397588Support := [1, 2, 4, 8]
   IO.println s!"A397588 (PROVED): odd coefficient indices below 16 = {a397588Support}"
+  let a375439Support := [1, 2, 3, 6, 9]
+  IO.println s!"A375439 (PROVED): odd coefficient indices below 16 = {a375439Support}"
