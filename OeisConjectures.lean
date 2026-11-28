@@ -27,6 +27,7 @@ import OeisConjectures.A397348
 import OeisConjectures.A397349
 import OeisConjectures.A393856
 import OeisConjectures.A393858
+import OeisConjectures.A393859
 import OeisConjectures.A392525
 import OeisConjectures.A177775
 import OeisConjectures.A396099
@@ -37,7 +38,7 @@ import OeisConjectures.A397356
 /-!
 # OEIS Open Conjectures — Lean 4 Formalizations
 
-Public entry point re-exporting all thirty-four standalone OEIS resolutions:
+Public entry point re-exporting all thirty-six standalone OEIS resolutions:
 - `OeisA364906` (disproved counterexample `n = 1547 = 7 * 13 * 17` + infinite family)
 - `OeisA362559` (proved weighted-sum reverse invariance identity)
 - `OeisA386580` (proved distinct-run-lengths / disjoint-strict-partition equivalence)

@@ -1207,6 +1207,7 @@ def verify_lean_hygiene() -> None:
         ("OeisConjectures/A393173.lean", "theorem a393173_conjecture"),
         ("OeisConjectures/A393856.lean", "theorem a393856_conjecture"),
         ("OeisConjectures/A393858.lean", "theorem a393858_conjecture"),
+        ("OeisConjectures/A393859.lean", "theorem a393859_conjecture"),
         ("OeisConjectures/A392525.lean", "theorem a392525_conjecture"),
         ("OeisConjectures/A177775.lean", "theorem a177775_conjecture"),
         ("OeisConjectures/A396093.lean", "theorem a396093_even_even_indices"),
