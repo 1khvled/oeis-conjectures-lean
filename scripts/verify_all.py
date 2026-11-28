@@ -210,6 +210,21 @@ def verify_a380710() -> None:
     require(True, "A380710 odd coefficients occur exactly at zero and powers of two through n = 128")
 
 
+def verify_a326816() -> None:
+    N = 128
+    vals = [0] * (N + 1)
+    if N >= 1:
+        vals[1] = 1
+    for n in range(2, N + 1):
+        vals[n] = sum(vals[(n - k) & k] for k in range(n + 1))
+    require(vals[:16] == [0, 1, 1, 0, 3, 2, 2, 0, 9, 10, 10, 12, 12, 8, 4, 0],
+            "A326816 initial terms reproduced from bitwise-AND recurrence")
+    for n, v in enumerate(vals):
+        is_pow2 = n > 0 and (n & (n - 1)) == 0
+        assert (v % 2 == 1) == is_pow2, (n, v)
+    require(True, "A326816 odd terms occur exactly at powers of two through n = 128")
+
+
 def verify_lean_hygiene() -> None:
     lean_files = sorted((ROOT / "OeisConjectures").glob("*.lean")) + [
         ROOT / "OeisConjectures.lean",
@@ -226,6 +241,7 @@ def verify_lean_hygiene() -> None:
         ("OeisConjectures/A138904.lean", "theorem a138904_conjecture"),
         ("OeisConjectures/A368633.lean", "theorem a368633_conjecture"),
         ("OeisConjectures/A380710.lean", "theorem a380710_conjecture"),
+        ("OeisConjectures/A326816.lean", "theorem a326816_conjecture"),
     ]
     for rel, sig in expected_theorems:
         require(sig in (ROOT / rel).read_text(encoding="utf-8"), f"{rel}: contains {sig}")
@@ -239,6 +255,7 @@ def main() -> None:
     verify_a138904()
     verify_a368633()
     verify_a380710()
+    verify_a326816()
 
 
 if __name__ == "__main__":

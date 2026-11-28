@@ -35,6 +35,12 @@ requiring zero external dependencies (`Init` only; no Mathlib, no `sorry`, no cu
      equation becomes `A^2 = A + x`; Frobenius gives `A(x^2) = A(x) + x`, and
      strong induction identifies the support.
 
+7. **OEIS A326816** ([A326816.lean](../OeisConjectures/A326816.lean)) — **Proved**
+   - `a326816_conjecture` proves that the bitwise-AND recurrence
+     `a(n) = sum_{k=0}^n a((n-k) AND k)` has `a(n)` odd exactly when `n` is a power of two.
+   - The proof pairs the terms `k` and `n-k`; the fixed point at `n/2` is odd exactly
+     when `n` is even and `n/2` is itself a power of two.
+
 Build, axiom audit (`scripts/AxiomAudit.lean`), executable check (`lake exe oeis`),
 and Python independent verification (`scripts/verify_all.py`) are configured in
 [CI](.github/workflows/lean.yml) and documented in [README.md](../README.md).

@@ -4,6 +4,7 @@ import OeisConjectures.A386580
 import OeisConjectures.A138904
 import OeisConjectures.A368633
 import OeisConjectures.A380710
+import OeisConjectures.A326816
 
 /-!
 # OEIS Open Conjectures — Lean 4 Formalizations
@@ -15,4 +16,5 @@ Public entry point re-exporting all six standalone OEIS resolutions:
 - `OeisA138904` (proved binary rotational symmetry counts = positive divisors)
 - `OeisA368633` (proved coefficients are odd exactly at degrees `2^k - 1`)
 - `OeisA380710` (proved coefficients are odd exactly at zero and powers of two)
+- `OeisA326816` (proved parity of the bitwise-AND recurrence: odd iff a power of two)
 -/
