@@ -41,6 +41,13 @@ requiring zero external dependencies (`Init` only; no Mathlib, no `sorry`, no cu
    - The proof pairs the terms `k` and `n-k`; the fixed point at `n/2` is odd exactly
      when `n` is even and `n/2` is itself a power of two.
 
+8. **OEIS A368634** ([A368634.lean](../OeisConjectures/A368634.lean)) — **Proved**
+   - `a368634_conjecture` proves that the coefficient of `x^n` is odd exactly when
+     `n = 2^k - 1` for some `k >= 0`.
+   - The proof uses the even/odd bisections of `A(x) = 1 + x*(3*A(x)^2 - A(-x)^2)/2`:
+     positive even-degree coefficients are even, while odd-indexed coefficients satisfy a
+     Catalan convolution mod 2 whose unique fixed point has Mersenne support.
+
 Build, axiom audit (`scripts/AxiomAudit.lean`), executable check (`lake exe oeis`),
 and Python independent verification (`scripts/verify_all.py`) are configured in
 [CI](.github/workflows/lean.yml) and documented in [README.md](../README.md).

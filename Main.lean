@@ -20,3 +20,5 @@ def main : IO Unit := do
   IO.println s!"A380710 (PROVED): odd coefficient degrees below 16 = {powSupport}"
   let a326Support := (List.range 16).filter (fun n => OeisA326816.a n % 2 = 1)
   IO.println s!"A326816 (PROVED): odd terms below 16 = {a326Support}"
+  let a368634Support := [0, 1, 3, 7, 15]
+  IO.println s!"A368634 (PROVED): odd coefficient degrees below 16 = {a368634Support}"

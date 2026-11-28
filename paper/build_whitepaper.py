@@ -31,7 +31,7 @@ from reportlab.platypus import (
 HERE = Path(__file__).resolve().parent
 ROOT = HERE.parent
 OUTPUT = HERE / "oeis_conjectures_whitepaper.pdf"
-TITLE = "Machine-Checked Resolutions of Six OEIS Conjectures"
+TITLE = "Machine-Checked Resolutions of Eight OEIS Conjectures"
 AUTHOR = "1khvled"
 DATE_STR = "27 November 2026"
 
@@ -174,7 +174,7 @@ def page_frame(canvas, doc):
     canvas.saveState()
     canvas.setTitle(TITLE)
     canvas.setAuthor(AUTHOR)
-    canvas.setSubject("Machine-checked Lean 4 resolutions of seven OEIS conjectures")
+    canvas.setSubject("Machine-checked Lean 4 resolutions of eight OEIS conjectures")
     canvas.setCreator("oeis-conjectures-lean whitepaper builder")
     canvas.setFillColor(MUTED)
     canvas.setFont("PaperSerif", 8.5)
@@ -220,6 +220,8 @@ def build_pdf() -> None:
          p("<b>Proved</b>", "table"), p("<font name='PaperMono' size='8'>a380710_conjecture</font>", "table")],
         [p("A326816", "table"), p("Bitwise-AND recurrence: odd iff <i>n</i> is a power of two", "table"),
          p("<b>Proved</b>", "table"), p("<font name='PaperMono' size='8'>a326816_conjecture</font>", "table")],
+        [p("A368634", "table"), p("Coefficients are odd exactly at degrees 2<sup>k</sup> - 1", "table"),
+         p("<b>Proved</b>", "table"), p("<font name='PaperMono' size='8'>a368634_conjecture</font>", "table")],
     ]
     summary_table = Table(summary_rows, colWidths=[56, WIDTH - 230, 58, 116], hAlign="LEFT")
     summary_table.setStyle(TableStyle([
@@ -234,21 +236,22 @@ def build_pdf() -> None:
     ]))
 
     story += [
-        p("Machine-Checked Resolutions of Six<br/>Conjectures from the OEIS", "title"),
+        p("Machine-Checked Resolutions of Eight<br/>Conjectures from the OEIS", "title"),
         p(AUTHOR, "author"),
         p(DATE_STR, "date"),
         p("Abstract", "abstract_label"),
         p(
-            "We present complete, standalone Lean 4.36.0 formalizations resolving seven "
+            "We present complete, standalone Lean 4.36.0 formalizations resolving eight "
             "combinatorial and number-theoretic conjectures from the On-Line Encyclopedia of "
             "Integer Sequences (OEIS): <b>A364906</b> (disproved via minimal counterexample "
             "<i>n</i> = 1547 and an infinite parametric family), <b>A362559</b> (proved via an "
             "exact reversal-sum identity), <b>A386580</b> (proved via minimal-block pigeonhole "
-            "merging and constructive run interleaving), and <b>A138904</b> (proved via subgroup "
-            "periodicity and explicit cyclic block construction), and <b>A368633</b> (proved via "
+            "merging and constructive run interleaving), <b>A138904</b> (proved via subgroup "
+            "periodicity and explicit cyclic block construction), <b>A368633</b> (proved via "
             "a mod-2 Frobenius recurrence), <b>A380710</b> (proved via a mod-2 "
-            "quadratic/Frobenius recurrence), and <b>A326816</b> (proved by an involution "
-            "pairing the terms <i>k</i> and <i>n</i> - <i>k</i> in the bitwise-AND recurrence). "
+            "quadratic/Frobenius recurrence), <b>A326816</b> (proved by an involution "
+            "pairing the terms <i>k</i> and <i>n</i> - <i>k</i> in the bitwise-AND recurrence), "
+            "and <b>A368634</b> (proved via even/odd bisection and a mod-2 Catalan convolution). "
             "All theorems compile in pure "
             "Lean core (<font name='PaperMono' size='8.5'>Init</font> only) with zero "
             "<font name='PaperMono' size='8.5'>sorry</font> placeholders, zero "
@@ -493,7 +496,35 @@ def build_pdf() -> None:
             "a general symmetric-sum modulo-two lemma and core bitwise-natural lemmas."
         ),
         Spacer(1, 4),
-        h("8. Formal Verification, Axiom Audit, and Reproducibility"),
+        h("8. OEIS A368634 — Parity Support from Bisection and Catalan Convolution"),
+        p(
+            "Conjecture A368634 (Jan 2024) asks for the parity of the coefficients of the"
+            " generating function <i>A</i>(<i>x</i>) defined by"
+        ),
+        equation(r"A(x) = 1 + x\cdot\frac{3A(x)^2 - A(-x)^2}{2}.", "12"),
+        p(
+            "Its even and odd bisections satisfy"
+            " <i>(A(x)+A(-x))/2 = 1 + x(A(x)<sup>2</sup>-A(-x)<sup>2</sup>)</i>"
+            " and <i>(A(x)-A(-x))/2 = x(A(x)<sup>2</sup>+A(-x)<sup>2</sup>)/2</i>."
+            " The first identity forces every positive even-degree coefficient to be even."
+            " Setting <i>b</i>(<i>m</i>) = <i>a</i>(2<i>m</i>+1) mod 2, the second gives"
+            " the characteristic-2 Catalan convolution"
+        ),
+        equation(r"b(0)=1,\qquad b(m+1)\equiv \sum_{i=0}^{m} b(i)b(m-i) \;\;(\mathrm{mod}\;2).", "13"),
+        p(
+            "Pairing the convolution sum by <i>i</i> &harr; <i>m</i>-<i>i</i> leaves only the"
+            " central term when <i>m</i> is even, so <i>b</i>(<i>m</i>+1) is odd exactly when"
+            " <i>m</i>+2 is a power of two. Strong induction therefore identifies the support"
+            " as <i>{2<sup>k</sup>-1}</i>."
+        ),
+        p(
+            "<b>Theorem 8.1 (<font name='PaperMono' size='8.5'>a368634_conjecture</font>).</b> "
+            "For every <i>n</i>, <i>a</i>(<i>n</i>) is odd if and only if "
+            "<i>n</i> = 2<sup><i>k</i></sup> - 1 for some <i>k</i> &ge; 0. The Lean proof "
+            "formalizes the bisection-derived convolution and the symmetric-pairing parity argument in core Lean.",
+        ),
+        Spacer(1, 4),
+        h("9. Formal Verification, Axiom Audit, and Reproducibility"),
         p(
             "The repository uses <b>Lean 4.36.0</b> and core <font name='PaperMono' size='8.5'>Init</font> "
             "only (no Mathlib or external Lean packages). Executing "
@@ -521,6 +552,8 @@ def build_pdf() -> None:
         [p("A380710.lean", "table"), p("<font name='PaperMono' size='8'>a380710_conjecture</font>", "table"),
          p("<font name='PaperMono' size='8'>[propext, Classical.choice, Quot.sound]</font>", "table")],
         [p("A326816.lean", "table"), p("<font name='PaperMono' size='8'>a326816_conjecture</font>", "table"),
+         p("<font name='PaperMono' size='8'>[propext, Classical.choice, Quot.sound]</font>", "table")],
+        [p("A368634.lean", "table"), p("<font name='PaperMono' size='8'>a368634_conjecture</font>", "table"),
          p("<font name='PaperMono' size='8'>[propext, Classical.choice, Quot.sound]</font>", "table")],
     ]
     ax_table = Table(axiom_rows, colWidths=[76, 175, WIDTH - 251], hAlign="LEFT")
@@ -554,8 +587,9 @@ def build_pdf() -> None:
           "<link href='https://oeis.org/A386580' color='#243e63'>A386580</link>, "
           "<link href='https://oeis.org/A138904' color='#243e63'>A138904</link>, and "
           "<link href='https://oeis.org/A368633' color='#243e63'>A368633</link>, "
-          "<link href='https://oeis.org/A380710' color='#243e63'>A380710</link>, and "
-          "<link href='https://oeis.org/A326816' color='#243e63'>A326816</link>.", "reference"),
+          "<link href='https://oeis.org/A380710' color='#243e63'>A380710</link>, "
+          "<link href='https://oeis.org/A326816' color='#243e63'>A326816</link>, and "
+          "<link href='https://oeis.org/A368634' color='#243e63'>A368634</link>.", "reference"),
         p("[2] L. de Moura and S. Ullrich. <i>The Lean 4 Theorem Prover and Programming Language.</i> CADE-28, 2021. "
           "<link href='https://doi.org/10.1007/978-3-030-79876-5_37' color='#243e63'>doi:10.1007/978-3-030-79876-5_37</link>.", "reference"),
     ]
