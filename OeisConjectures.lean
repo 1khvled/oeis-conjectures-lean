@@ -8,11 +8,12 @@ import OeisConjectures.A326816
 import OeisConjectures.A368634
 import OeisConjectures.A368635
 import OeisConjectures.A368629
+import OeisConjectures.A368628
 
 /-!
 # OEIS Open Conjectures — Lean 4 Formalizations
 
-Public entry point re-exporting all ten standalone OEIS resolutions:
+Public entry point re-exporting all eleven standalone OEIS resolutions:
 - `OeisA364906` (disproved counterexample `n = 1547 = 7 * 13 * 17` + infinite family)
 - `OeisA362559` (proved weighted-sum reverse invariance identity)
 - `OeisA386580` (proved distinct-run-lengths / disjoint-strict-partition equivalence)
@@ -23,4 +24,5 @@ Public entry point re-exporting all ten standalone OEIS resolutions:
 - `OeisA368634` (proved coefficients are odd exactly at degrees `2^k - 1`)
 - `OeisA368635` (proved coefficients are odd exactly at degrees `2^k - 1`)
 - `OeisA368629` (proved coefficients are odd exactly at degrees `2^k - 1`)
+- `OeisA368628` (proved coefficients are odd exactly at degrees `(4^k - 1) / 3`)
 -/

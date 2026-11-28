@@ -4,7 +4,7 @@ This repository contains standalone, machine-checked Lean 4 resolutions of open 
 
 ## Current Verified Resolutions
 
-Current count: **10 verified resolutions** (1 disproved, 9 proved).
+Current count: **11 verified resolutions** (1 disproved, 10 proved).
 
 | Sequence | Verdict | Main theorem | Module |
 | --- | --- | --- | --- |
@@ -18,6 +18,7 @@ Current count: **10 verified resolutions** (1 disproved, 9 proved).
 | [A368634](https://oeis.org/A368634) | **Proved** — odd coefficients exactly at degrees `2^k - 1` | `OeisA368634.a368634_conjecture` | [A368634.lean](OeisConjectures/A368634.lean) |
 | [A368635](https://oeis.org/A368635) | **Proved** — odd coefficients exactly at degrees `2^k - 1` | `OeisA368635.a368635_conjecture` | [A368635.lean](OeisConjectures/A368635.lean) |
 | [A368629](https://oeis.org/A368629) | **Proved** — odd coefficients exactly at degrees `2^k - 1` | `OeisA368629.a368629_conjecture` | [A368629.lean](OeisConjectures/A368629.lean) |
+| [A368628](https://oeis.org/A368628) | **Proved** — odd coefficients exactly at degrees `(4^k - 1) / 3` | `OeisA368628.a368628_conjecture` | [A368628.lean](OeisConjectures/A368628.lean) |
 
 ## Build and Verify
 
@@ -44,7 +45,7 @@ python3 paper/build_whitepaper.py --check
 The Lean kernel axiom audit (`scripts/AxiomAudit.lean`) reports dependencies for the main theorems:
 
 - `OeisA364906.counterexample_1547_eq`, `counterexample_1547_factors`, `a364906_1547_gcd_collision`: **empty axiom report**.
-- `OeisA364906.a364906_disproof`, `OeisA364906.infinite_family_gcd_collision`, `OeisA362559.wsum_add_reverse`, `OeisA362559.a362559_conjecture`: `[propext, Quot.sound]`.
+- `OeisA364906.a364906_disproof`, `OeisA364906.infinite_family_gcd_collision`, `OeisA362559.wsum_add_reverse`, `OeisA362559.a362559_conjecture`, `OeisA368628.a368628_conjecture`: `[propext, Quot.sound]`.
 - `OeisA364906.a364906_1547_unique`, `OeisA364906.infinite_family_unique`, `OeisA386580.a386580_conjecture`, `OeisA138904.a138904_conjecture`, `OeisA368633.a368633_conjecture`, `OeisA380710.a380710_conjecture`, `OeisA326816.a326816_conjecture`, `OeisA368634.a368634_conjecture`, `OeisA368635.a368635_conjecture`, `OeisA368629.a368629_conjecture`: `[propext, Classical.choice, Quot.sound]`.
 
 These are standard Lean axioms. There are no `sorryAx` dependencies and no custom axioms.

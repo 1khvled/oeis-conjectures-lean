@@ -60,6 +60,13 @@ requiring zero external dependencies (`Init` only; no Mathlib, no `sorry`, no cu
     - Bisections give `a(2*m+1) = [x^(2*m)]A(x)^2` and `a(2*m+2) = [x^(2*m+1)]A(x)^4`;
       Frobenius in characteristic 2 yields the same Mersenne-support recurrence.
 
+11. **OEIS A368628** ([A368628.lean](../OeisConjectures/A368628.lean)) — **Proved**
+    - `a368628_conjecture` proves that the coefficient of `x^n` is odd exactly when
+      `n = (4^k - 1) / 3` for some `k >= 0`.
+    - The even/odd bisections give `a(2*m+2) ≡ 0 (mod 2)` by Frobenius, while
+      `a(4*k+1) ≡ a(k)` and `a(4*k+3) ≡ 0 (mod 2)`. Strong induction identifies the
+      base-4 repunit support `{(4^k - 1) / 3}`.
+
 Build, axiom audit (`scripts/AxiomAudit.lean`), executable check (`lake exe oeis`),
 and Python independent verification (`scripts/verify_all.py`) are configured in
 [CI](.github/workflows/lean.yml) and documented in [README.md](../README.md).

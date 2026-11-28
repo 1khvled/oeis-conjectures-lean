@@ -285,6 +285,29 @@ def verify_a368629() -> None:
     require(True, "A368629 odd coefficients occur exactly at degrees 2^k - 1 through n = 128")
 
 
+def verify_a368628() -> None:
+    N = 128
+    coeffs = [0] * (N + 1)
+    coeffs[0] = 1
+    for n in range(1, N + 1):
+        m = n - 1
+        A2 = sum(coeffs[i] * coeffs[m - i] for i in range(m + 1))
+        Bm = [((-1) ** i) * coeffs[i] for i in range(m + 1)]
+        B2 = sum(Bm[i] * Bm[m - i] for i in range(m + 1))
+        A2list = [sum(coeffs[i] * coeffs[k - i] for i in range(k + 1)) for k in range(m + 1)]
+        A4 = sum(A2list[i] * A2list[m - i] for i in range(m + 1))
+        B2list = [sum(Bm[i] * Bm[k - i] for i in range(k + 1)) for k in range(m + 1)]
+        B4 = sum(B2list[i] * B2list[m - i] for i in range(m + 1))
+        val = (A2 - B2) // 2 + (A4 + B4) // 2
+        coeffs[n] = val
+    require(coeffs[:10] == [1, 1, 2, 14, 32, 345, 810, 10492, 24880, 356252],
+            "A368628 initial terms reproduced from the generating-function recurrence")
+    support = {(4**k - 1) // 3 for k in range(8) if (4**k - 1) // 3 <= N}
+    for n, value in enumerate(coeffs):
+        assert (value % 2 == 1) == (n in support), (n, value)
+    require(True, "A368628 odd coefficients occur exactly at degrees (4^k - 1)/3 through n = 128")
+
+
 def verify_lean_hygiene() -> None:
     lean_files = sorted((ROOT / "OeisConjectures").glob("*.lean")) + [
         ROOT / "OeisConjectures.lean",
@@ -305,6 +328,7 @@ def verify_lean_hygiene() -> None:
         ("OeisConjectures/A368634.lean", "theorem a368634_conjecture"),
         ("OeisConjectures/A368635.lean", "theorem a368635_conjecture"),
         ("OeisConjectures/A368629.lean", "theorem a368629_conjecture"),
+        ("OeisConjectures/A368628.lean", "theorem a368628_conjecture"),
     ]
     for rel, sig in expected_theorems:
         require(sig in (ROOT / rel).read_text(encoding="utf-8"), f"{rel}: contains {sig}")
@@ -322,6 +346,7 @@ def main() -> None:
     verify_a368634()
     verify_a368635()
     verify_a368629()
+    verify_a368628()
 
 
 if __name__ == "__main__":
