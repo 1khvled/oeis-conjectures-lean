@@ -617,6 +617,52 @@ def verify_a393173() -> None:
     _verify_a39317x(2, "A393173")
 
 
+def verify_a393856() -> None:
+    # A(x - x*A(4*x)/4) = x. Work mod2 on integer coefficients.
+    # h[1]=1, h[2]=-a(1) mod2, h[m]=0 mod2 for m>=3 since 4^(m-2) even.
+    # So h(x)=x+x^2 mod2 and A(x+x^2)=x mod2 => power-of-two support.
+    N = 128
+
+    def series_reversion_mod2(f):
+        g = [0] * (N + 1)
+        g[1] = f[1] % 2
+        pows = [f[: N + 1]]
+        for k in range(1, N):
+            r = [0] * (N + 1)
+            prev = pows[k - 1]
+            for i in range(N + 1):
+                if prev[i] == 0:
+                    continue
+                fi = prev[i]
+                for j in range(N + 1 - i):
+                    if f[j]:
+                        r[i + j] ^= (fi & f[j])
+            pows.append(r)
+        for n in range(2, N + 1):
+            s = 0
+            for k in range(1, n):
+                if g[k] and pows[k - 1][n]:
+                    s ^= 1
+            g[n] = s  # -s mod2
+        return g
+
+    # mod2 iteration
+    A2 = [0] * (N + 1)
+    A2[1] = 1
+    for _ in range(N + 2):
+        h = [0] * (N + 1)
+        h[1] = 1
+        h[2] = A2[1] % 2  # -A[1]*4^0 mod2
+        # for i>=2, 4^(i-1) is even, so no contribution mod2
+        A2 = series_reversion_mod2(h)
+
+    for n in range(1, N + 1):
+        odd = A2[n] == 1
+        pred = (n & (n - 1)) == 0
+        assert odd == pred, ("A393856", n, A2[n])
+    require(True, "A393856 odd coefficients occur exactly at powers of two through n = 128")
+
+
 def _verify_exp_ogf_2kminus1(c_sq: int, label: str) -> None:
     from fractions import Fraction
     N = 128
@@ -817,6 +863,7 @@ def verify_lean_hygiene() -> None:
         ("OeisConjectures/A389542.lean", "theorem a389542_conjecture"),
         ("OeisConjectures/A393170.lean", "theorem a393170_conjecture"),
         ("OeisConjectures/A393173.lean", "theorem a393173_conjecture"),
+        ("OeisConjectures/A393856.lean", "theorem a393856_conjecture"),
         ("OeisConjectures/A229044.lean", "theorem a229044_conjecture"),
         ("OeisConjectures/A397242.lean", "theorem a397242_conjecture"),
         ("OeisConjectures/A397244.lean", "theorem a397244_conjecture"),
@@ -851,6 +898,7 @@ def main() -> None:
     verify_a389542()
     verify_a393170()
     verify_a393173()
+    verify_a393856()
     verify_a229044()
     verify_a397242()
     verify_a397244()

@@ -24,12 +24,13 @@ import OeisConjectures.A397244
 import OeisConjectures.A397345
 import OeisConjectures.A397348
 import OeisConjectures.A397349
+import OeisConjectures.A393856
 import OeisConjectures.A397356
 
 /-!
 # OEIS Open Conjectures — Lean 4 Formalizations
 
-Public entry point re-exporting all twenty-eight standalone OEIS resolutions:
+Public entry point re-exporting all twenty-nine standalone OEIS resolutions:
 - `OeisA364906` (disproved counterexample `n = 1547 = 7 * 13 * 17` + infinite family)
 - `OeisA362559` (proved weighted-sum reverse invariance identity)
 - `OeisA386580` (proved distinct-run-lengths / disjoint-strict-partition equivalence)
@@ -50,6 +51,7 @@ Public entry point re-exporting all twenty-eight standalone OEIS resolutions:
 - `OeisA389542` (proved coefficients are `2 mod 4` at `2^p+1` and `0 mod 4` otherwise for `n>1`)
 - `OeisA393170` (proved parity support is powers of two from the coefficient-extraction g.f.)
 - `OeisA393173` (proved parity support is powers of two from the coefficient-extraction g.f.)
+- `OeisA393856` (proved parity support is powers of two from the Lagrange-inversion g.f.)
 - `OeisA229044` (proved parity support is `2^k-1` from the coefficient-extraction g.f.)
 - `OeisA397242` (proved parity support is `2^k-1` from the O.g.f. recurrence)
 - `OeisA397244` (proved parity support is `2*fibbinary+1` from the coefficient-extraction g.f.)
