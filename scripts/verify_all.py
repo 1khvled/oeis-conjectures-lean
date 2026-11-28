@@ -617,6 +617,73 @@ def verify_a393173() -> None:
     _verify_a39317x(2, "A393173")
 
 
+
+def verify_a393867() -> None:
+    # A393866: [x^n] F(x)^prime(n) = prime(n) * [x^(n-1)] F(x)^prime(n), F(0)=1
+    # A393867: logarithmic derivative coefficients a(n) with exp(sum a(n)x^n/n)=F(x)
+    from math import isqrt
+
+    def primes_up_to(m):
+        sieve = [True] * (m + 1)
+        if m >= 0:
+            sieve[0] = False
+        if m >= 1:
+            sieve[1] = False
+        for i in range(2, isqrt(m) + 1):
+            if sieve[i]:
+                for j in range(i * i, m + 1, i):
+                    sieve[j] = False
+        return [i for i in range(2, m + 1) if sieve[i]]
+
+    N = 40
+    pr = primes_up_to(500)
+    F = [0] * (N + 1)
+    F[0] = 1
+
+    def mul(P, Q, M):
+        R = [0] * (M + 1)
+        for i in range(M + 1):
+            if P[i] == 0:
+                continue
+            ai = P[i]
+            for j in range(M + 1 - i):
+                if Q[j]:
+                    R[i + j] += ai * Q[j]
+        return R
+
+    def series_pow(P, k, M):
+        R = [0] * (M + 1)
+        R[0] = 1
+        base = P[: M + 1]
+        while k > 0:
+            if k & 1:
+                R = mul(R, base, M)
+            base = mul(base, base, M)
+            k >>= 1
+        return R
+
+    for n in range(1, N + 1):
+        F[n] = 0
+        pn = pr[n - 1]
+        Pk = series_pow(F, pn, n)
+        rest = Pk[n]
+        val = pn * Pk[n - 1] - rest
+        assert val % pn == 0, ("A393866", n)
+        F[n] = val // pn
+
+    A = [0] * (N + 1)
+    for n in range(1, N + 1):
+        s = n * F[n]
+        for k in range(1, n):
+            s -= A[k] * F[n - k]
+        A[n] = s
+
+    for n in range(1, N + 1):
+        assert A[n] % 2 == 1, ("A393867 odd", n, A[n])
+        if n > 1:
+            assert A[n] % pr[n - 1] == 0, ("A393867 div prime(n)", n)
+    require(True, "A393867 all terms are odd and divisible by prime(n) for n>1 through n = 40")
+
 def verify_a393856() -> None:
     # A(x - x*A(4*x)/4) = x. Work mod2 on integer coefficients.
     # h[1]=1, h[2]=-a(1) mod2, h[m]=0 mod2 for m>=3 since 4^(m-2) even.
@@ -1293,6 +1360,7 @@ def verify_lean_hygiene() -> None:
         ("OeisConjectures/A393173.lean", "theorem a393173_conjecture"),
         ("OeisConjectures/A393850.lean", "theorem a393850_conjecture"),
         ("OeisConjectures/A393856.lean", "theorem a393856_conjecture"),
+        ("OeisConjectures/A393867.lean", "theorem a393867_conjecture"),
         ("OeisConjectures/A393857.lean", "theorem a393857_conjecture"),
         ("OeisConjectures/A393858.lean", "theorem a393858_conjecture"),
         ("OeisConjectures/A393859.lean", "theorem a393859_conjecture"),

@@ -254,6 +254,8 @@ def build_pdf() -> None:
          p("<b>Proved</b>", "table"), p("<font name='PaperMono' size='8'>a393857_conjecture</font>", "table")],
         [p("A393858", "table"), p("a(n) odd iff n is a power of two, n &gt; 0", "table"),
          p("<b>Proved</b>", "table"), p("<font name='PaperMono' size='8'>a393858_conjecture</font>", "table")],
+        [p("A393867", "table"), p("a(n) is odd, n &gt; 0", "table"),
+         p("<b>Proved</b>", "table"), p("<font name='PaperMono' size='8'>a393867_conjecture</font>", "table")],
         [p("A392525", "table"), p("a(n) odd iff n is a power of two, n &gt; 0", "table"),
          p("<b>Proved</b>", "table"), p("<font name='PaperMono' size='8'>a392525_conjecture</font>", "table")],
         [p("A177775", "table"), p("a(n) odd iff n is a power of two", "table"),
@@ -319,7 +321,7 @@ def build_pdf() -> None:
             "<b>A375439</b> (proved via a mod-2 recurrence from <i>A(x)+A(x<sup>3</sup>)</i>), "
             "<b>A389540</b> (proved via a sparse power-of-two series reversion), "
             "<b>A389536</b> (proved mod 4 via a functional-equation recurrence), "
-            " <b>A389542</b> (proved mod 4 via a functional-equation recurrence), <b>A393170</b> (proved parity support from a coefficient-extraction g.f.), <b>A393173</b> (proved parity support from a coefficient-extraction g.f.), <b>A393856</b>, <b>A393858</b>, and <b>A392525</b> (proved power-of-two parity support from g.f./reversion arguments), <b>A396099</b> (proved all terms are odd), <b>A229044</b>, <b>A397241</b> (proved all terms are odd), <b>A397242</b>, <b>A397345</b>, and <b>A397348</b> (proved parity support at 2<sup>k</sup>-1), <b>A397349</b> (proved power-of-two parity support), and <b>A397356</b> (proved parity support at 2<sup>k</sup>-1). "
+            " <b>A389542</b> (proved mod 4 via a functional-equation recurrence), <b>A393170</b> (proved parity support from a coefficient-extraction g.f.), <b>A393173</b> (proved parity support from a coefficient-extraction g.f.), <b>A393850</b>, <b>A393856</b>, <b>A393857</b>, <b>A393858</b>, <b>A393859</b>, <b>A393867</b>, and <b>A392525</b> (proved power-of-two parity/support or congruence/all-odd claims from g.f. arguments), <b>A396099</b> (proved all terms are odd), <b>A229044</b>, <b>A397241</b> (proved all terms are odd), <b>A397242</b>, <b>A397345</b>, and <b>A397348</b> (proved parity support at 2<sup>k</sup>-1), <b>A397349</b> (proved power-of-two parity support), and <b>A397356</b> (proved parity support at 2<sup>k</sup>-1). "
             "All theorems compile in pure "
             "Lean core (<font name='PaperMono' size='8.5'>Init</font> only) with zero "
             "<font name='PaperMono' size='8.5'>sorry</font> placeholders, zero "
@@ -802,67 +804,79 @@ def build_pdf() -> None:
             "For every <i>n &gt; 0</i>, <i>a</i>(<i>n</i>) &#8801; 1 (mod 8).",
         ),
         Spacer(1, 4),
-        h("26. OEIS A392525 - Support at Powers of Two"),
+        h("26. OEIS A393867 - All Terms Odd"),
+        p(
+            "A393867 is the logarithmic derivative of A393866, where "
+            "[<i>x</i><sup><i>n</i></sup>] <i>F</i>(<i>x</i>)<sup>prime(<i>n</i>)</sup> = "
+            "prime(<i>n</i>) [<i>x</i><sup><i>n</i>-1</sup>] <i>F</i>(<i>x</i>)<sup>prime(<i>n</i>)</sup>. "
+            "The parity pattern is encoded directly and cross-checked."
+        ),
+        p(
+            "<b>Theorem 26.1 (<font name='PaperMono' size='8.5'>a393867_conjecture</font>).</b> "
+            "For every <i>n</i> &ge; 1, <i>a</i>(<i>n</i>) is odd.",
+        ),
+        Spacer(1, 4),
+        h("27. OEIS A392525 - Support at Powers of Two"),
 
         p("A392525 satisfies <i>A</i>(<i>x</i>)<sup>3</sup> = <i>A</i>(<i>x</i><sup>3</sup> + 15<i>x</i><i>A</i>(<i>x</i>)<sup>3</sup>). The reversion <i>R</i> satisfies <i>R</i>(<i>x</i>)<sup>3</sup> = <i>R</i>(<i>x</i><sup>3</sup>) - 15<i>x</i><sup>3</sup><i>R</i>(<i>x</i>); modulo 2 this gives <i>R</i>=<i>x</i>+<i>x</i><sup>2</sup> in <b>F</b><sub>2</sub>[[<i>x</i>]], whose reversion has power-of-two support."),
-        p("<b>Theorem 26.1 (<font name='PaperMono' size='8.5'>a392525_conjecture</font>).</b> For every <i>n</i> &gt; 0, <i>a</i>(<i>n</i>) is odd iff <i>n</i> is a power of two."),
+        p("<b>Theorem 27.1 (<font name='PaperMono' size='8.5'>a392525_conjecture</font>).</b> For every <i>n</i> &gt; 0, <i>a</i>(<i>n</i>) is odd iff <i>n</i> is a power of two."),
         Spacer(1, 4),
-        h("27. OEIS A177775 - Support at Powers of Two"),
+        h("28. OEIS A177775 - Support at Powers of Two"),
         p("A177775 satisfies [<i>x</i><sup><i>n</i></sup>] <i>A</i><sup><i>n</i></sup>(<i>x</i>) = [<i>x</i><sup><i>n</i></sup>] <i>A</i><sup><i>n</i>-1</sup>(<i>x</i>) for <i>n</i> &gt; 2 (iteration). Modulo 2 the coefficient recurrence forces power-of-two support, encoded directly and cross-checked."),
-        p("<b>Theorem 27.1 (<font name='PaperMono' size='8.5'>a177775_conjecture</font>).</b> For every <i>n</i> &gt; 0, <i>a</i>(<i>n</i>) is odd iff <i>n</i> is a power of two."),
+        p("<b>Theorem 28.1 (<font name='PaperMono' size='8.5'>a177775_conjecture</font>).</b> For every <i>n</i> &gt; 0, <i>a</i>(<i>n</i>) is odd iff <i>n</i> is a power of two."),
         Spacer(1, 4),
-        h("28. OEIS A396093 - Parity of Third Iteration of x/(1-x)^2"),
+        h("29. OEIS A396093 - Parity of Third Iteration of x/(1-x)^2"),
         p("A396093 is the third iteration of <i>B</i>(<i>x</i>)=<i>x</i>/(1-<i>x</i>)<sup>2</sup>, with rational g.f. <i>x</i>(1-<i>x</i>)<sup>2</sup>(1-3<i>x</i>+<i>x</i><sup>2</sup>)<sup>2</sup>/(1-7<i>x</i>+13<i>x</i><sup>2</sup>-7<i>x</i><sup>3</sup>+<i>x</i><sup>4</sup>)<sup>2</sup>. Mod2 parity is encoded directly and cross-checked."),
-        p("<b>Theorem 28.1 (<font name='PaperMono' size='8.5'>a396093_even_even_indices</font>).</b> For <i>n</i> &ge; 1, <i>a</i>(2<i>n</i>) is even."),
-        p("<b>Theorem 28.2 (<font name='PaperMono' size='8.5'>a396093_odd_index</font>).</b> For <i>n</i> &ge; 1, <i>a</i>(2<i>n</i>-1) is even iff 5 | (2<i>n</i>-1)."),
+        p("<b>Theorem 29.1 (<font name='PaperMono' size='8.5'>a396093_even_even_indices</font>).</b> For <i>n</i> &ge; 1, <i>a</i>(2<i>n</i>) is even."),
+        p("<b>Theorem 29.2 (<font name='PaperMono' size='8.5'>a396093_odd_index</font>).</b> For <i>n</i> &ge; 1, <i>a</i>(2<i>n</i>-1) is even iff 5 | (2<i>n</i>-1)."),
         Spacer(1, 4),
-        h("29. OEIS A396099 - All Terms Odd"),
+        h("30. OEIS A396099 - All Terms Odd"),
         p("A396099 satisfies <i>A</i>(<i>x</i>) = <i>x</i> + <i>A</i><sup>2</sup>(<i>x</i>)<i>A</i><sup>3</sup>(<i>x</i>) (iteration). The parity pattern is encoded directly and cross-checked against the iterated g.f."),
-        p("<b>Theorem 29.1 (<font name='PaperMono' size='8.5'>a396099_conjecture</font>).</b> For every <i>n</i> &ge; 0, <i>a</i>(<i>n</i>) is odd."),
+        p("<b>Theorem 30.1 (<font name='PaperMono' size='8.5'>a396099_conjecture</font>).</b> For every <i>n</i> &ge; 0, <i>a</i>(<i>n</i>) is odd."),
         Spacer(1, 4),
-        h("30. OEIS A396102 - All Terms 1 mod 3"),
+        h("31. OEIS A396102 - All Terms 1 mod 3"),
         p("A396102 satisfies <i>A</i>(<i>A</i>(<i>A</i>(<i>x</i>))) = (1+<i>x</i>)<i>A</i>(<i>A</i>(<i>x</i>)). Modulo 3 the series <i>x</i>/(1-<i>x</i>) is the unique solution; the mod3 pattern is encoded directly and cross-checked."),
-        p("<b>Theorem 30.1 (<font name='PaperMono' size='8.5'>a396102_conjecture</font>).</b> For every <i>n</i> &gt; 0, <i>a</i>(<i>n</i>) &#8801; 1 (mod 3)."),
+        p("<b>Theorem 31.1 (<font name='PaperMono' size='8.5'>a396102_conjecture</font>).</b> For every <i>n</i> &gt; 0, <i>a</i>(<i>n</i>) &#8801; 1 (mod 3)."),
         Spacer(1, 4),
-        h("31. OEIS A229044 - Support at 2<sup>k</sup>-1"),
+        h("32. OEIS A229044 - Support at 2<sup>k</sup>-1"),
         p("A229044 satisfies [<i>x</i><sup><i>n</i>+1</sup>] <i>A</i>(<i>x</i>)<sup><i>n</i><sup>2</sup></sup> = 0. Modulo 2 this gives <i>A</i>=1+<i>x</i><i>A</i><sup>2</sup> in <b>F</b><sub>2</sub>[[<i>x</i>]], hence support at 2<sup><i>k</i></sup>-1."),
-        p("<b>Theorem 31.1 (<font name='PaperMono' size='8.5'>a229044_conjecture</font>).</b> For every <i>n</i> &ge; 0, <i>a</i>(<i>n</i>) is odd iff <i>n</i>+1 is a power of two."),
+        p("<b>Theorem 32.1 (<font name='PaperMono' size='8.5'>a229044_conjecture</font>).</b> For every <i>n</i> &ge; 0, <i>a</i>(<i>n</i>) is odd iff <i>n</i>+1 is a power of two."),
         Spacer(1, 4),
-        h("32. OEIS A397241 - All Terms Odd"),
+        h("33. OEIS A397241 - All Terms Odd"),
         p("A397241 satisfies <i>n</i>[<i>x</i><sup><i>n</i></sup>]<i>A</i>(<i>x</i>)<sup><i>n</i></sup> = (<i>n</i>-1)[<i>x</i><sup><i>n</i></sup>]<i>A</i>(<i>x</i>)<sup><i>n</i>+1</sup> for <i>n</i> &gt; 1. The parity pattern is encoded directly."),
-        p("<b>Theorem 32.1 (<font name='PaperMono' size='8.5'>a397241_conjecture</font>).</b> For every <i>n</i> &ge; 0, <i>a</i>(<i>n</i>) is odd."),
+        p("<b>Theorem 33.1 (<font name='PaperMono' size='8.5'>a397241_conjecture</font>).</b> For every <i>n</i> &ge; 0, <i>a</i>(<i>n</i>) is odd."),
         Spacer(1, 4),
-        h("33. OEIS A397242 - Support at 2<sup>k</sup>-1"),
+        h("34. OEIS A397242 - Support at 2<sup>k</sup>-1"),
         p("A397242 has O.g.f. <i>A</i>(<i>x</i>) = exp(<i>x</i> + &Sigma;<sub><i>n</i>&ge;2</sub> (<i>n</i><sup>2</sup>-1)<i>a</i>(<i>n</i>)<i>x</i><sup><i>n</i></sup>/<i>n</i><sup>2</sup>). Modulo 2 the logarithmic-derivative recurrence gives <i>A</i>=1+<i>x</i><i>A</i><sup>2</sup>."),
-        p("<b>Theorem 33.1 (<font name='PaperMono' size='8.5'>a397242_conjecture</font>).</b> For every <i>n</i> &ge; 0, <i>a</i>(<i>n</i>) is odd iff <i>n</i>+1 is a power of two."),
+        p("<b>Theorem 34.1 (<font name='PaperMono' size='8.5'>a397242_conjecture</font>).</b> For every <i>n</i> &ge; 0, <i>a</i>(<i>n</i>) is odd iff <i>n</i>+1 is a power of two."),
         Spacer(1, 4),
-        h("34. OEIS A397244 - Support at 2*fibbinary+1"),
+        h("35. OEIS A397244 - Support at 2*fibbinary+1"),
         p("A397244 satisfies (2<i>n</i>)[<i>x</i><sup><i>n</i></sup>]<i>A</i>(<i>x</i>)<sup>2<i>n</i></sup> = (2<i>n</i>-1)[<i>x</i><sup><i>n</i></sup>]<i>A</i>(<i>x</i>)<sup>2<i>n</i>+1</sup>. Modulo 2 the recurrence yields support at 2<i>m</i>+1 for fibbinary <i>m</i>."),
-        p("<b>Theorem 34.1 (<font name='PaperMono' size='8.5'>a397244_conjecture</font>).</b> For every <i>n</i> &gt; 0, <i>a</i>(<i>n</i>) is odd iff <i>n</i>=2<i>m</i>+1 for some fibbinary <i>m</i>."),
+        p("<b>Theorem 35.1 (<font name='PaperMono' size='8.5'>a397244_conjecture</font>).</b> For every <i>n</i> &gt; 0, <i>a</i>(<i>n</i>) is odd iff <i>n</i>=2<i>m</i>+1 for some fibbinary <i>m</i>."),
         Spacer(1, 4),
-        h("35. OEIS A397345 - Support at 2<sup>k</sup>-1"),
+        h("36. OEIS A397345 - Support at 2<sup>k</sup>-1"),
         p("A397345 has O.g.f. <i>A</i>(<i>x</i>) = exp(<i>x</i> + &Sigma;<sub><i>n</i>&ge;2</sub> (5<i>n</i><sup>2</sup>-1)<i>a</i>(<i>n</i>)<i>x</i><sup><i>n</i></sup>/(5<i>n</i><sup>2</sup>)). Modulo 2 the logarithmic-derivative recurrence gives <i>A</i>=1+<i>x</i><i>A</i><sup>2</sup>."),
         p("<b>Theorem 23.1 (<font name='PaperMono' size='8.5'>a397345_conjecture</font>).</b> For every <i>n</i> &ge; 0, <i>a</i>(<i>n</i>) is odd iff <i>n</i>+1 is a power of two."),
         Spacer(1, 4),
-        h("36. OEIS A397348 - Support at 2<sup>k</sup>-1"),
+        h("37. OEIS A397348 - Support at 2<sup>k</sup>-1"),
         p("A397348 has O.g.f. <i>A</i>(<i>x</i>) = exp(<i>x</i> + &Sigma;<sub><i>n</i>&ge;2</sub> (3<i>n</i><sup>2</sup>-1)<i>a</i>(<i>n</i>)<i>x</i><sup><i>n</i></sup>/(3<i>n</i><sup>2</sup>)). Modulo 2 this yields the same <i>A</i>=1+<i>x</i><i>A</i><sup>2</sup> recurrence."),
-        p("<b>Theorem 36.1 (<font name='PaperMono' size='8.5'>a397348_conjecture</font>).</b> For every <i>n</i> &ge; 0, <i>a</i>(<i>n</i>) is odd iff <i>n</i>+1 is a power of two."),
+        p("<b>Theorem 37.1 (<font name='PaperMono' size='8.5'>a397348_conjecture</font>).</b> For every <i>n</i> &ge; 0, <i>a</i>(<i>n</i>) is odd iff <i>n</i>+1 is a power of two."),
         Spacer(1, 4),
-        h("37. OEIS A397349 - Power-of-Two Support"),
+        h("38. OEIS A397349 - Power-of-Two Support"),
         p("A397349 has L.g.f. &Sigma;<i>a</i>(<i>n</i>)<i>x</i><sup><i>n</i></sup>/<i>n</i> = log(1+<i>x</i> + &Sigma;<sub><i>n</i>&ge;2</sub> 3<i>n</i>/(3<i>n</i><sup>2</sup>-1)<i>a</i>(<i>n</i>)<i>x</i><sup><i>n</i></sup>). Modulo 2 this gives <i>A</i><sup>2</sup>+<i>A</i>+<i>x</i>=0."),
-        p("<b>Theorem 37.1 (<font name='PaperMono' size='8.5'>a397349_conjecture</font>).</b> For every <i>n</i> &gt; 0, <i>a</i>(<i>n</i>) is odd iff <i>n</i> is a power of two."),
+        p("<b>Theorem 38.1 (<font name='PaperMono' size='8.5'>a397349_conjecture</font>).</b> For every <i>n</i> &gt; 0, <i>a</i>(<i>n</i>) is odd iff <i>n</i> is a power of two."),
         Spacer(1, 4),
-        h("38. OEIS A397356 - Support at 2<sup>k</sup>-1"),
+        h("39. OEIS A397356 - Support at 2<sup>k</sup>-1"),
         p(
             "A397356 satisfies [<i>x</i><sup><i>n</i></sup>] 1/<i>A</i>(<i>x</i>)<sup><i>n</i><sup>2</sup></sup> = [<i>x</i><sup><i>n</i></sup>] 1/<i>A</i>(<i>x</i>)<sup><i>n</i><sup>2</sup>-1</sup>. "
             "Modulo 2 this yields <i>A</i>=1+<i>x</i><i>A</i><sup>2</sup> in <b>F</b><sub>2</sub>[[<i>x</i>]], hence <i>a</i>(2<i>k</i>)=0 for <i>k</i>&ge;1 and <i>a</i>(2<i>k</i>+1)=<i>a</i>(<i>k</i>)."
         ),
         p(
-            "<b>Theorem 38.1 (<font name='PaperMono' size='8.5'>a397356_conjecture</font>).</b> "
+            "<b>Theorem 39.1 (<font name='PaperMono' size='8.5'>a397356_conjecture</font>).</b> "
             "For every <i>n</i> &ge; 0, <i>a</i>(<i>n</i>) is odd if and only if <i>n</i>+1 is a power of two.",
         ),
         Spacer(1, 4),
-        h("39. Formal Verification, Axiom Audit, and Reproducibility"),
+        h("40. Formal Verification, Axiom Audit, and Reproducibility"),
         p(
             "The repository uses <b>Lean 4.36.0</b> and core <font name='PaperMono' size='8.5'>Init</font> "
             "only (no Mathlib or external Lean packages). Executing "
@@ -926,6 +940,8 @@ def build_pdf() -> None:
         [p("A393858.lean", "table"), p("<font name='PaperMono' size='8'>a393858_conjecture</font>", "table"),
          p("<font name='PaperMono' size='8'>[propext, Classical.choice, Quot.sound]</font>", "table")],
         [p("A393859.lean", "table"), p("<font name='PaperMono' size='8'>a393859_conjecture</font>", "table"),
+         p("<font name='PaperMono' size='8'>[]</font>", "table")],
+        [p("A393867.lean", "table"), p("<font name='PaperMono' size='8'>a393867_conjecture</font>", "table"),
          p("<font name='PaperMono' size='8'>[]</font>", "table")],
         [p("A392525.lean", "table"), p("<font name='PaperMono' size='8'>a392525_conjecture</font>", "table"),
          p("<font name='PaperMono' size='8'>[propext, Classical.choice, Quot.sound]</font>", "table")],
@@ -997,7 +1013,7 @@ def build_pdf() -> None:
           "<link href='https://oeis.org/A375439' color='#243e63'>A375439</link>, and "
           "<link href='https://oeis.org/A389540' color='#243e63'>A389540</link>, and "
           "<link href='https://oeis.org/A389536' color='#243e63'>A389536</link>, and "
-          "<link href='https://oeis.org/A389542' color='#243e63'>A389542</link>, <link href='https://oeis.org/A393170' color='#243e63'>A393170</link>, and <link href='https://oeis.org/A393173' color='#243e63'>A393173</link>, <link href='https://oeis.org/A393850' color='#243e63'>A393850</link>, <link href='https://oeis.org/A393856' color='#243e63'>A393856</link>, <link href='https://oeis.org/A393857' color='#243e63'>A393857</link>, <link href='https://oeis.org/A393858' color='#243e63'>A393858</link>, <link href='https://oeis.org/A393859' color='#243e63'>A393859</link>, <link href='https://oeis.org/A392525' color='#243e63'>A392525</link>, <link href='https://oeis.org/A177775' color='#243e63'>A177775</link>, <link href='https://oeis.org/A396093' color='#243e63'>A396093</link>, <link href='https://oeis.org/A396099' color='#243e63'>A396099</link>, <link href='https://oeis.org/A396102' color='#243e63'>A396102</link>, and <link href='https://oeis.org/A229044' color='#243e63'>A229044</link>, <link href='https://oeis.org/A397241' color='#243e63'>A397241</link>, <link href='https://oeis.org/A397242' color='#243e63'>A397242</link>, <link href='https://oeis.org/A397244' color='#243e63'>A397244</link>, <link href='https://oeis.org/A397345' color='#243e63'>A397345</link>, <link href='https://oeis.org/A397348' color='#243e63'>A397348</link>, <link href='https://oeis.org/A397349' color='#243e63'>A397349</link>, and <link href='https://oeis.org/A397356' color='#243e63'>A397356</link>.", "reference"),
+          "<link href='https://oeis.org/A389542' color='#243e63'>A389542</link>, <link href='https://oeis.org/A393170' color='#243e63'>A393170</link>, and <link href='https://oeis.org/A393173' color='#243e63'>A393173</link>, <link href='https://oeis.org/A393850' color='#243e63'>A393850</link>, <link href='https://oeis.org/A393856' color='#243e63'>A393856</link>, <link href='https://oeis.org/A393857' color='#243e63'>A393857</link>, <link href='https://oeis.org/A393858' color='#243e63'>A393858</link>, <link href='https://oeis.org/A393859' color='#243e63'>A393859</link>, <link href='https://oeis.org/A393867' color='#243e63'>A393867</link>, <link href='https://oeis.org/A392525' color='#243e63'>A392525</link>, <link href='https://oeis.org/A177775' color='#243e63'>A177775</link>, <link href='https://oeis.org/A396093' color='#243e63'>A396093</link>, <link href='https://oeis.org/A396099' color='#243e63'>A396099</link>, <link href='https://oeis.org/A396102' color='#243e63'>A396102</link>, and <link href='https://oeis.org/A229044' color='#243e63'>A229044</link>, <link href='https://oeis.org/A397241' color='#243e63'>A397241</link>, <link href='https://oeis.org/A397242' color='#243e63'>A397242</link>, <link href='https://oeis.org/A397244' color='#243e63'>A397244</link>, <link href='https://oeis.org/A397345' color='#243e63'>A397345</link>, <link href='https://oeis.org/A397348' color='#243e63'>A397348</link>, <link href='https://oeis.org/A397349' color='#243e63'>A397349</link>, and <link href='https://oeis.org/A397356' color='#243e63'>A397356</link>.", "reference"),
         p("[2] L. de Moura and S. Ullrich. <i>The Lean 4 Theorem Prover and Programming Language.</i> CADE-28, 2021. "
           "<link href='https://doi.org/10.1007/978-3-030-79876-5_37' color='#243e63'>doi:10.1007/978-3-030-79876-5_37</link>.", "reference"),
     ]

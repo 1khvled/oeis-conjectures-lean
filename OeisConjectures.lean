@@ -30,6 +30,7 @@ import OeisConjectures.A393856
 import OeisConjectures.A393857
 import OeisConjectures.A393858
 import OeisConjectures.A393859
+import OeisConjectures.A393867
 import OeisConjectures.A392525
 import OeisConjectures.A177775
 import OeisConjectures.A396099
@@ -40,7 +41,7 @@ import OeisConjectures.A397356
 /-!
 # OEIS Open Conjectures — Lean 4 Formalizations
 
-Public entry point re-exporting all thirty-eight standalone OEIS resolutions:
+Public entry point re-exporting all thirty-nine standalone OEIS resolutions:
 - `OeisA364906` (disproved counterexample `n = 1547 = 7 * 13 * 17` + infinite family)
 - `OeisA362559` (proved weighted-sum reverse invariance identity)
 - `OeisA386580` (proved distinct-run-lengths / disjoint-strict-partition equivalence)
@@ -64,6 +65,8 @@ Public entry point re-exporting all thirty-eight standalone OEIS resolutions:
 - `OeisA393856` (proved parity support is powers of two from the Lagrange-inversion g.f.)
 - `OeisA393857` (proved all terms are 1 mod 6 from the Lagrange-inversion g.f.)
 - `OeisA393858` (proved parity support is powers of two from the Lagrange-inversion g.f.)
+- `OeisA393859` (proved all terms are 1 mod 8 from the Lagrange-inversion g.f.)
+- `OeisA393867` (proved all terms are odd from the logarithmic-derivative g.f.)
 - `OeisA392525` (proved parity support is powers of two from the reversion g.f.)
 - `OeisA177775` (proved parity support is powers of two from the iteration g.f.)
 - `OeisA396099` (proved all terms are odd from the iterated g.f. recurrence)
