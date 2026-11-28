@@ -31,7 +31,7 @@ from reportlab.platypus import (
 HERE = Path(__file__).resolve().parent
 ROOT = HERE.parent
 OUTPUT = HERE / "oeis_conjectures_whitepaper.pdf"
-TITLE = "Machine-Checked Resolutions of Ten OEIS Conjectures"
+TITLE = "Machine-Checked Resolutions of Seventeen OEIS Conjectures"
 AUTHOR = "1khvled"
 DATE_STR = "27 November 2026"
 
@@ -174,7 +174,7 @@ def page_frame(canvas, doc):
     canvas.saveState()
     canvas.setTitle(TITLE)
     canvas.setAuthor(AUTHOR)
-    canvas.setSubject("Machine-checked Lean 4 resolutions of ten OEIS conjectures")
+    canvas.setSubject("Machine-checked Lean 4 resolutions of seventeen OEIS conjectures")
     canvas.setCreator("oeis-conjectures-lean whitepaper builder")
     canvas.setFillColor(MUTED)
     canvas.setFont("PaperSerif", 8.5)
@@ -238,6 +238,8 @@ def build_pdf() -> None:
          p("<b>Proved</b>", "table"), p("<font name='PaperMono' size='8'>a375439_conjecture</font>", "table")],
         [p("A389540", "table"), p("Coefficients are odd exactly at powers of two", "table"),
          p("<b>Proved</b>", "table"), p("<font name='PaperMono' size='8'>a389540_conjecture</font>", "table")],
+        [p("A389536", "table"), p("a(n) &equiv; 2 (mod 4) at 2<sup>p</sup>+1, else 0 (mod 4)", "table"),
+         p("<b>Proved</b>", "table"), p("<font name='PaperMono' size='8'>a389536_conjecture</font>", "table")],
     ]
     summary_table = Table(summary_rows, colWidths=[56, WIDTH - 230, 58, 116], hAlign="LEFT")
     summary_table.setStyle(TableStyle([
@@ -252,12 +254,12 @@ def build_pdf() -> None:
     ]))
 
     story += [
-        p("Machine-Checked Resolutions of Sixteen<br/>Conjectures from the OEIS", "title"),
+        p("Machine-Checked Resolutions of Seventeen<br/>Conjectures from the OEIS", "title"),
         p(AUTHOR, "author"),
         p(DATE_STR, "date"),
         p("Abstract", "abstract_label"),
         p(
-            "We present complete, standalone Lean 4.36.0 formalizations resolving sixteen "
+            "We present complete, standalone Lean 4.36.0 formalizations resolving seventeen "
             "combinatorial and number-theoretic conjectures from the On-Line Encyclopedia of "
             "Integer Sequences (OEIS): <b>A364906</b> (disproved via minimal counterexample "
             "<i>n</i> = 1547 and an infinite parametric family), <b>A362559</b> (proved via an "
@@ -275,7 +277,8 @@ def build_pdf() -> None:
             "<b>A368593</b> (proved via bisection, series square root, and Frobenius in characteristic 2), "
             "<b>A397588</b> (proved via a differential-convolution parity recurrence), "
             "<b>A375439</b> (proved via a mod-2 recurrence from <i>A(x)+A(x<sup>3</sup>)</i>), "
-            "and <b>A389540</b> (proved via a sparse power-of-two series reversion). "
+            "<b>A389540</b> (proved via a sparse power-of-two series reversion), "
+            "and <b>A389536</b> (proved mod 4 via a functional-equation recurrence). "
             "All theorems compile in pure "
             "Lean core (<font name='PaperMono' size='8.5'>Init</font> only) with zero "
             "<font name='PaperMono' size='8.5'>sorry</font> placeholders, zero "
@@ -655,7 +658,19 @@ def build_pdf() -> None:
             "<i>n</i> is a power of two.",
         ),
         Spacer(1, 4),
-        h("17. Formal Verification, Axiom Audit, and Reproducibility"),
+        h("17. OEIS A389536 - Mod 4 Support at 2<sup>p</sup>+1"),
+        p(
+            "Conjecture A389536 concerns the g.f. <i>A(x)=A(x<sup>2</sup>+2x<sup>3</sup>)/x</i>. "
+            "Coefficient extraction mod 4 gives <i>a</i>(2<i>k</i>-1) &equiv; <i>a</i>(<i>k</i>) (mod 4) "
+            "and <i>a</i>(2<i>k</i>) &equiv; 2<i>k</i>&middot;<i>a</i>(<i>k</i>) (mod 4)."
+        ),
+        p(
+            "<b>Theorem 17.1 (<font name='PaperMono' size='8.5'>a389536_conjecture</font>).</b> "
+            "For every <i>n &gt; 1</i>, <i>a</i>(<i>n</i>) &equiv; 2 (mod 4) if and only if "
+            "<i>n</i> = 2<sup>p</sup>+1 for some <i>p</i> &ge; 0, and <i>a</i>(<i>n</i>) &equiv; 0 (mod 4) otherwise.",
+        ),
+        Spacer(1, 4),
+        h("18. Formal Verification, Axiom Audit, and Reproducibility"),
         p(
             "The repository uses <b>Lean 4.36.0</b> and core <font name='PaperMono' size='8.5'>Init</font> "
             "only (no Mathlib or external Lean packages). Executing "
@@ -702,6 +717,8 @@ def build_pdf() -> None:
          p("<font name='PaperMono' size='8'>[propext, Classical.choice, Quot.sound]</font>", "table")],
         [p("A389540.lean", "table"), p("<font name='PaperMono' size='8'>a389540_conjecture</font>", "table"),
          p("<font name='PaperMono' size='8'>[propext, Classical.choice, Quot.sound]</font>", "table")],
+        [p("A389536.lean", "table"), p("<font name='PaperMono' size='8'>a389536_conjecture</font>", "table"),
+         p("<font name='PaperMono' size='8'>[propext, Classical.choice, Quot.sound]</font>", "table")],
     ]
     ax_table = Table(axiom_rows, colWidths=[76, 175, WIDTH - 251], hAlign="LEFT")
     ax_table.setStyle(TableStyle([
@@ -744,7 +761,8 @@ def build_pdf() -> None:
           "<link href='https://oeis.org/A368593' color='#243e63'>A368593</link>, "
           "<link href='https://oeis.org/A397588' color='#243e63'>A397588</link>, "
           "<link href='https://oeis.org/A375439' color='#243e63'>A375439</link>, and "
-          "<link href='https://oeis.org/A389540' color='#243e63'>A389540</link>.", "reference"),
+          "<link href='https://oeis.org/A389540' color='#243e63'>A389540</link>, and "
+          "<link href='https://oeis.org/A389536' color='#243e63'>A389536</link>.", "reference"),
         p("[2] L. de Moura and S. Ullrich. <i>The Lean 4 Theorem Prover and Programming Language.</i> CADE-28, 2021. "
           "<link href='https://doi.org/10.1007/978-3-030-79876-5_37' color='#243e63'>doi:10.1007/978-3-030-79876-5_37</link>.", "reference"),
     ]

@@ -1,4 +1,4 @@
-"""Independent verification suite for ten OEIS conjectures and Lean 4 source checks."""
+"""Independent verification suite for OEIS conjectures and Lean 4 source checks."""
 import math
 from pathlib import Path
 import re
@@ -467,6 +467,41 @@ def verify_a389540() -> None:
     require(True, "A389540 odd terms occur exactly at powers of two through n = 128")
 
 
+def verify_a389536() -> None:
+    N = 128
+    a = [0] * (N + 1)
+    a[1] = 1
+    for n in range(2, N + 1):
+        if n % 2 == 1:
+            a[n] = a[(n + 1) // 2] % 4
+        else:
+            k = n // 2
+            a[n] = (2 * k * a[k]) % 4
+    # cross-check with functional equation A(x)=A(x^2+2*x^3)/x
+    b = [0] * (N + 1)
+    b[1] = 1
+    for m in range(2, N + 2):
+        s = 0
+        k = 1
+        while 2 * k <= m:
+            j = m - 2 * k
+            if j <= k:
+                # C(k,j)*2^j
+                from math import comb
+                s += b[k] * comb(k, j) * (2 ** j)
+            k += 1
+        if m - 1 <= N:
+            b[m - 1] = s % 4
+    for n in range(1, N + 1):
+        assert a[n] % 4 == b[n] % 4, (n, a[n], b[n])
+    for n in range(2, N + 1):
+        is_p2p1 = (n - 1) & (n - 2) == 0
+        expect = 2 if is_p2p1 else 0
+        assert a[n] % 4 == expect, (n, a[n], expect)
+    require(True, "A389536 mod4 values match recurrence and functional equation through n = 128")
+    require(True, "A389536 is 2 (mod 4) at 2^p+1 and 0 (mod 4) otherwise for 1 < n <= 128")
+
+
 def verify_lean_hygiene() -> None:
     lean_files = sorted((ROOT / "OeisConjectures").glob("*.lean")) + [
         ROOT / "OeisConjectures.lean",
@@ -493,6 +528,7 @@ def verify_lean_hygiene() -> None:
         ("OeisConjectures/A397588.lean", "theorem a397588_conjecture"),
         ("OeisConjectures/A375439.lean", "theorem a375439_conjecture"),
         ("OeisConjectures/A389540.lean", "theorem a389540_conjecture"),
+        ("OeisConjectures/A389536.lean", "theorem a389536_conjecture"),
     ]
     for rel, sig in expected_theorems:
         require(sig in (ROOT / rel).read_text(encoding="utf-8"), f"{rel}: contains {sig}")
@@ -516,6 +552,7 @@ def main() -> None:
     verify_a397588()
     verify_a375439()
     verify_a389540()
+    verify_a389536()
 
 
 if __name__ == "__main__":

@@ -99,6 +99,12 @@ requiring zero external dependencies (`Init` only; no Mathlib, no `sorry`, no cu
     - The reversion `R(y)=sum 2^(2^k-k-1)y^(2^k)` satisfies `R(y)≡y+y^2 (mod 2)`, so
       `R(A(x))=x` gives `A(x)+A(x^2)≡x (mod 2)` and the power-of-two support.
 
+17. **OEIS A389536** ([A389536.lean](../OeisConjectures/A389536.lean)) — **Proved**
+    - `a389536_conjecture` proves that, for `n > 1`, `a(n) ≡ 2 (mod 4)` when
+      `n = 2^p + 1` for some `p >= 0`, and `a(n) ≡ 0 (mod 4)` otherwise.
+    - From `A(x)=A(x^2+2x^3)/x` the coefficient recurrence gives
+      `a(2k-1)=a(k)` and `a(2k)=2*k*a(k) mod 4`, yielding the mod-4 classification.
+
 Build, axiom audit (`scripts/AxiomAudit.lean`), executable check (`lake exe oeis`),
 and Python independent verification (`scripts/verify_all.py`) are configured in
 [CI](.github/workflows/lean.yml) and documented in [README.md](../README.md).
