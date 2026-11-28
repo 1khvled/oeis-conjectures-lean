@@ -123,6 +123,11 @@ requiring zero external dependencies (`Init` only; no Mathlib, no `sorry`, no cu
     - From `[x^n]1/(A(x)-n^2*x)=0` the same mod2 recurrence yields `B=1+x*B^2`
       in `F2[[x]]`, hence `A^2+A+x=0` and the power-of-two support.
 
+21. **OEIS A397356** ([A397356.lean](../OeisConjectures/A397356.lean)) — **Proved**
+    - `a397356_conjecture` proves that `a(n)` is odd if and only if `n+1` is a power of two.
+    - From `[x^n]1/A(x)^(n^2)=[x^n]1/A(x)^(n^2-1)` the mod2 recurrence yields
+      `A=1+x*A^2` in `F2[[x]]`, giving support at `2^k-1`.
+
 Build, axiom audit (`scripts/AxiomAudit.lean`), executable check (`lake exe oeis`),
 and Python independent verification (`scripts/verify_all.py`) are configured in
 [CI](.github/workflows/lean.yml) and documented in [README.md](../README.md).

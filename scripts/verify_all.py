@@ -617,6 +617,58 @@ def verify_a393173() -> None:
     _verify_a39317x(2, "A393173")
 
 
+def verify_a397356() -> None:
+    # mod2 verification from defining coefficient condition
+    N = 128
+    a = [0] * (N + 1)
+    b = [0] * (N + 1)
+    a[0] = 1; a[1] = 1
+    b[0] = 1; b[1] = 1  # -1 mod2
+
+    def series_mul(P, Q, M):
+        R = [0] * (M + 1)
+        for i in range(M + 1):
+            if P[i] == 0:
+                continue
+            for j in range(M + 1 - i):
+                if Q[j]:
+                    R[i + j] ^= 1
+        return R
+
+    def series_pow(P, k, M):
+        R = [0] * (M + 1)
+        R[0] = 1
+        base = P[:M + 1]
+        while k > 0:
+            if k & 1:
+                R = series_mul(R, base, M)
+            base = series_mul(base, base, M)
+            k >>= 1
+        return R
+
+    for n in range(2, N + 1):
+        B = [0] * (N + 1)
+        for i in range(n):
+            B[i] = b[i]
+        m1 = n * n
+        m2 = n * n - 1
+        Bm1 = series_pow(B, m1, n)
+        Bm2 = series_pow(B, m2, n)
+        bn = Bm1[n] ^ Bm2[n]  # -(S1-S2) mod2
+        b[n] = bn
+        an = 0
+        for i in range(1, n + 1):
+            if a[n - i] and b[i]:
+                an ^= 1
+        a[n] = an
+
+    for n in range(0, N + 1):
+        odd = a[n] == 1
+        is_pred_pow2 = ((n + 1) & n) == 0  # n+1 is power of two
+        assert odd == is_pred_pow2, ("A397356", n, a[n])
+    require(True, "A397356 odd coefficients occur exactly at 2^k-1 through n = 128")
+
+
 def verify_lean_hygiene() -> None:
     lean_files = sorted((ROOT / "OeisConjectures").glob("*.lean")) + [
         ROOT / "OeisConjectures.lean",
@@ -647,6 +699,7 @@ def verify_lean_hygiene() -> None:
         ("OeisConjectures/A389542.lean", "theorem a389542_conjecture"),
         ("OeisConjectures/A393170.lean", "theorem a393170_conjecture"),
         ("OeisConjectures/A393173.lean", "theorem a393173_conjecture"),
+        ("OeisConjectures/A397356.lean", "theorem a397356_conjecture"),
     ]
     for rel, sig in expected_theorems:
         require(sig in (ROOT / rel).read_text(encoding="utf-8"), f"{rel}: contains {sig}")
@@ -674,6 +727,7 @@ def main() -> None:
     verify_a389542()
     verify_a393170()
     verify_a393173()
+    verify_a397356()
 
 
 if __name__ == "__main__":
