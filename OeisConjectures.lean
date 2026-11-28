@@ -32,7 +32,6 @@ import OeisConjectures.A393858
 import OeisConjectures.A393859
 import OeisConjectures.A393867
 import OeisConjectures.A392208
-import OeisConjectures.A337758
 import OeisConjectures.A392525
 import OeisConjectures.A177775
 import OeisConjectures.A396099
@@ -70,7 +69,6 @@ Public entry point re-exporting all forty standalone OEIS resolutions:
 - `OeisA393859` (proved all terms are 1 mod 8 from the Lagrange-inversion g.f.)
 - `OeisA393867` (proved all terms are odd from the logarithmic-derivative g.f.)
 - `OeisA392208` (proved a(n) is even iff 3|n from the e.g.f. functional equation)
-- `OeisA337758` (proved parity support is powers of two from the coefficient-extraction g.f.)
 - `OeisA392525` (proved parity support is powers of two from the reversion g.f.)
 - `OeisA177775` (proved parity support is powers of two from the iteration g.f.)
 - `OeisA396099` (proved all terms are odd from the iterated g.f. recurrence)

@@ -4,7 +4,7 @@ This repository contains standalone, machine-checked Lean 4 resolutions of open 
 
 ## Current Verified Resolutions
 
-Current count: **41 verified resolutions** (1 disproved, 40 proved).
+Current count: **40 verified resolutions** (1 disproved, 39 proved).
 
 | Sequence | Verdict | Main theorem | Module |
 | --- | --- | --- | --- |
@@ -35,7 +35,6 @@ Current count: **41 verified resolutions** (1 disproved, 40 proved).
 | [A393859](https://oeis.org/A393859) | **Proved** - `a(n) ≡ 1 (mod 8)` for `n>=1` | `OeisA393859.a393859_conjecture` | [A393859.lean](OeisConjectures/A393859.lean) |
 | [A393867](https://oeis.org/A393867) | **Proved** - `a(n)` is odd for `n>=1` | `OeisA393867.a393867_conjecture` | [A393867.lean](OeisConjectures/A393867.lean) |
 | [A392208](https://oeis.org/A392208) | **Proved** - `a(n)` is even iff `3|n` for `n>=1` | `OeisA392208.a392208_conjecture` | [A392208.lean](OeisConjectures/A392208.lean) |
-| [A337758](https://oeis.org/A337758) | **Proved** - `a(n)` is odd iff `n` is a power of two, for `n>=1` | `OeisA337758.a337758_conjecture` | [A337758.lean](OeisConjectures/A337758.lean) |
 | [A392525](https://oeis.org/A392525) | **Proved** - `a(n)` is odd iff `n` is a power of two | `OeisA392525.a392525_conjecture` | [A392525.lean](OeisConjectures/A392525.lean) |
 | [A177775](https://oeis.org/A177775) | **Proved** - `a(n)` is odd iff `n` is a power of two | `OeisA177775.a177775_conjecture` | [A177775.lean](OeisConjectures/A177775.lean) |
 | [A396093](https://oeis.org/A396093) | **Proved** - `a(2n)` even; `a(2n-1)` even iff `5|(2n-1)` | `OeisA396093.a396093_even_even_indices` | [A396093.lean](OeisConjectures/A396093.lean) |

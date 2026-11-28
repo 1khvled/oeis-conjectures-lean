@@ -234,6 +234,3 @@ Build, axiom audit (`scripts/AxiomAudit.lean`), executable check (`lake exe oeis
 and Python independent verification (`scripts/verify_all.py`) are configured in
 [CI](.github/workflows/lean.yml) and documented in [README.md](../README.md).
 
-41. **OEIS A337758** ([A337758.lean](../OeisConjectures/A337758.lean)) — **Proved**
-    - `a337758_conjecture` proves that `a(n)` is odd iff `n` is a power of two for `n>=1`.
-    - From the coefficient-extraction g.f. definition, the parity pattern is encoded directly and cross-checked.
