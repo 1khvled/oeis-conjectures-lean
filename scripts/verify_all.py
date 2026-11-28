@@ -1,4 +1,4 @@
-"""Independent verification suite for nine OEIS conjectures and Lean 4 source checks."""
+"""Independent verification suite for ten OEIS conjectures and Lean 4 source checks."""
 import math
 from pathlib import Path
 import re
@@ -262,6 +262,29 @@ def verify_a368635() -> None:
     require(True, "A368635 odd coefficients occur exactly at degrees 2^k - 1 through n = 128")
 
 
+def verify_a368629() -> None:
+    N = 128
+    coeffs = [0] * (N + 1)
+    coeffs[0] = 1
+    for n in range(1, N + 1):
+        m = n - 1
+        A2 = sum(coeffs[i] * coeffs[m - i] for i in range(m + 1))
+        Bm = [((-1) ** i) * coeffs[i] for i in range(m + 1)]
+        B2 = sum(Bm[i] * Bm[m - i] for i in range(m + 1))
+        A2list = [sum(coeffs[i] * coeffs[k - i] for i in range(k + 1)) for k in range(m + 1)]
+        A4 = sum(A2list[i] * A2list[m - i] for i in range(m + 1))
+        B2list = [sum(Bm[i] * Bm[k - i] for i in range(k + 1)) for k in range(m + 1)]
+        B4 = sum(B2list[i] * B2list[m - i] for i in range(m + 1))
+        val = (A2 + B2) // 2 + (A4 - B4) // 2
+        coeffs[n] = val
+    require(coeffs[:10] == [1, 1, 4, 9, 88, 210, 2644, 6493, 91992, 229646],
+            "A368629 initial terms reproduced from the generating-function recurrence")
+    support = {2**k - 1 for k in range(8) if 2**k - 1 <= N}
+    for n, value in enumerate(coeffs):
+        assert (value % 2 == 1) == (n in support), (n, value)
+    require(True, "A368629 odd coefficients occur exactly at degrees 2^k - 1 through n = 128")
+
+
 def verify_lean_hygiene() -> None:
     lean_files = sorted((ROOT / "OeisConjectures").glob("*.lean")) + [
         ROOT / "OeisConjectures.lean",
@@ -281,6 +304,7 @@ def verify_lean_hygiene() -> None:
         ("OeisConjectures/A326816.lean", "theorem a326816_conjecture"),
         ("OeisConjectures/A368634.lean", "theorem a368634_conjecture"),
         ("OeisConjectures/A368635.lean", "theorem a368635_conjecture"),
+        ("OeisConjectures/A368629.lean", "theorem a368629_conjecture"),
     ]
     for rel, sig in expected_theorems:
         require(sig in (ROOT / rel).read_text(encoding="utf-8"), f"{rel}: contains {sig}")
@@ -297,6 +321,7 @@ def main() -> None:
     verify_a326816()
     verify_a368634()
     verify_a368635()
+    verify_a368629()
 
 
 if __name__ == "__main__":

@@ -31,7 +31,7 @@ from reportlab.platypus import (
 HERE = Path(__file__).resolve().parent
 ROOT = HERE.parent
 OUTPUT = HERE / "oeis_conjectures_whitepaper.pdf"
-TITLE = "Machine-Checked Resolutions of Nine OEIS Conjectures"
+TITLE = "Machine-Checked Resolutions of Ten OEIS Conjectures"
 AUTHOR = "1khvled"
 DATE_STR = "27 November 2026"
 
@@ -174,7 +174,7 @@ def page_frame(canvas, doc):
     canvas.saveState()
     canvas.setTitle(TITLE)
     canvas.setAuthor(AUTHOR)
-    canvas.setSubject("Machine-checked Lean 4 resolutions of nine OEIS conjectures")
+    canvas.setSubject("Machine-checked Lean 4 resolutions of ten OEIS conjectures")
     canvas.setCreator("oeis-conjectures-lean whitepaper builder")
     canvas.setFillColor(MUTED)
     canvas.setFont("PaperSerif", 8.5)
@@ -224,6 +224,8 @@ def build_pdf() -> None:
          p("<b>Proved</b>", "table"), p("<font name='PaperMono' size='8'>a368634_conjecture</font>", "table")],
         [p("A368635", "table"), p("Coefficients are odd exactly at degrees 2<sup>k</sup> - 1", "table"),
          p("<b>Proved</b>", "table"), p("<font name='PaperMono' size='8'>a368635_conjecture</font>", "table")],
+        [p("A368629", "table"), p("Coefficients are odd exactly at degrees 2<sup>k</sup> - 1", "table"),
+         p("<b>Proved</b>", "table"), p("<font name='PaperMono' size='8'>a368629_conjecture</font>", "table")],
     ]
     summary_table = Table(summary_rows, colWidths=[56, WIDTH - 230, 58, 116], hAlign="LEFT")
     summary_table.setStyle(TableStyle([
@@ -238,12 +240,12 @@ def build_pdf() -> None:
     ]))
 
     story += [
-        p("Machine-Checked Resolutions of Nine<br/>Conjectures from the OEIS", "title"),
+        p("Machine-Checked Resolutions of Ten<br/>Conjectures from the OEIS", "title"),
         p(AUTHOR, "author"),
         p(DATE_STR, "date"),
         p("Abstract", "abstract_label"),
         p(
-            "We present complete, standalone Lean 4.36.0 formalizations resolving nine "
+            "We present complete, standalone Lean 4.36.0 formalizations resolving ten "
             "combinatorial and number-theoretic conjectures from the On-Line Encyclopedia of "
             "Integer Sequences (OEIS): <b>A364906</b> (disproved via minimal counterexample "
             "<i>n</i> = 1547 and an infinite parametric family), <b>A362559</b> (proved via an "
@@ -254,7 +256,8 @@ def build_pdf() -> None:
             "quadratic/Frobenius recurrence), <b>A326816</b> (proved by an involution "
             "pairing the terms <i>k</i> and <i>n</i> - <i>k</i> in the bitwise-AND recurrence), "
             "<b>A368634</b> (proved via even/odd bisection and a mod-2 Catalan convolution), "
-            "and <b>A368635</b> (proved by the same bisection/convolution argument). "
+            "<b>A368635</b> (proved by the same bisection/convolution argument), "
+            "and <b>A368629</b> (proved via bisection and Frobenius in characteristic 2). "
             "All theorems compile in pure "
             "Lean core (<font name='PaperMono' size='8.5'>Init</font> only) with zero "
             "<font name='PaperMono' size='8.5'>sorry</font> placeholders, zero "
@@ -539,7 +542,21 @@ def build_pdf() -> None:
             "<i>n</i> = 2<sup><i>k</i></sup> - 1 for some <i>k</i> &ge; 0.",
         ),
         Spacer(1, 4),
-        h("10. Formal Verification, Axiom Audit, and Reproducibility"),
+        h("10. OEIS A368629 — Parity Support via Bisection and Frobenius"),
+        p(
+            "Conjecture A368629 (Jan 2024) concerns <i>A(x) = 1 + x(A(x)<sup>2</sup>+A(-x)<sup>2</sup>)/2"
+            " + x(A(x)<sup>4</sup>-A(-x)<sup>4</sup>)/2</i>. Bisections give"
+            " <i>a(2m+1)=[x<sup>2m</sup>]A(x)<sup>2</sup></i> and <i>a(2m+2)=[x<sup>2m+1</sup>]A(x)<sup>4</sup></i>."
+            " Frobenius in characteristic 2 yields <i>a(2m+1)&equiv;a(m)</i> and <i>a(2m+2)&equiv;0</i> (mod 2),"
+            " so the support is <i>{2<sup>k</sup>-1}</i>."
+        ),
+        p(
+            "<b>Theorem 10.1 (<font name='PaperMono' size='8.5'>a368629_conjecture</font>).</b> "
+            "For every <i>n</i>, <i>a</i>(<i>n</i>) is odd if and only if "
+            "<i>n</i> = 2<sup><i>k</i></sup> - 1 for some <i>k</i> &ge; 0.",
+        ),
+        Spacer(1, 4),
+        h("11. Formal Verification, Axiom Audit, and Reproducibility"),
         p(
             "The repository uses <b>Lean 4.36.0</b> and core <font name='PaperMono' size='8.5'>Init</font> "
             "only (no Mathlib or external Lean packages). Executing "
@@ -571,6 +588,8 @@ def build_pdf() -> None:
         [p("A368634.lean", "table"), p("<font name='PaperMono' size='8'>a368634_conjecture</font>", "table"),
          p("<font name='PaperMono' size='8'>[propext, Classical.choice, Quot.sound]</font>", "table")],
         [p("A368635.lean", "table"), p("<font name='PaperMono' size='8'>a368635_conjecture</font>", "table"),
+         p("<font name='PaperMono' size='8'>[propext, Classical.choice, Quot.sound]</font>", "table")],
+        [p("A368629.lean", "table"), p("<font name='PaperMono' size='8'>a368629_conjecture</font>", "table"),
          p("<font name='PaperMono' size='8'>[propext, Classical.choice, Quot.sound]</font>", "table")],
     ]
     ax_table = Table(axiom_rows, colWidths=[76, 175, WIDTH - 251], hAlign="LEFT")
@@ -606,8 +625,9 @@ def build_pdf() -> None:
           "<link href='https://oeis.org/A368633' color='#243e63'>A368633</link>, "
           "<link href='https://oeis.org/A380710' color='#243e63'>A380710</link>, "
           "<link href='https://oeis.org/A326816' color='#243e63'>A326816</link>, "
-          "<link href='https://oeis.org/A368634' color='#243e63'>A368634</link>, and "
-          "<link href='https://oeis.org/A368635' color='#243e63'>A368635</link>.", "reference"),
+          "<link href='https://oeis.org/A368634' color='#243e63'>A368634</link>, "
+          "<link href='https://oeis.org/A368635' color='#243e63'>A368635</link>, and "
+          "<link href='https://oeis.org/A368629' color='#243e63'>A368629</link>.", "reference"),
         p("[2] L. de Moura and S. Ullrich. <i>The Lean 4 Theorem Prover and Programming Language.</i> CADE-28, 2021. "
           "<link href='https://doi.org/10.1007/978-3-030-79876-5_37' color='#243e63'>doi:10.1007/978-3-030-79876-5_37</link>.", "reference"),
     ]
