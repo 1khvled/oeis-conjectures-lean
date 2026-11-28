@@ -15,6 +15,7 @@ import OeisConjectures.A397588
 import OeisConjectures.A375439
 import OeisConjectures.A389540
 import OeisConjectures.A389536
+import OeisConjectures.A389537
 import OeisConjectures.A389542
 import OeisConjectures.A393170
 import OeisConjectures.A393173
@@ -60,6 +61,7 @@ Public entry point re-exporting all forty standalone OEIS resolutions:
 - `OeisA375439` (proved coefficients are odd exactly at `3^k` and `2*3^k`)
 - `OeisA389540` (proved coefficients are odd exactly at powers of two)
 - `OeisA389536` (proved coefficients are `2 mod 4` at `2^p+1` and `0 mod 4` otherwise for `n>1`)
+- `OeisA389537` (proved mod4 pattern: `a(n)==2 mod4` at `3*2^k`, else `0 mod4` for `n>2`)
 - `OeisA389542` (proved coefficients are `2 mod 4` at `2^p+1` and `0 mod 4` otherwise for `n>1`)
 - `OeisA393170` (proved parity support is powers of two from the coefficient-extraction g.f.)
 - `OeisA393173` (proved parity support is powers of two from the coefficient-extraction g.f.)

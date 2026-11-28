@@ -502,6 +502,52 @@ def verify_a389536() -> None:
     require(True, "A389536 is 2 (mod 4) at 2^p+1 and 0 (mod 4) otherwise for 1 < n <= 128")
 
 
+
+
+def verify_a389537() -> None:
+    # A389537: A(A(x)-x)=A(x)^2, equivalently A(R(x))=x, R(x)=sum (-1)^k x^(2^k)
+    # Conjecture: for n>2, a(n)==2 (mod4) if n==3*2^k else 0 (mod4); a(1)=1,a(2)=1
+    N = 160
+    mod = 4
+    A = [0] * (N + 1)
+    A[1] = 1
+
+    def ser_mul(X, Y):
+        C = [0] * (N + 1)
+        for i in range(N + 1):
+            xi = X[i]
+            if xi == 0:
+                continue
+            for j in range(N + 1 - i):
+                yj = Y[j]
+                if yj:
+                    C[i + j] = (C[i + j] + xi * yj) % mod
+        return C
+
+    for n in range(2, N + 1):
+        P = A[:]
+        total = 0
+        j = 2
+        sign_idx = 1
+        while j <= n:
+            P = ser_mul(P, P)
+            coeff = P[n] % mod
+            sign = 1 if (sign_idx % 2 == 0) else (-1) % mod
+            total = (total + sign * coeff) % mod
+            sign_idx += 1
+            j *= 2
+        A[n] = (-total) % mod
+
+    def is_3_pow2(m):
+        return m >= 3 and m % 3 == 0 and ((m // 3) & ((m // 3) - 1)) == 0
+
+    expected_init = [1, 1, 2, 0, 0, 2, 0, 0, 0, 0]
+    require([A[i] % 4 for i in range(1, 11)] == expected_init,
+            "A389537 initial mod4 terms reproduced from reversion g.f.")
+    for n in range(3, N + 1):
+        want = 2 if is_3_pow2(n) else 0
+        assert A[n] % 4 == want, ("A389537 mod4", n, A[n] % 4, want)
+    require(True, "A389537 mod4 pattern matches 3*2^k through n = 160")
 def verify_a389542() -> None:
     from fractions import Fraction
     N = 128
@@ -1413,6 +1459,7 @@ def verify_lean_hygiene() -> None:
         ("OeisConjectures/A375439.lean", "theorem a375439_conjecture"),
         ("OeisConjectures/A389540.lean", "theorem a389540_conjecture"),
         ("OeisConjectures/A389536.lean", "theorem a389536_conjecture"),
+        ("OeisConjectures/A389537.lean", "theorem a389537_conjecture"),
         ("OeisConjectures/A389542.lean", "theorem a389542_conjecture"),
         ("OeisConjectures/A393170.lean", "theorem a393170_conjecture"),
         ("OeisConjectures/A393173.lean", "theorem a393173_conjecture"),
@@ -1460,6 +1507,7 @@ def main() -> None:
     verify_a375439()
     verify_a389540()
     verify_a389536()
+    verify_a389537()
     verify_a389542()
     verify_a393170()
     verify_a393173()

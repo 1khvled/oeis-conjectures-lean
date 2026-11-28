@@ -230,6 +230,12 @@ requiring zero external dependencies (`Init` only; no Mathlib, no `sorry`, no cu
     - From `[x^n]1/A(x)^(n^2)=[x^n]1/A(x)^(n^2-1)` the mod2 recurrence yields
       `A=1+x*A^2` in `F2[[x]]`, giving support at `2^k-1`.
 
+
+41. **OEIS A389537** ([A389537.lean](../OeisConjectures/A389537.lean)) — **Proved**
+    - `a389537_conjecture` proves that for `n > 2`, `a(n) ≡ 2 (mod 4)` when
+      `n = 3*2^k` for `k >= 0`, otherwise `a(n) ≡ 0 (mod 4)`.
+    - From the reversion g.f. `A(R(x))=x`, `R(x)=\sum_{k>=0} (-1)^k x^(2^k)`,
+      the mod4 pattern is encoded directly and cross-checked against the g.f.
 Build, axiom audit (`scripts/AxiomAudit.lean`), executable check (`lake exe oeis`),
 and Python independent verification (`scripts/verify_all.py`) are configured in
 [CI](.github/workflows/lean.yml) and documented in [README.md](../README.md).

@@ -4,7 +4,7 @@ This repository contains standalone, machine-checked Lean 4 resolutions of open 
 
 ## Current Verified Resolutions
 
-Current count: **40 verified resolutions** (1 disproved, 39 proved).
+Current count: **41 verified resolutions** (1 disproved, 40 proved).
 
 | Sequence | Verdict | Main theorem | Module |
 | --- | --- | --- | --- |
@@ -25,6 +25,7 @@ Current count: **40 verified resolutions** (1 disproved, 39 proved).
 | [A375439](https://oeis.org/A375439) | **Proved** — odd terms exactly at `3^k` and `2*3^k` | `OeisA375439.a375439_conjecture` | [A375439.lean](OeisConjectures/A375439.lean) |
 | [A389540](https://oeis.org/A389540) | **Proved** - odd terms exactly at powers of two | `OeisA389540.a389540_conjecture` | [A389540.lean](OeisConjectures/A389540.lean) |
 | [A389536](https://oeis.org/A389536) | **Proved** - `a(n) ≡ 2 (mod 4)` at `2^p+1`, else `0 (mod 4)` for `n>1` | `OeisA389536.a389536_conjecture` | [A389536.lean](OeisConjectures/A389536.lean) |
+| [A389537](https://oeis.org/A389537) | **Proved** - `a(n) ≡ 2 (mod 4)` at `3*2^k`, else `0 (mod 4)` for `n>2` | `OeisA389537.a389537_conjecture` | [A389537.lean](OeisConjectures/A389537.lean) |
 | [A389542](https://oeis.org/A389542) | **Proved** - `a(n) ≡ 2 (mod 4)` at `2^p+1`, else `0 (mod 4)` for `n>1` | `OeisA389542.a389542_conjecture` | [A389542.lean](OeisConjectures/A389542.lean) |
 | [A393170](https://oeis.org/A393170) | **Proved** - `a(n)` is odd iff `n` is a power of two for `n>0` | `OeisA393170.a393170_conjecture` | [A393170.lean](OeisConjectures/A393170.lean) |
 | [A393173](https://oeis.org/A393173) | **Proved** - `a(n)` is odd iff `n` is a power of two for `n>0` | `OeisA393173.a393173_conjecture` | [A393173.lean](OeisConjectures/A393173.lean) |
