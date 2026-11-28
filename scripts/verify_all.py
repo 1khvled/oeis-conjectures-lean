@@ -958,6 +958,49 @@ def verify_a396093() -> None:
         assert A[n] == want, ("A396093", n, A[n], want)
     require(True, "A396093 parity matches: odd iff n odd and n%5!=0 through n = 256")
 
+
+def verify_a393857() -> None:
+    # A(x - x*A(5*x)/5) = x, conjecture a(n) == 1 mod 6
+    N = 80
+    mod = 6
+    A = [0] * (N + 1)
+    A[1] = 1
+
+    def mul(P, Q, M):
+        R = [0] * (M + 1)
+        for i in range(M + 1):
+            if P[i] == 0:
+                continue
+            for j in range(M + 1 - i):
+                if Q[j]:
+                    R[i + j] = (R[i + j] + P[i] * Q[j]) % mod
+        return R
+
+    def compose(P, Q, M):
+        R = [0] * (M + 1)
+        Qpow = [0] * (M + 1)
+        Qpow[0] = 1
+        for i in range(M + 1):
+            if P[i]:
+                for j in range(M + 1):
+                    R[j] = (R[j] + P[i] * Qpow[j]) % mod
+            Qpow = mul(Qpow, Q, M)
+        return R
+
+    for _ in range(N + 5):
+        H = [0] * (N + 1)
+        H[1] = 1
+        for n in range(1, N):
+            H[n + 1] = (-A[n] * pow(5, n - 1, mod)) % mod
+        AH = compose(A, H, N)
+        for n in range(2, N + 1):
+            if AH[n] != 0:
+                A[n] = (A[n] - AH[n]) % mod
+                AH = compose(A, H, N)
+    for n in range(1, N + 1):
+        assert A[n] % mod == 1, ("A393857", n, A[n])
+    require(True, "A393857 all coefficients are 1 mod 6 through n = 80")
+
 def _verify_exp_ogf_2kminus1(c_sq: int, label: str) -> None:
     from fractions import Fraction
     N = 128
@@ -1206,6 +1249,7 @@ def verify_lean_hygiene() -> None:
         ("OeisConjectures/A393170.lean", "theorem a393170_conjecture"),
         ("OeisConjectures/A393173.lean", "theorem a393173_conjecture"),
         ("OeisConjectures/A393856.lean", "theorem a393856_conjecture"),
+        ("OeisConjectures/A393857.lean", "theorem a393857_conjecture"),
         ("OeisConjectures/A393858.lean", "theorem a393858_conjecture"),
         ("OeisConjectures/A393859.lean", "theorem a393859_conjecture"),
         ("OeisConjectures/A392525.lean", "theorem a392525_conjecture"),
@@ -1249,6 +1293,7 @@ def main() -> None:
     verify_a393170()
     verify_a393173()
     verify_a393856()
+    verify_a393857()
     verify_a393858()
     verify_a392525()
     verify_a177775()
