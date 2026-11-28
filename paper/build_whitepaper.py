@@ -230,6 +230,8 @@ def build_pdf() -> None:
          p("<b>Proved</b>", "table"), p("<font name='PaperMono' size='8'>a368628_conjecture</font>", "table")],
         [p("A368626", "table"), p("Coefficients are odd exactly at degrees 2<sup>k</sup> - 1", "table"),
          p("<b>Proved</b>", "table"), p("<font name='PaperMono' size='8'>a368626_conjecture</font>", "table")],
+        [p("A368593", "table"), p("Coefficients are odd exactly at degrees 2<sup>k</sup> - 1", "table"),
+         p("<b>Proved</b>", "table"), p("<font name='PaperMono' size='8'>a368593_conjecture</font>", "table")],
     ]
     summary_table = Table(summary_rows, colWidths=[56, WIDTH - 230, 58, 116], hAlign="LEFT")
     summary_table.setStyle(TableStyle([
@@ -244,12 +246,12 @@ def build_pdf() -> None:
     ]))
 
     story += [
-        p("Machine-Checked Resolutions of Twelve<br/>Conjectures from the OEIS", "title"),
+        p("Machine-Checked Resolutions of Thirteen<br/>Conjectures from the OEIS", "title"),
         p(AUTHOR, "author"),
         p(DATE_STR, "date"),
         p("Abstract", "abstract_label"),
         p(
-            "We present complete, standalone Lean 4.36.0 formalizations resolving twelve "
+            "We present complete, standalone Lean 4.36.0 formalizations resolving thirteen "
             "combinatorial and number-theoretic conjectures from the On-Line Encyclopedia of "
             "Integer Sequences (OEIS): <b>A364906</b> (disproved via minimal counterexample "
             "<i>n</i> = 1547 and an infinite parametric family), <b>A362559</b> (proved via an "
@@ -263,7 +265,8 @@ def build_pdf() -> None:
             "<b>A368635</b> (proved by the same bisection/convolution argument), "
             "<b>A368629</b> (proved via bisection and Frobenius in characteristic 2), "
             "<b>A368628</b> (proved via bisection and a base-4 repunit recurrence), "
-            "and <b>A368626</b> (proved via bisection and Frobenius in characteristic 2). "
+            "<b>A368626</b> (proved via bisection and Frobenius in characteristic 2), "
+            "and <b>A368593</b> (proved via bisection, series square root, and Frobenius in characteristic 2). "
             "All theorems compile in pure "
             "Lean core (<font name='PaperMono' size='8.5'>Init</font> only) with zero "
             "<font name='PaperMono' size='8.5'>sorry</font> placeholders, zero "
@@ -590,7 +593,22 @@ def build_pdf() -> None:
             "<i>n</i> = 2<sup><i>k</i></sup> - 1 for some <i>k</i> &ge; 0.",
         ),
         Spacer(1, 4),
-        h("13. Formal Verification, Axiom Audit, and Reproducibility"),
+        h("13. OEIS A368593 — Parity Support via Bisection, Square Root, and Frobenius"),
+        p(
+            "Conjecture A368593 (Jan 2024) concerns <i>A(x) = 1 + x(A(x)<sup>2</sup>-A(-x)<sup>2</sup>)/2"
+            " + x sqrt((A(x)<sup>4</sup>+A(-x)<sup>4</sup>)/2)</i>. Bisections give"
+            " <i>a(2m+2)</i> even and <i>a(2m+1)=[x<sup>2m</sup>]R(x<sup>2</sup>)</i> where"
+            " <i>R(y)<sup>2</sup>=T(y)</i>, <i>T(x<sup>2</sup>)=(A(x)<sup>4</sup>+A(-x)<sup>4</sup>)/2</i>."
+            " Mod 2, <i>r<sub>m</sub>&equiv;t<sub>2m</sub>=[x<sup>4m</sup>]A(x)<sup>4</sup>&equiv;a(m)</i>,"
+            " giving the Mersenne recurrence."
+        ),
+        p(
+            "<b>Theorem 13.1 (<font name='PaperMono' size='8.5'>a368593_conjecture</font>).</b> "
+            "For every <i>n</i>, <i>a</i>(<i>n</i>) is odd if and only if "
+            "<i>n</i> = 2<sup><i>k</i></sup> - 1 for some <i>k</i> &ge; 0.",
+        ),
+        Spacer(1, 4),
+        h("14. Formal Verification, Axiom Audit, and Reproducibility"),
         p(
             "The repository uses <b>Lean 4.36.0</b> and core <font name='PaperMono' size='8.5'>Init</font> "
             "only (no Mathlib or external Lean packages). Executing "
@@ -629,6 +647,8 @@ def build_pdf() -> None:
          p("<font name='PaperMono' size='8'>[propext, Quot.sound]</font>", "table")],
         [p("A368626.lean", "table"), p("<font name='PaperMono' size='8'>a368626_conjecture</font>", "table"),
          p("<font name='PaperMono' size='8'>[propext, Classical.choice, Quot.sound]</font>", "table")],
+        [p("A368593.lean", "table"), p("<font name='PaperMono' size='8'>a368593_conjecture</font>", "table"),
+         p("<font name='PaperMono' size='8'>[propext, Classical.choice, Quot.sound]</font>", "table")],
     ]
     ax_table = Table(axiom_rows, colWidths=[76, 175, WIDTH - 251], hAlign="LEFT")
     ax_table.setStyle(TableStyle([
@@ -666,8 +686,9 @@ def build_pdf() -> None:
           "<link href='https://oeis.org/A368634' color='#243e63'>A368634</link>, "
           "<link href='https://oeis.org/A368635' color='#243e63'>A368635</link>, "
           "<link href='https://oeis.org/A368629' color='#243e63'>A368629</link>, "
-          "<link href='https://oeis.org/A368628' color='#243e63'>A368628</link>, and "
-          "<link href='https://oeis.org/A368626' color='#243e63'>A368626</link>.", "reference"),
+          "<link href='https://oeis.org/A368628' color='#243e63'>A368628</link>, "
+          "<link href='https://oeis.org/A368626' color='#243e63'>A368626</link>, and "
+          "<link href='https://oeis.org/A368593' color='#243e63'>A368593</link>.", "reference"),
         p("[2] L. de Moura and S. Ullrich. <i>The Lean 4 Theorem Prover and Programming Language.</i> CADE-28, 2021. "
           "<link href='https://doi.org/10.1007/978-3-030-79876-5_37' color='#243e63'>doi:10.1007/978-3-030-79876-5_37</link>.", "reference"),
     ]

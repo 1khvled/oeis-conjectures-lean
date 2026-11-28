@@ -329,6 +329,40 @@ def verify_a368626() -> None:
     require(True, "A368626 odd coefficients occur exactly at degrees 2^k - 1 through n = 128")
 
 
+def verify_a368593() -> None:
+    def series_sqrt(S):
+        n = len(S) - 1
+        R = [0] * (n + 1)
+        R[0] = 1
+        for k in range(1, n + 1):
+            val = S[k] - sum(R[i] * R[k - i] for i in range(1, k))
+            assert val % 2 == 0
+            R[k] = val // 2
+        return R
+
+    N = 128
+    coeffs = [0] * (N + 1)
+    coeffs[0] = 1
+    for n in range(1, N + 1):
+        m = n - 1
+        A2 = sum(coeffs[i] * coeffs[m - i] for i in range(m + 1))
+        Bm = [((-1) ** i) * coeffs[i] for i in range(m + 1)]
+        B2 = sum(Bm[i] * Bm[m - i] for i in range(m + 1))
+        A2s = [sum(coeffs[i] * coeffs[k - i] for i in range(k + 1)) for k in range(m + 1)]
+        B2s = [sum(Bm[i] * Bm[k - i] for i in range(k + 1)) for k in range(m + 1)]
+        Ac4 = [sum(A2s[i] * A2s[k - i] for i in range(k + 1)) for k in range(m + 1)]
+        Bc4 = [sum(B2s[i] * B2s[k - i] for i in range(k + 1)) for k in range(m + 1)]
+        S = [(Ac4[k] + Bc4[k]) // 2 for k in range(m + 1)]
+        R = series_sqrt(S)
+        coeffs[n] = (A2 - B2) // 2 + R[m]
+    require(coeffs[:10] == [1, 1, 2, 7, 18, 78, 220, 1043, 3090, 15402],
+            "A368593 initial terms reproduced from the generating-function recurrence")
+    support = {2**k - 1 for k in range(8) if 2**k - 1 <= N}
+    for n, value in enumerate(coeffs):
+        assert (value % 2 == 1) == (n in support), (n, value)
+    require(True, "A368593 odd coefficients occur exactly at degrees 2^k - 1 through n = 128")
+
+
 def verify_lean_hygiene() -> None:
     lean_files = sorted((ROOT / "OeisConjectures").glob("*.lean")) + [
         ROOT / "OeisConjectures.lean",
@@ -351,6 +385,7 @@ def verify_lean_hygiene() -> None:
         ("OeisConjectures/A368629.lean", "theorem a368629_conjecture"),
         ("OeisConjectures/A368628.lean", "theorem a368628_conjecture"),
         ("OeisConjectures/A368626.lean", "theorem a368626_conjecture"),
+        ("OeisConjectures/A368593.lean", "theorem a368593_conjecture"),
     ]
     for rel, sig in expected_theorems:
         require(sig in (ROOT / rel).read_text(encoding="utf-8"), f"{rel}: contains {sig}")
@@ -370,6 +405,7 @@ def main() -> None:
     verify_a368629()
     verify_a368628()
     verify_a368626()
+    verify_a368593()
 
 
 if __name__ == "__main__":
