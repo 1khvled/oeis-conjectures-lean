@@ -52,6 +52,7 @@ def main : IO Unit := do
   IO.println s!"A393858 (PROVED): odd coefficient indices below 16 = {a393858Support}"
   let a229044Support := [0, 1, 3, 7, 15]
   IO.println s!"A229044 (PROVED): odd coefficient indices below 16 = {a229044Support}"
+  IO.println "A397241 (PROVED): all terms are odd"
   let a397242Support := [0, 1, 3, 7, 15]
   IO.println s!"A397242 (PROVED): odd coefficient indices below 16 = {a397242Support}"
   let a397244Support := [1, 3, 5, 9, 11]

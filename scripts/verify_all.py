@@ -756,6 +756,53 @@ def verify_a229044() -> None:
     require(True, "A229044 odd coefficients occur exactly at 2^k-1 through n = 128")
 
 
+def verify_a397241() -> None:
+    # n * [x^n] A(x)^n = (n-1) * [x^n] A(x)^(n+1), n>1
+    N = 128
+    A = [0] * (N + 1)
+    A[0] = 1
+    A[1] = 1
+
+    def mul(P, Q, M):
+        R = [0] * (M + 1)
+        for i in range(M + 1):
+            if P[i] == 0:
+                continue
+            for j in range(M + 1 - i):
+                if Q[j]:
+                    R[i + j] ^= 1
+        return R
+
+    def pow2(P, k, M):
+        R = [0] * (M + 1)
+        R[0] = 1
+        base = P[: M + 1]
+        while k > 0:
+            if k & 1:
+                R = mul(R, base, M)
+            base = mul(base, base, M)
+            k >>= 1
+        return R
+
+    for n in range(2, N + 1):
+        B = [0] * (N + 1)
+        for i in range(n):
+            B[i] = A[i]
+        Bn = pow2(B, n, n)
+        Bn1 = pow2(B, n + 1, n)
+        for val in [0, 1]:
+            lhs = (n % 2) * (Bn[n] ^ ((n % 2) * val))
+            rhs = ((n - 1) % 2) * (Bn1[n] ^ (((n + 1) % 2) * val))
+            if lhs % 2 == rhs % 2:
+                A[n] = val
+                break
+        else:
+            raise AssertionError(("A397241", "no solution", n))
+    for n in range(0, N + 1):
+        assert A[n] == 1, ("A397241", n, A[n])
+    require(True, "A397241 all terms are odd through n = 128")
+
+
 def verify_a397242() -> None:
     _verify_exp_ogf_2kminus1(1, "A397242")
 
@@ -908,6 +955,7 @@ def verify_lean_hygiene() -> None:
         ("OeisConjectures/A393856.lean", "theorem a393856_conjecture"),
         ("OeisConjectures/A393858.lean", "theorem a393858_conjecture"),
         ("OeisConjectures/A229044.lean", "theorem a229044_conjecture"),
+        ("OeisConjectures/A397241.lean", "theorem a397241_conjecture"),
         ("OeisConjectures/A397242.lean", "theorem a397242_conjecture"),
         ("OeisConjectures/A397244.lean", "theorem a397244_conjecture"),
         ("OeisConjectures/A397345.lean", "theorem a397345_conjecture"),
@@ -944,6 +992,7 @@ def main() -> None:
     verify_a393856()
     verify_a393858()
     verify_a229044()
+    verify_a397241()
     verify_a397242()
     verify_a397244()
     verify_a397345()
